@@ -8,9 +8,9 @@
 [![build](https://github.com/SkyearGuan/re4_tweaks_reloaded/actions/workflows/ci.yml/badge.svg)](https://github.com/SkyearGuan/re4_tweaks_reloaded/actions/workflows/ci.yml)
 [![平台](https://img.shields.io/badge/platform-Windows%20x86-lightgrey?style=flat-square)](#安装)
 [![语言](https://img.shields.io/badge/languages-8-orange?style=flat-square)](#语言)
-[![许可](https://img.shields.io/badge/license-zlib--style-green?style=flat-square)](LICENSE)
+[![许可](https://img.shields.io/badge/license-zlib--style-green?style=flat-square)](../../LICENSE)
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
+[English](../../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 
 </div>
 
@@ -49,9 +49,9 @@ RE4 Tweaks Reloaded 是 [re4_tweaks](https://github.com/nipkownix/re4_tweaks)（
 ## 界面截图
 
 <p align="center">
-  <a href="docs/images/menu-zh-cn.webp"><img src="docs/images/menu-zh-cn.webp" width="32%" alt="简体中文设置菜单"></a>
-  <a href="docs/images/menu-ja.webp"><img src="docs/images/menu-ja.webp" width="32%" alt="日语设置菜单"></a>
-  <a href="docs/images/trainer-zh-cn.webp"><img src="docs/images/trainer-zh-cn.webp" width="32%" alt="已汉化的修改器物品列表"></a>
+  <a href="../images/menu-zh-cn.webp"><img src="../images/menu-zh-cn.webp" width="32%" alt="简体中文设置菜单"></a>
+  <a href="../images/menu-ja.webp"><img src="../images/menu-ja.webp" width="32%" alt="日语设置菜单"></a>
+  <a href="../images/trainer-zh-cn.webp"><img src="../images/trainer-zh-cn.webp" width="32%" alt="已汉化的修改器物品列表"></a>
 </p>
 
 ## 语言
@@ -202,7 +202,7 @@ xcopy /E /I dist\Bin32\re4_tweaks Release\re4_tweaks
 pwsh -File tools/i18n/generate.ps1
 ```
 
-脚本会逐条核对 `printf` 占位符与英文原文是否一致，然后重写 `dllmain/ImGuiI18n.h`。列的含义与新增语言的步骤见 [docs/LANGUAGES.md](docs/LANGUAGES.md)。
+脚本会逐条核对 `printf` 占位符与英文原文是否一致，然后重写 `dllmain/ImGuiI18n.h`。列的含义与新增语言的步骤见 [docs/LANGUAGES.md](../LANGUAGES.md)。
 
 ## 已知限制
 
@@ -222,4 +222,4 @@ pwsh -File tools/i18n/generate.ps1
 
 ## 许可
 
-沿用原项目的 zlib 式许可，详见 [LICENSE](LICENSE)。本项目是 re4_tweaks 的修改版本，改动记录见 [CHANGELOG.md](CHANGELOG.md) 与 [NOTICE.md](NOTICE.md)，这是许可条款的要求。
+沿用原项目的 zlib 式许可，详见 [LICENSE](../../LICENSE)。本项目是 re4_tweaks 的修改版本，改动记录见 [CHANGELOG.md](../../CHANGELOG.md) 与 [NOTICE.md](../../NOTICE.md)，这是许可条款的要求。

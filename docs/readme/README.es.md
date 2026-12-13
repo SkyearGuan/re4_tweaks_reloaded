@@ -8,9 +8,9 @@
 [![build](https://github.com/SkyearGuan/re4_tweaks_reloaded/actions/workflows/ci.yml/badge.svg)](https://github.com/SkyearGuan/re4_tweaks_reloaded/actions/workflows/ci.yml)
 [![Plataforma](https://img.shields.io/badge/platform-Windows%20x86-lightgrey?style=flat-square)](#instalación)
 [![Idiomas](https://img.shields.io/badge/languages-8-orange?style=flat-square)](#idiomas)
-[![Licencia](https://img.shields.io/badge/license-zlib--style-green?style=flat-square)](LICENSE)
+[![Licencia](https://img.shields.io/badge/license-zlib--style-green?style=flat-square)](../../LICENSE)
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
+[English](../../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 
 </div>
 
@@ -49,9 +49,9 @@ El proyecto no está afiliado a Capcom. No incluye recursos del juego: es un sol
 ## Capturas
 
 <p align="center">
-  <a href="docs/images/menu-zh-cn.webp"><img src="docs/images/menu-zh-cn.webp" width="32%" alt="Menú de configuración en chino simplificado"></a>
-  <a href="docs/images/menu-ja.webp"><img src="docs/images/menu-ja.webp" width="32%" alt="Menú de configuración en japonés"></a>
-  <a href="docs/images/trainer-zh-cn.webp"><img src="docs/images/trainer-zh-cn.webp" width="32%" alt="Trainer traducido con nombres de objetos traducidos"></a>
+  <a href="../images/menu-zh-cn.webp"><img src="../images/menu-zh-cn.webp" width="32%" alt="Menú de configuración en chino simplificado"></a>
+  <a href="../images/menu-ja.webp"><img src="../images/menu-ja.webp" width="32%" alt="Menú de configuración en japonés"></a>
+  <a href="../images/trainer-zh-cn.webp"><img src="../images/trainer-zh-cn.webp" width="32%" alt="Trainer traducido con nombres de objetos traducidos"></a>
 </p>
 
 ## Idiomas
@@ -202,9 +202,9 @@ Las traducciones nunca se editan en el encabezado generado. La única fuente de 
 pwsh -File tools/i18n/generate.ps1
 ```
 
-El script comprueba cada marcador `printf` contra el original en inglés y reescribe `dllmain/ImGuiI18n.h`. La disposición de las columnas y los pasos para añadir un idioma están en [docs/LANGUAGES.md](docs/LANGUAGES.md).
+El script comprueba cada marcador `printf` contra el original en inglés y reescribe `dllmain/ImGuiI18n.h`. La disposición de las columnas y los pasos para añadir un idioma están en [docs/LANGUAGES.md](../LANGUAGES.md).
 
-Publicar una versión nueva — subir el número, crear la etiqueta y el paquete que se adjunta automáticamente — se describe en [docs/RELEASING.md](docs/RELEASING.md).
+Publicar una versión nueva — subir el número, crear la etiqueta y el paquete que se adjunta automáticamente — se describe en [docs/RELEASING.md](../RELEASING.md).
 
 ## Limitaciones conocidas
 
@@ -224,4 +224,4 @@ Código de terceros incluido: [Dear ImGui](https://github.com/ocornut/imgui), [s
 
 ## Licencia
 
-Publicado bajo la misma licencia de estilo zlib que el proyecto original — consulta [LICENSE](LICENSE). Esta es una versión modificada de re4_tweaks; los cambios están documentados en [CHANGELOG.md](CHANGELOG.md) y [NOTICE.md](NOTICE.md), como exige la licencia.
+Publicado bajo la misma licencia de estilo zlib que el proyecto original — consulta [LICENSE](../../LICENSE). Esta es una versión modificada de re4_tweaks; los cambios están documentados en [CHANGELOG.md](../../CHANGELOG.md) y [NOTICE.md](../../NOTICE.md), como exige la licencia.

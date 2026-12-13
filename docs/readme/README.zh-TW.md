@@ -8,9 +8,9 @@
 [![build](https://github.com/SkyearGuan/re4_tweaks_reloaded/actions/workflows/ci.yml/badge.svg)](https://github.com/SkyearGuan/re4_tweaks_reloaded/actions/workflows/ci.yml)
 [![平台](https://img.shields.io/badge/platform-Windows%20x86-lightgrey?style=flat-square)](#安裝)
 [![語言](https://img.shields.io/badge/languages-8-orange?style=flat-square)](#語言)
-[![授權](https://img.shields.io/badge/license-zlib--style-green?style=flat-square)](LICENSE)
+[![授權](https://img.shields.io/badge/license-zlib--style-green?style=flat-square)](../../LICENSE)
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
+[English](../../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 
 </div>
 
@@ -49,9 +49,9 @@ RE4 Tweaks Reloaded 是 [re4_tweaks](https://github.com/nipkownix/re4_tweaks)（
 ## 介面截圖
 
 <p align="center">
-  <a href="docs/images/menu-zh-cn.webp"><img src="docs/images/menu-zh-cn.webp" width="32%" alt="簡體中文設定選單"></a>
-  <a href="docs/images/menu-ja.webp"><img src="docs/images/menu-ja.webp" width="32%" alt="日文設定選單"></a>
-  <a href="docs/images/trainer-zh-cn.webp"><img src="docs/images/trainer-zh-cn.webp" width="32%" alt="已中文化的修改器物品清單"></a>
+  <a href="../images/menu-zh-cn.webp"><img src="../images/menu-zh-cn.webp" width="32%" alt="簡體中文設定選單"></a>
+  <a href="../images/menu-ja.webp"><img src="../images/menu-ja.webp" width="32%" alt="日文設定選單"></a>
+  <a href="../images/trainer-zh-cn.webp"><img src="../images/trainer-zh-cn.webp" width="32%" alt="已中文化的修改器物品清單"></a>
 </p>
 
 ## 語言
@@ -202,7 +202,7 @@ xcopy /E /I dist\Bin32\re4_tweaks Release\re4_tweaks
 pwsh -File tools/i18n/generate.ps1
 ```
 
-指令碼會逐條核對 `printf` 佔位符與英文原文是否一致，再改寫 `dllmain/ImGuiI18n.h`。欄位定義與新增語言的步驟見 [docs/LANGUAGES.md](docs/LANGUAGES.md)。
+指令碼會逐條核對 `printf` 佔位符與英文原文是否一致，再改寫 `dllmain/ImGuiI18n.h`。欄位定義與新增語言的步驟見 [docs/LANGUAGES.md](../LANGUAGES.md)。
 
 ## 已知限制
 
@@ -222,4 +222,4 @@ pwsh -File tools/i18n/generate.ps1
 
 ## 授權
 
-沿用原專案的 zlib 式授權，詳見 [LICENSE](LICENSE)。本專案是 re4_tweaks 的修改版本，變更記錄見 [CHANGELOG.md](CHANGELOG.md) 與 [NOTICE.md](NOTICE.md)，此為授權條款的要求。
+沿用原專案的 zlib 式授權，詳見 [LICENSE](../../LICENSE)。本專案是 re4_tweaks 的修改版本，變更記錄見 [CHANGELOG.md](../../CHANGELOG.md) 與 [NOTICE.md](../../NOTICE.md)，此為授權條款的要求。

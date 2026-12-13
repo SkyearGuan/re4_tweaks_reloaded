@@ -8,9 +8,9 @@
 [![build](https://github.com/SkyearGuan/re4_tweaks_reloaded/actions/workflows/ci.yml/badge.svg)](https://github.com/SkyearGuan/re4_tweaks_reloaded/actions/workflows/ci.yml)
 [![Plattform](https://img.shields.io/badge/platform-Windows%20x86-lightgrey?style=flat-square)](#installation)
 [![Sprachen](https://img.shields.io/badge/languages-8-orange?style=flat-square)](#sprachen)
-[![Lizenz](https://img.shields.io/badge/license-zlib--style-green?style=flat-square)](LICENSE)
+[![Lizenz](https://img.shields.io/badge/license-zlib--style-green?style=flat-square)](../../LICENSE)
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
+[English](../../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 
 </div>
 
@@ -49,9 +49,9 @@ Das Projekt steht in keiner Verbindung zu Capcom. Es enthält keine Spieldaten: 
 ## Screenshots
 
 <p align="center">
-  <a href="docs/images/menu-zh-cn.webp"><img src="docs/images/menu-zh-cn.webp" width="32%" alt="Konfigurationsmenü auf vereinfachtem Chinesisch"></a>
-  <a href="docs/images/menu-ja.webp"><img src="docs/images/menu-ja.webp" width="32%" alt="Konfigurationsmenü auf Japanisch"></a>
-  <a href="docs/images/trainer-zh-cn.webp"><img src="docs/images/trainer-zh-cn.webp" width="32%" alt="Übersetzter Trainer mit übersetzten Gegenstandsnamen"></a>
+  <a href="../images/menu-zh-cn.webp"><img src="../images/menu-zh-cn.webp" width="32%" alt="Konfigurationsmenü auf vereinfachtem Chinesisch"></a>
+  <a href="../images/menu-ja.webp"><img src="../images/menu-ja.webp" width="32%" alt="Konfigurationsmenü auf Japanisch"></a>
+  <a href="../images/trainer-zh-cn.webp"><img src="../images/trainer-zh-cn.webp" width="32%" alt="Übersetzter Trainer mit übersetzten Gegenstandsnamen"></a>
 </p>
 
 ## Sprachen
@@ -202,9 +202,9 @@ Alle Bibliotheken von Drittanbietern liegen unter `external/`, Submodule müssen
 pwsh -File tools/i18n/generate.ps1
 ```
 
-Das Skript prüft jeden `printf`-Platzhalter gegen das englische Original und schreibt `dllmain/ImGuiI18n.h` neu. Spaltenaufbau und die Schritte zum Hinzufügen einer Sprache stehen in [docs/LANGUAGES.md](docs/LANGUAGES.md).
+Das Skript prüft jeden `printf`-Platzhalter gegen das englische Original und schreibt `dllmain/ImGuiI18n.h` neu. Spaltenaufbau und die Schritte zum Hinzufügen einer Sprache stehen in [docs/LANGUAGES.md](../LANGUAGES.md).
 
-Eine neue Version veröffentlichen — Versionsnummer, Tag und das automatisch angehängte Paket — ist in [docs/RELEASING.md](docs/RELEASING.md) beschrieben.
+Eine neue Version veröffentlichen — Versionsnummer, Tag und das automatisch angehängte Paket — ist in [docs/RELEASING.md](../RELEASING.md) beschrieben.
 
 ## Bekannte Einschränkungen
 
@@ -224,4 +224,4 @@ Enthaltene Fremdbibliotheken: [Dear ImGui](https://github.com/ocornut/imgui), [s
 
 ## Lizenz
 
-Veröffentlicht unter derselben zlib-artigen Lizenz wie das Originalprojekt — siehe [LICENSE](LICENSE). Dies ist eine modifizierte Version von re4_tweaks; die Änderungen sind in [CHANGELOG.md](CHANGELOG.md) und [NOTICE.md](NOTICE.md) dokumentiert, wie es die Lizenz verlangt.
+Veröffentlicht unter derselben zlib-artigen Lizenz wie das Originalprojekt — siehe [LICENSE](../../LICENSE). Dies ist eine modifizierte Version von re4_tweaks; die Änderungen sind in [CHANGELOG.md](../../CHANGELOG.md) und [NOTICE.md](../../NOTICE.md) dokumentiert, wie es die Lizenz verlangt.

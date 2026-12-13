@@ -8,9 +8,9 @@
 [![build](https://github.com/SkyearGuan/re4_tweaks_reloaded/actions/workflows/ci.yml/badge.svg)](https://github.com/SkyearGuan/re4_tweaks_reloaded/actions/workflows/ci.yml)
 [![플랫폼](https://img.shields.io/badge/platform-Windows%20x86-lightgrey?style=flat-square)](#설치)
 [![언어](https://img.shields.io/badge/languages-8-orange?style=flat-square)](#언어)
-[![라이선스](https://img.shields.io/badge/license-zlib--style-green?style=flat-square)](LICENSE)
+[![라이선스](https://img.shields.io/badge/license-zlib--style-green?style=flat-square)](../../LICENSE)
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
+[English](../../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 
 </div>
 
@@ -51,9 +51,9 @@ RE4 Tweaks Reloaded는 **nipkownix**의 [re4_tweaks](https://github.com/nipkowni
 ## 스크린샷
 
 <p align="center">
-  <a href="docs/images/menu-zh-cn.webp"><img src="docs/images/menu-zh-cn.webp" width="32%" alt="중국어 간체 설정 메뉴"></a>
-  <a href="docs/images/menu-ja.webp"><img src="docs/images/menu-ja.webp" width="32%" alt="일본어 설정 메뉴"></a>
-  <a href="docs/images/trainer-zh-cn.webp"><img src="docs/images/trainer-zh-cn.webp" width="32%" alt="아이템 이름이 번역된 트레이너"></a>
+  <a href="../images/menu-zh-cn.webp"><img src="../images/menu-zh-cn.webp" width="32%" alt="중국어 간체 설정 메뉴"></a>
+  <a href="../images/menu-ja.webp"><img src="../images/menu-ja.webp" width="32%" alt="일본어 설정 메뉴"></a>
+  <a href="../images/trainer-zh-cn.webp"><img src="../images/trainer-zh-cn.webp" width="32%" alt="아이템 이름이 번역된 트레이너"></a>
 </p>
 
 ## 언어
@@ -204,9 +204,9 @@ xcopy /E /I dist\Bin32\re4_tweaks Release\re4_tweaks
 pwsh -File tools/i18n/generate.ps1
 ```
 
-이 스크립트는 모든 `printf` 자리 표시자를 영어 원문과 대조하고 `dllmain/ImGuiI18n.h`를 다시 씁니다. 열 구성과 언어 추가 절차는 [docs/LANGUAGES.md](docs/LANGUAGES.md)에 있습니다.
+이 스크립트는 모든 `printf` 자리 표시자를 영어 원문과 대조하고 `dllmain/ImGuiI18n.h`를 다시 씁니다. 열 구성과 언어 추가 절차는 [docs/LANGUAGES.md](../LANGUAGES.md)에 있습니다.
 
-새 버전 배포(버전 올리기, 태그, 패키지)는 [docs/RELEASING.md](docs/RELEASING.md)를 보세요.
+새 버전 배포(버전 올리기, 태그, 패키지)는 [docs/RELEASING.md](../RELEASING.md)를 보세요.
 
 ## 알려진 제한
 
@@ -226,4 +226,4 @@ pwsh -File tools/i18n/generate.ps1
 
 ## 라이선스
 
-원본과 같은 zlib 계열 라이선스로 배포합니다. [LICENSE](LICENSE)를 보세요. 이 프로젝트는 re4_tweaks의 수정 버전이며, 라이선스가 요구하는 대로 변경 내용을 [CHANGELOG.md](CHANGELOG.md)와 [NOTICE.md](NOTICE.md)에 적어 두었습니다.
+원본과 같은 zlib 계열 라이선스로 배포합니다. [LICENSE](../../LICENSE)를 보세요. 이 프로젝트는 re4_tweaks의 수정 버전이며, 라이선스가 요구하는 대로 변경 내용을 [CHANGELOG.md](../../CHANGELOG.md)와 [NOTICE.md](../../NOTICE.md)에 적어 두었습니다.
