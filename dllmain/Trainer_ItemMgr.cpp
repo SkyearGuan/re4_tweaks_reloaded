@@ -71,7 +71,7 @@ void ItemMgr_Render()
 		ImGui::Text(TrPlain("Filter categories:"));
 
 		ImGui::PushStyleVar(ImGuiStyleVar_CellPadding, ImVec2(4.f, 2.f));
-		if (ImGui::BeginTable("itmmgrfilter", 6))
+		if (ImGui::BeginTable("itmmgrfilter", 6, 0, ImVec2(ImGui_PageWidth(), 0)))
 		{
 			ImGui::TableNextColumn();
 			ImGui::PushID(10101);
@@ -114,7 +114,7 @@ void ItemMgr_Render()
 		ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
 		ImGui::PushStyleVar(ImGuiStyleVar_CellPadding, ImVec2(4.f, 2.f));
-		if (ImGui::BeginTable("##itemmgrsearch", 2))
+		if (ImGui::BeginTable("##itemmgrsearch", 2, 0, ImVec2(ImGui_PageWidth(), 0)))
 		{
 			ImGui::TableNextColumn();
 
@@ -125,12 +125,12 @@ void ItemMgr_Render()
 			ImGui::PopID();
 
 			ImGui::SameLine();
-			if (ImGui::SmallButton(ICON_FA_BACKSPACE))
+			if (ImGui_SearchClearButton())
 				filterItemMgr.Clear();
 
 			ImGui::TableNextColumn();
 
-			ImGui::Dummy(ImVec2((ImGui::GetContentRegionAvail().x - (270 * 1.0f * esHook._cur_monitor_dpi)), 1));
+			ImGui::Dummy(ImVec2((ImGui_PageWidthAvail() - (270 * 1.0f * esHook._cur_monitor_dpi)), 1));
 
 			ImGui::SameLine();
 
@@ -155,7 +155,7 @@ void ItemMgr_Render()
 		ImGui::PushStyleVar(ImGuiStyleVar_CellPadding, ImVec2(5.f, 5.f));
 
 		if (ImGui::BeginTable("##itmmgrlist", columns, ImGuiTableFlags_BordersInner | ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY,
-			ImVec2(ImGui::GetContentRegionAvail().x, ImGui::GetContentRegionAvail().y - (55 * esHook._cur_monitor_dpi))))
+			ImVec2(ImGui_PageWidth(), ImGui::GetContentRegionAvail().y - (55 * esHook._cur_monitor_dpi))))
 		{
 			std::vector<ITEM_TYPE_mb> chosenTypes;
 
@@ -530,7 +530,7 @@ void ItemMgr_Render()
 				ImGui::Text(TrPlain("Filter categories:"));
 
 				ImGui::PushStyleVar(ImGuiStyleVar_CellPadding, ImVec2(4.f, 2.f));
-				if (ImGui::BeginTable("itmadderfilter", 6))
+				if (ImGui::BeginTable("itmadderfilter", 6, 0, ImVec2(ImGui_PageWidth(), 0)))
 				{
 					ImGui::TableNextColumn();
 					ImGui::PushID(10001);
@@ -572,7 +572,7 @@ void ItemMgr_Render()
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
 				ImGui::PushStyleVar(ImGuiStyleVar_CellPadding, ImVec2(4.f, 2.f));
-				if (ImGui::BeginTable("##itmaddersearch", 2))
+				if (ImGui::BeginTable("##itmaddersearch", 2, 0, ImVec2(ImGui_PageWidth(), 0)))
 				{
 					ImGui::TableNextColumn();
 
@@ -583,12 +583,12 @@ void ItemMgr_Render()
 					ImGui::PopID();
 
 					ImGui::SameLine();
-					if (ImGui::SmallButton(ICON_FA_BACKSPACE))
+					if (ImGui_SearchClearButton())
 						filterItemAdder.Clear();
 
 					ImGui::TableNextColumn();
 
-					ImGui::Dummy(ImVec2((ImGui::GetContentRegionAvail().x - (270 * 1.0f * esHook._cur_monitor_dpi)), 1));
+					ImGui::Dummy(ImVec2((ImGui_PageWidthAvail() - (270 * 1.0f * esHook._cur_monitor_dpi)), 1));
 
 					ImGui::SameLine();
 
@@ -645,7 +645,7 @@ void ItemMgr_Render()
 
 				ImGui::PushStyleVar(ImGuiStyleVar_CellPadding, ImVec2(5.f, 5.f));
 
-				if (ImGui::BeginTable("##itmadderlist", columns, ImGuiTableFlags_BordersInner | ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY, ImVec2(ImGui::GetContentRegionAvail().x, ImGui::GetContentRegionAvail().y - (195 * esHook._cur_monitor_dpi))))
+				if (ImGui::BeginTable("##itmadderlist", columns, ImGuiTableFlags_BordersInner | ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY, ImVec2(ImGui_PageWidth(), ImGui::GetContentRegionAvail().y - (195 * esHook._cur_monitor_dpi))))
 				{
 					std::vector<ITEM_TYPE_mb> chosenTypes;
 
@@ -750,7 +750,7 @@ void ItemMgr_Render()
 				ImGui::EndDisabled();
 
 				ImGui::PushStyleVar(ImGuiStyleVar_CellPadding, ImVec2(4.f, 2.f));
-				if (ImGui::BeginTable("##wepupgrades", 4, ImGuiTableFlags_BordersInnerV))
+				if (ImGui::BeginTable("##wepupgrades", 4, ImGuiTableFlags_BordersInnerV, ImVec2(ImGui_PageWidth(), 0)))
 				{
 					float sliderwidth = 15.0f * 1.0f * esHook._cur_monitor_dpi;
 
@@ -872,7 +872,7 @@ void ItemMgr_Render()
 
 				ImGui::SameLine();
 
-				ImGui::Dummy(ImVec2(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize(TrPlain("Close")).x - 97.0f, 0.0f));
+				ImGui::Dummy(ImVec2(ImGui_PageWidthAvail() - ImGui::CalcTextSize(TrPlain("Close")).x - 97.0f, 0.0f));
 				ImGui::SameLine();
 				if (ImGui::Button(Tr("Close"), ImVec2(120 * esHook._cur_monitor_dpi, 0))) { ImGui::CloseCurrentPopup(); }
 
@@ -925,7 +925,7 @@ void ItemMgr_Render()
 			static float saveBtnWidth = 0;
 			static float loadBtnWidth = 0;
 
-			ImGui::Dummy(ImVec2(ImGui::GetContentRegionAvail().x - saveBtnWidth - loadBtnWidth - 25.0f, 0.0f));
+			ImGui::Dummy(ImVec2(ImGui_PageWidthAvail() - saveBtnWidth - loadBtnWidth - 25.0f, 0.0f));
 			ImGui::SameLine();
 
 			// Save json

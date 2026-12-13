@@ -2,6 +2,7 @@
 #include "dllmain.h"
 #include "ImGuiI18n.h"
 #include "ConsoleWnd.h"
+#include "UI_Utility.h"
 #include "Settings.h"
 #include "imgui\imgui.h"
 #include "input.hpp"
@@ -102,7 +103,7 @@ void ConsoleOutput::Render()
                 ImGui::PopID();
 
                 ImGui::SameLine();
-                if (ImGui::SmallButton(ICON_FA_BACKSPACE))
+                if (ImGui_SearchClearButton())
                     Filter.Clear();
 
                 ImGui::BeginChild("scrolling1", ImVec2(0, 0), false, ImGuiWindowFlags_HorizontalScrollbar);
@@ -165,7 +166,7 @@ void ConsoleOutput::Render()
                 ImGui::PopID();
 
                 ImGui::SameLine();
-                if (ImGui::SmallButton(ICON_FA_BACKSPACE))
+                if (ImGui_SearchClearButton())
                     Filter_game.Clear();
 
                 ImGui::BeginChild("scrolling2", ImVec2(0, 0), false, ImGuiWindowFlags_HorizontalScrollbar);

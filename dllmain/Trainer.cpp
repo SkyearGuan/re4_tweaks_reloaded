@@ -1656,8 +1656,12 @@ void Trainer_RenderUI(int columnCount)
 	// WindowPadding 也算进去，内容就会比别的标签页整体右移一段、右边又短一截，
 	// 切到这一页时看着整页像被挪了一下。所以这里把左右内边距压成 0，
 	// 页面宽度直接沿用父级的，四边就和其它页对齐了。
+	//
+	// AlwaysVerticalScrollbar：子标签之间切换时，内容多的一页（补丁）有滑条、
+	// 内容少的（敌人管理器）没有，可用宽度会差一条滑条的宽度，滑条一消失
+	// 按可用宽度算的控件就往右跳一下。这里干脆让滑条常驻，宽度恒定，就不跳了。
 	ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(0.0f, ImGui::GetStyle().WindowPadding.y));
-	ImGui::BeginChild("right side", ImVec2(0, 0));
+	ImGui::BeginChild("right side", ImVec2(0, 0), false, ImGuiWindowFlags_AlwaysVerticalScrollbar);
 	ImGui::PopStyleVar();
 
 	// 改完宽度要还回去，否则同一帧后面再用父级宽度的东西会跟着变窄
@@ -2496,7 +2500,7 @@ void Trainer_RenderUI(int columnCount)
 		bool curFlagCategoryIsExtra = false;
 
 		ImGui::PushStyleVar(ImGuiStyleVar_CellPadding, ImVec2(5.0f, 5.0f));
-		if (ImGui::BeginTable("##flagtoolheader", 2, ImGuiTableFlags_ScrollY, ImVec2(ImGui_PageWidthAvail(), 70 * esHook._cur_monitor_dpi)))
+		if (ImGui::BeginTable("##flagtoolheader", 2, ImGuiTableFlags_ScrollY, ImVec2(ImGui_PageWidth(), 70 * esHook._cur_monitor_dpi)))
 		{
 			ImGui::TableNextColumn();
 
@@ -2528,7 +2532,7 @@ void Trainer_RenderUI(int columnCount)
 			ImGui::PopID();
 
 			ImGui::SameLine();
-			if (ImGui::SmallButton(ICON_FA_BACKSPACE))
+			if (ImGui_SearchClearButton())
 				flagsFilter.Clear();
 
 			ImGui::TableNextColumn();
@@ -2569,7 +2573,7 @@ void Trainer_RenderUI(int columnCount)
 			ImGui::TextWrapped(helpText);
 
 		ImGui::PushStyleVar(ImGuiStyleVar_CellPadding, ImVec2(5.0f, 5.0f));
-		if (ImGui::BeginTable("##flags", columns, ImGuiTableFlags_ScrollY))
+		if (ImGui::BeginTable("##flags", columns, ImGuiTableFlags_ScrollY, ImVec2(ImGui_PageWidth(), 0)))
 		{
 			if (curFlagCategory)
 				for (int i = 0; i < curFlagCategory->numValues; i++)

@@ -687,11 +687,16 @@ void cfgMenuRender()
 			ImGui::BeginChild("top right", ImVec2(0, topright_size_y), false, ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse);
 			ImGui::PopStyleColor();
 
-			// ── 顶栏第一行：左边「暂停游戏」，右边搜索框（加宽、贴着面板右边缘）
+			// ── 顶栏：第一行「暂停游戏」，第二行搜索框。搜索框单独占一行后
+			// 不用再和复选框抢宽度，清空按钮也就不会被右边缘裁掉。
 			const float fDpiTop = esHook._cur_monitor_dpi;
 			const ImGuiStyle& styleTop = ImGui::GetStyle();
-			const float fRowTopY = ImGui::GetCursorPosY();
+			const float fGap = styleTop.ItemSpacing.x;
 			const float fRowH = ImGui::GetFrameHeight();
+
+			// 原来复选框贴着面板上边缘，往下让 6dp
+			const float fRowTopY = styleTop.WindowPadding.y + 6.0f * fDpiTop;
+			ImGui::SetCursorPos(ImVec2(styleTop.WindowPadding.x, fRowTopY));
 
 			if (ImGui::Checkbox(Tr("Pause game"), &bPauseGameWhileInCfgMenu))
 			{
@@ -700,62 +705,34 @@ void cfgMenuRender()
 			if (ImGui::IsItemHovered())
 				ImGui::SetTooltip(TrPlain("Keep the game frozen while the config menu is open"));
 
-			// 复选框右边界（转成窗口内坐标），搜索框不会压到它上面
-			const float fLeftLimit = ImGui::GetItemRectMax().x - ImGui::GetWindowPos().x + 20.0f * fDpiTop;
+			// ── 第二行：搜索框 + 清空按钮，从左内边距开始，宽度按这一行剩下的空间算
+			const float fRow2Y = fRowTopY + fRowH + 8.0f * fDpiTop;
 
-			// ── 搜索框 + 清空按钮：贴在顶栏右端，中间留一个正常间距。
-			// 之前两者零间隙贴着，两个 5dp 圆角互相压住，右边那颗按钮看着像被切掉一块；
-			// 而且清空按钮是顺着输入框往后排的，输入框一旦吃满宽度就被挤到窗口外面。
-			// 现在改成先按右边界反推按钮位置、再画输入框，两边都不会越界。
-			{
-				// 右边界取「内容区」再减一条滚动条，和下面各页表格的右边缘对齐
-				const float fRight = ImGui::GetWindowContentRegionMax().x - styleTop.ScrollbarSize;
-				const float fGap = styleTop.ItemSpacing.x;
-				const float fClearW = fRowH;
+			ImGui::SetCursorPos(ImVec2(styleTop.WindowPadding.x, fRow2Y));
 
-				float fSearchW = 200.0f * fDpiTop;
-				float fBlockW = fSearchW + fGap + fClearW;
+			const float fClearW = fRowH;
+			float fSearchW = 320.0f * fDpiTop;
+			const float fRowAvail = ImGui::GetContentRegionAvail().x - fGap - fClearW;
 
-				// 窗口太窄时整体压缩，保证复选框不被压住
-				if (fRight - fBlockW < fLeftLimit)
-				{
-					fBlockW = fRight - fLeftLimit;
-					fSearchW = fBlockW - fGap - fClearW;
-					if (fSearchW < 110.0f * fDpiTop)
-						fSearchW = 110.0f * fDpiTop;
-					fBlockW = fSearchW + fGap + fClearW;
-				}
+			if (fSearchW > fRowAvail)
+				fSearchW = fRowAvail;
+			if (fSearchW < 100.0f * fDpiTop)
+				fSearchW = 100.0f * fDpiTop;
 
-				const float fBlockX = fRight - fBlockW;
+			ImGui::PushID("#optionsfilter");
+			const std::string searchLabel = TrPlain("Search");
+			OptionsFilter.Draw2(searchLabel.c_str(), fSearchW);
+			ImGui::PopID();
 
-				// 清空按钮：和输入框同高同圆角，但独立成一颗，用输入框那套底色，
-				// 不抢眼，也不会和输入框糊成一片
-				ImGui::SameLine();
-				ImGui::SetCursorPos(ImVec2(fBlockX + fSearchW + fGap, fRowTopY));
+			ImGui::SameLine(0.0f, fGap);
+			ImGui::SetCursorPosY(fRow2Y);
+			if (ImGui_SearchClearButton(fClearW, fRowH))
+				OptionsFilter.Clear();
 
-				ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.20f, 0.22f, 0.27f, 1.00f));
-				ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(0.44f, 0.13f, 0.23f, 1.00f));
-				ImGui::PushStyleColor(ImGuiCol_ButtonActive, ImVec4(0.74f, 0.05f, 0.13f, 1.00f));
-				ImGui::PushStyleColor(ImGuiCol_Text, ImGui_DescColor());   // 图标用说明文字的灰，别亮过输入内容
-				if (ImGui::Button(ICON_FA_BACKSPACE, ImVec2(fClearW, fRowH)))
-					OptionsFilter.Clear();
-				ImGui::PopStyleColor(4);
-
-				if (ImGui::IsItemHovered())
-					ImGui::SetTooltip(TrPlain("Clear"));
-
-				ImGui::SetCursorPos(ImVec2(fBlockX, fRowTopY));
-
-				ImGui::PushID("#optionsfilter");
-				const std::string searchLabel = TrPlain("Search");
-				OptionsFilter.Draw2(searchLabel.c_str(), fSearchW);
-				ImGui::PopID();
-			}
-
-			// ── 顶栏第二行：未保存 / 需要重启的提示，单独一行，不再和搜索框抢位置
+			// ── 第三行：未保存 / 需要重启的提示
 			if (re4t::cfg->HasUnsavedChanges || NeedsToRestart)
 			{
-				ImGui::SetCursorPos(ImVec2(styleTop.WindowPadding.x, fRowTopY + fRowH + 5.0f * fDpiTop));
+				ImGui::SetCursorPos(ImVec2(styleTop.WindowPadding.x, fRow2Y + fRowH + 5.0f * fDpiTop));
 
 				bool bHasPrevTip = false;
 
@@ -2456,7 +2433,7 @@ void cfgMenuRender()
 						ImGui::BulletText(TrPlain("Key combinations not supported"));
 						ImGui::Spacing();
 						
-						if (ImGui::BeginTable("inv flip", 2))
+						if (ImGui::BeginTable("inv flip", 2, 0, ImVec2(ImGui_PageWidth(), 0)))
 						{
 							ImGui::TableNextColumn();
 							ImGui::Spacing();
@@ -2523,7 +2500,7 @@ void cfgMenuRender()
 						ImGui::BulletText(TrPlain("Key combinations not supported"));
 						ImGui::Spacing();
 
-						if (ImGui::BeginTable("qtekey", 2))
+						if (ImGui::BeginTable("qtekey", 2, 0, ImVec2(ImGui_PageWidth(), 0)))
 						{
 							ImGui::TableNextColumn();
 							ImGui::Spacing();
@@ -2643,7 +2620,35 @@ void cfgMenuRender()
 			ImGui::EndChild();
 		}
 
-		//
+		// ── 右下角拖拽把手
+		// 这扇面板一直能拖右下角改大小，但画面上没有任何提示，大部分人根本不知道。
+		// 这里画三道斜线当把手（和常见软件的 resize grip 一个意思），
+		// 用面板主色的亮一档，鼠标停在窗口上时再亮一点。
+		{
+			const ImVec2 wpos = ImGui::GetWindowPos();
+			const ImVec2 wsize = ImGui::GetWindowSize();
+
+			const float fDpiGrip = esHook._cur_monitor_dpi;
+			const float fInset = 10.0f * fDpiGrip;   // 离圆角的内缩
+			const float fStep = 4.5f * fDpiGrip;     // 三道线之间的间距
+			const float fLen = 9.0f * fDpiGrip;      // 最短那道线的长度
+
+			const ImVec2 corner(wpos.x + wsize.x - fInset, wpos.y + wsize.y - fInset);
+			const bool bHot = ImGui::IsWindowHovered(ImGuiHoveredFlags_ChildWindows);
+			const ImU32 col = bHot ? ImColor(240, 110, 145, 235) : ImColor(190, 65, 100, 160);
+
+			ImDrawList* dl = ImGui::GetForegroundDrawList();
+
+			for (int i = 0; i < 3; i++)
+			{
+				const float fOff = fStep * i;
+				dl->AddLine(
+					ImVec2(corner.x - fLen - fOff, corner.y),
+					ImVec2(corner.x, corner.y - fLen - fOff),
+					col, 1.7f * fDpiGrip);
+			}
+		}
+
 		ImGui::End();
 	}
 }

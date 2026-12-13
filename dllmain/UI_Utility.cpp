@@ -6,6 +6,7 @@
 #include "Settings.h"
 #include "ImGuiI18n.h"
 #include <imgui/imgui_internal.h>
+#include <FAhashes.h>
 
 MenuTab Tab = MenuTab::Display;
 TrainerTab CurTrainerTab = TrainerTab::Patches;
@@ -152,6 +153,33 @@ void ImGui_DescBulletText(const char* text)
 	ImGui::TextUnformatted(TrPlain(text));
 	ImGui::PopTextWrapPos();
 	ImGui::PopStyleColor();
+}
+
+// 所有搜索框右侧的清空按钮共用这一个：同高正方形、用输入框那套底色（不用亮红），
+// 图标是 ×（原来的退格图标在小尺寸下糊成一团），并且带「清空」悬停提示。
+// 之前各处要么用 SmallButton 没提示，要么和输入框零间隙糊在一起。
+bool ImGui_SearchClearButton(float width, float height)
+{
+	const float fDefault = ImGui::GetFrameHeight();
+
+	if (height <= 0.0f)
+		height = fDefault;
+	if (width <= 0.0f)
+		width = height;
+
+	ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.20f, 0.22f, 0.27f, 1.00f));
+	ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(0.44f, 0.13f, 0.23f, 1.00f));
+	ImGui::PushStyleColor(ImGuiCol_ButtonActive, ImVec4(0.74f, 0.05f, 0.13f, 1.00f));
+	ImGui::PushStyleColor(ImGuiCol_Text, ImGui_DescColor());
+
+	const bool bClicked = ImGui::Button(ICON_FA_TIMES, ImVec2(width, height));
+
+	ImGui::PopStyleColor(4);
+
+	if (ImGui::IsItemHovered())
+		ImGui::SetTooltip(TrPlain("Clear"));
+
+	return bClicked;
 }
 
 void ImGui_ColumnInit()

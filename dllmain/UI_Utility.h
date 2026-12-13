@@ -51,6 +51,8 @@ ImVec4 ImGui_DescColor();
 void ImGui_DescWrapped(const char* text);
 // 说明性项目符号：符号和文字都用说明色，避免白色圆点配灰字
 void ImGui_DescBulletText(const char* text);
+// 搜索框右侧的清空按钮（×），宽高传 0 就用一行的标准高度。返回是否被点击。
+bool ImGui_SearchClearButton(float width = 0.0f, float height = 0.0f);
 
 // 页面统一内容宽度。
 // 按窗口宽度算（而不是「可用宽度 + 有没有滚动条」）时，宽度只跟面板尺寸有关，
