@@ -170,7 +170,7 @@ cd re4_tweaks_reloaded
 msbuild re4_tweaks.sln /p:Configuration=Release /p:Platform=Win32 /p:PostBuildEventUseInBuild=false
 ```
 
-The build produces `dllmain\Release\dinput8.dll`. To assemble a distributable folder:
+The build produces `Release\dinput8.dll`. To assemble a distributable folder:
 
 ```bat
 copy settings\settings.ini dinput8.ini

@@ -170,7 +170,7 @@ cd re4_tweaks_reloaded
 msbuild re4_tweaks.sln /p:Configuration=Release /p:Platform=Win32 /p:PostBuildEventUseInBuild=false
 ```
 
-La compilación genera `dllmain\Release\dinput8.dll`. Para montar una carpeta distribuible:
+La compilación genera `Release\dinput8.dll`. Para montar una carpeta distribuible:
 
 ```bat
 copy settings\settings.ini dinput8.ini

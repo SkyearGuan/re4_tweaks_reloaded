@@ -61,8 +61,21 @@ jobs:
           $stage = "out/$name"
           $game = "$stage/re4_tweaks"
 
+          $dll = @("Release/dinput8.dll", "dllmain/Release/dinput8.dll") |
+            Where-Object { Test-Path $_ } |
+            Select-Object -First 1
+          if (-not $dll) {
+            Get-ChildItem -Recurse -Filter dinput8.dll | ForEach-Object { Write-Host $_.FullName }
+            throw "The build did not produce dinput8.dll."
+          }
+          Write-Host "using $dll"
+
+          foreach ($folder in @("external/EnglishSubtitleData/Bin32/re4_tweaks", "dist/Bin32/re4_tweaks")) {
+            if (-not (Test-Path $folder)) { throw "$folder is missing from this tag." }
+          }
+
           New-Item -ItemType Directory -Force -Path $game | Out-Null
-          Copy-Item "dllmain/Release/dinput8.dll" "$stage/dinput8.dll"
+          Copy-Item $dll "$stage/dinput8.dll"
           Copy-Item "settings/settings.ini" "$stage/dinput8.ini"
           Copy-Item -Recurse "external/EnglishSubtitleData/Bin32/re4_tweaks/*" $game
           Copy-Item -Recurse "dist/Bin32/re4_tweaks/*" $game

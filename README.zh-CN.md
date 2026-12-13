@@ -170,7 +170,7 @@ cd re4_tweaks_reloaded
 msbuild re4_tweaks.sln /p:Configuration=Release /p:Platform=Win32 /p:PostBuildEventUseInBuild=false
 ```
 
-产物为 `dllmain\Release\dinput8.dll`。要组装成可发布的目录：
+产物为 `Release\dinput8.dll`。要组装成可发布的目录：
 
 ```bat
 copy settings\settings.ini dinput8.ini

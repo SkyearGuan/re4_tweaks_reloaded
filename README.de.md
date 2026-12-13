@@ -170,7 +170,7 @@ cd re4_tweaks_reloaded
 msbuild re4_tweaks.sln /p:Configuration=Release /p:Platform=Win32 /p:PostBuildEventUseInBuild=false
 ```
 
-Der Build erzeugt `dllmain\Release\dinput8.dll`. Für einen verteilbaren Ordner:
+Der Build erzeugt `Release\dinput8.dll`. Für einen verteilbaren Ordner:
 
 ```bat
 copy settings\settings.ini dinput8.ini

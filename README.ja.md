@@ -170,7 +170,7 @@ cd re4_tweaks_reloaded
 msbuild re4_tweaks.sln /p:Configuration=Release /p:Platform=Win32 /p:PostBuildEventUseInBuild=false
 ```
 
-出力は `dllmain\Release\dinput8.dll` です。配布用フォルダを組み立てるには次のとおりです。
+出力は `Release\dinput8.dll` です。配布用フォルダを組み立てるには次のとおりです。
 
 ```bat
 copy settings\settings.ini dinput8.ini
