@@ -1,0 +1,32 @@
+# Third-party code is vendored, not written here: keep it out of the
+# language statistics so the repository does not look 90% someone else's.
+external/** linguist-vendored
+dxvk/**     linguist-vendored
+includes/** linguist-vendored
+
+# Generated from tools/i18n/data/strings.tsv
+dllmain/ImGuiI18n.h linguist-generated
+
+# Translation data: tabs are the delimiter, so never let an editor convert them
+*.tsv text eol=lf
+
+# Sources and project files stay CRLF so Visual Studio and the generated
+# headers agree on line endings
+*.h        text eol=crlf
+*.hpp      text eol=crlf
+*.cpp      text eol=crlf
+*.rc       text eol=crlf
+*.sln      text eol=crlf
+*.vcxproj  text eol=crlf
+*.filters  text eol=crlf
+*.ini      text eol=crlf
+
+*.md  text eol=lf
+*.ps1 text eol=crlf
+
+# Binary
+*.png  binary
+*.jpg  binary
+*.dll  binary
+*.ttc  binary
+*.ttf  binary

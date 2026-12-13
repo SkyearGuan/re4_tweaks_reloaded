@@ -1,0 +1,42 @@
+name: Feature request
+description: Suggest a tweak, a fix or an option that is missing.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This project continues `re4_tweaks` and stays inside its remit: fixes and tweaks for the
+        UHD port, plus localization. Texture packs, model replacements and content mods belong
+        in their own projects.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve
+      description: Describe the annoyance or limitation, not just the solution you have in mind.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Suggested behaviour
+      description: How should it work? An option in the F1 menu, a fix that is always on, or something else?
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you have tried
+      description: Existing options, other mods, or a manual workaround.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - label: This is a fix or tweak for the game itself, not a content mod
+          required: true

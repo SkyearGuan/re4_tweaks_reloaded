@@ -1,0 +1,86 @@
+name: Bug report
+description: Something in the plugin does not work as expected.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before filing, please read the **Known limitations** section of the README and
+        verify your game files — most load failures come from a corrupt install.
+
+  - type: input
+    id: version
+    attributes:
+      label: Plugin version
+      description: Shown at the top of the F1 menu, for example `re4_tweaks v2.0.0`.
+      placeholder: re4_tweaks v2.0.0
+    validations:
+      required: true
+
+  - type: dropdown
+    id: language
+    attributes:
+      label: Interface language
+      options:
+        - English
+        - 日本語 (Japanese)
+        - 简体中文 (Simplified Chinese)
+        - 繁體中文 (Traditional Chinese)
+        - Español (Spanish)
+        - Français (French)
+        - Deutsch (German)
+    validations:
+      required: true
+
+  - type: input
+    id: system
+    attributes:
+      label: Windows version
+      placeholder: Windows 11 23H2
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happens
+      description: Describe the behaviour and, if relevant, which menu or tab it happens in.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected instead
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the game and press F1
+        2. Switch the language to ...
+        3. ...
+    validations:
+      required: false
+
+  - type: textarea
+    id: log
+    attributes:
+      label: dinput8.log
+      description: |
+        Drag the file `Bin32\dinput8.log` here if the game crashed or the plugin failed to load.
+        It is recreated every launch, so grab it right after the problem occurs.
+      render: text
+    validations:
+      required: false
+
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshots
+      description: Paste or drag images here. A screenshot of the exact text that looks wrong is the fastest way to get a fix.
+    validations:
+      required: false

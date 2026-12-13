@@ -1,0 +1,56 @@
+name: Translation
+description: Report a wrong or missing translation, or offer to translate a language.
+labels: [translation]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is this about
+      options:
+        - A translation is wrong
+        - A string is still in English
+        - Text is cut off or overflows
+        - A character renders as a box or a question mark
+        - I want to add or complete a language
+    validations:
+      required: true
+
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options:
+        - 日本語 (Japanese)
+        - 简体中文 (Simplified Chinese)
+        - 繁體中文 (Traditional Chinese)
+        - Español (Spanish)
+        - Français (French)
+        - Deutsch (German)
+    validations:
+      required: true
+
+  - type: textarea
+    id: where
+    attributes:
+      label: Where in the menu
+      description: The tab and option name, or paste the English string that is shown next to the problem.
+    validations:
+      required: true
+
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Current text and your suggestion
+      placeholder: |
+        Shown:    ...
+        Expected: ...
+    validations:
+      required: false
+
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot
+      description: A screenshot of the exact line is the fastest way to locate the string in the table.
+    validations:
+      required: false

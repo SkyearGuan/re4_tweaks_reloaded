@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    branches: ['**']
+
+jobs:
+  build:
+    name: Build (${{ matrix.configuration }})
+    runs-on: windows-2022
+
+    strategy:
+      fail-fast: false
+      matrix:
+        configuration: [Debug, Release]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Add MSBuild to PATH
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Remove VERBOSE
+        if: matrix.configuration == 'Release'
+        shell: bash
+        run: sed -i "s/#define VERBOSE//" dllmain/dllmain.h
+
+      - name: Build
+        run: msbuild re4_tweaks.sln /p:Configuration=${{ matrix.configuration }} /p:Platform=Win32 /p:PostBuildEventUseInBuild=false
+
+      - name: Create default configuration files
+        shell: bash
+        run: |
+          cp settings/settings.ini dinput8.ini
+          cp settings/trainer_settings.ini trainer.ini
+
+      - name: Copy game data files
+        shell: bash
+        run: |
+          cp -r external/EnglishSubtitleData/Bin32/re4_tweaks/ ${{ matrix.configuration }}/re4_tweaks/
+          cp -r dist/Bin32/re4_tweaks/ ${{ matrix.configuration }}/
+          cp dinput8.ini ${{ matrix.configuration }}/
+          cp trainer.ini ${{ matrix.configuration }}/re4_tweaks/
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: re4_tweaks_${{ matrix.configuration }}
+          path: |
+            ${{ matrix.configuration }}/re4_tweaks/
+            ${{ matrix.configuration }}/dinput8.dll
+            ${{ matrix.configuration }}/dinput8.ini
+            ${{ matrix.configuration }}/dinput8.pdb
+          if-no-files-found: error

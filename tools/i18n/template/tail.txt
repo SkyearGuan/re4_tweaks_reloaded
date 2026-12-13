@@ -1,0 +1,348 @@
+
+// C 字符串反转义：把源码里的 \" \\ \n 还原成实际字节，便于用运行时字符串查表
+inline std::string ImGuiI18n_Norm(const char* s)
+{
+    std::string out;
+    if (s == nullptr) return out;
+    out.reserve(std::strlen(s) + 1);
+    for (const char* p = s; *p; )
+    {
+        if (*p == '\\' && p[1] != 0)
+        {
+            switch (p[1])
+            {
+            case 'n': out += '\n'; p += 2; break;
+            case 't': out += '\t'; p += 2; break;
+            case 'r': out += '\r'; p += 2; break;
+            case '"': out += '"';  p += 2; break;
+            case '\\': out += '\\'; p += 2; break;
+            default: p += 1; break; // 未知转义：丢掉反斜杠
+            }
+        }
+        else
+        {
+            out += *p;
+            p++;
+        }
+    }
+    return out;
+}
+
+// 归一化英文 → 表内下标
+inline const std::unordered_map<std::string, int>& ImGuiI18n_Map()
+{
+    static const std::unordered_map<std::string, int> table = []()
+    {
+        std::unordered_map<std::string, int> t;
+        t.reserve(sizeof(kImGuiI18nTable) / sizeof(kImGuiI18nTable[0]));
+        for (int i = 0; i < (int)(sizeof(kImGuiI18nTable) / sizeof(kImGuiI18nTable[0])); i++)
+            t.emplace(ImGuiI18n_Norm(kImGuiI18nTable[i].en), i);
+        return t;
+    }();
+    return table;
+}
+
+inline int ImGuiI18n_Find(const char* en)
+{
+    if (en == nullptr || en[0] == 0) return -1;
+    const auto& map = ImGuiI18n_Map();
+    auto it = map.find(ImGuiI18n_Norm(en));
+    if (it == map.end()) return -1;
+    return it->second;
+}
+
+// 菜单文案本地化：返回「译文##原文」，让控件 ID 与英文版保持独立且稳定
+inline const char* Tr(const char* en)
+{
+    if (en == nullptr) return "";
+    const int nLang = ImGuiI18n_Language();
+    if (nLang <= I18N_LANG_ENGLISH || nLang >= I18N_LANG_COUNT) return en;
+    const int nIdx = ImGuiI18n_Find(en);
+    if (nIdx < 0) return en;
+    static std::string bufs[8];
+    static int nBuf = 0;
+    nBuf = (nBuf + 1) & 7;
+    std::string& out = bufs[nBuf];
+    out.assign(kImGuiI18nTable[nIdx].l[nLang - 1]);
+    out += "##";
+    out += kImGuiI18nTable[nIdx].en;
+    return out.c_str();
+}
+
+// 只要译文、不带 ##ID（用于 Text / TextWrapped / 手绘标签等场景）
+inline const char* TrPlain(const char* en)
+{
+    if (en == nullptr) return "";
+    const int nLang = ImGuiI18n_Language();
+    if (nLang <= I18N_LANG_ENGLISH || nLang >= I18N_LANG_COUNT) return en;
+    const int nIdx = ImGuiI18n_Find(en);
+    if (nIdx < 0) return en;
+    return kImGuiI18nTable[nIdx].l[nLang - 1];
+}
+
+// 图标字体 + 文案的组合标签（如 "</> 保存"），保持控件 ID 唯一
+inline const char* ImGuiI18n_IconLabel(const char* icon, const char* en)
+{
+    static std::string buf;
+    buf.assign(icon != nullptr ? icon : "").append(Tr(en));
+    return buf.c_str();
+}
+
+// 收集所有语言译文用到的码点，做成 CJK 字体的字形范围（避免整包两万汉字把图集撑爆）
+// 注意：语言名称（下拉框里的「繁體中文」等）也必须收集，否则这些字可能不在任何译文里而缺字形
+inline void ImGuiI18n_CollectGlyphRanges(std::vector<ImWchar>& out)
+{
+    std::vector<unsigned int> cps;
+
+    auto collect = [&cps](const char* text)
+    {
+        if (text == nullptr) return;
+        const unsigned char* s = (const unsigned char*)text;
+        while (*s)
+        {
+            unsigned int c = *s;
+            if (c < 0x80) { s++; }
+            else if ((c >> 5) == 0x6) { c = ((c & 0x1Fu) << 6) | (s[1] & 0x3Fu); s += 2; }
+            else if ((c >> 4) == 0xE) { c = ((c & 0x0Fu) << 12) | ((unsigned int)(s[1] & 0x3Fu) << 6) | (s[2] & 0x3Fu); s += 3; }
+            else { c = ((c & 0x07u) << 18) | ((unsigned int)(s[1] & 0x3Fu) << 12) | ((unsigned int)(s[2] & 0x3Fu) << 6) | (s[3] & 0x3Fu); s += 4; }
+            if (c >= 0x80) cps.push_back(c);
+        }
+    };
+
+    for (const auto& e : kImGuiI18nTable)
+    {
+        for (int n = 0; n < 6; n++)
+        {
+            const unsigned char* s = (const unsigned char*)e.l[n];
+            if (s == nullptr) continue;
+            collect(e.l[n]);
+        }
+    }
+
+    // 语言名称同样要进图集（「繁體中文」的「繁」、「日本語」的「語」等可能只在这里出现）
+    for (int i = 0; i < I18N_LANG_COUNT; i++)
+        collect(kI18nLanguageNames[i]);
+    std::sort(cps.begin(), cps.end());
+    cps.erase(std::unique(cps.begin(), cps.end()), cps.end());
+    out.clear();
+    if (cps.empty())
+    {
+        out.push_back(0);
+        return;
+    }
+    out.push_back(0x0020); out.push_back(0x00FF);  // 拉丁与西欧符号，保证西/法/德语有字形
+    out.push_back(0x3000); out.push_back(0x303F);  // CJK 标点
+    for (size_t i = 0; i < cps.size(); )
+    {
+        unsigned int begin = cps[i];
+        unsigned int end = begin;
+        while (i + 1 < cps.size() && cps[i + 1] == end + 1) { i++; end = cps[i]; }
+        out.push_back((ImWchar)begin);
+        out.push_back((ImWchar)end);
+        i++;
+    }
+    out.push_back(0);
+}
+
+// 语言名称（下拉框里的「日本語」「繁體中文」等）单独做成一个极小的字形范围：
+// 英语/西/法/德模式下列表里仍要显示这些名称，否则会变成方块
+inline void ImGuiI18n_CollectLanguageNameGlyphRanges(std::vector<ImWchar>& out)
+{
+    std::vector<unsigned int> cps;
+    for (int i = 0; i < I18N_LANG_COUNT; i++)
+    {
+        const unsigned char* s = (const unsigned char*)kI18nLanguageNames[i];
+        while (s != nullptr && *s)
+        {
+            unsigned int c = *s;
+            if (c < 0x80) { s++; continue; }
+            else if ((c >> 5) == 0x6) { c = ((c & 0x1Fu) << 6) | (s[1] & 0x3Fu); s += 2; }
+            else if ((c >> 4) == 0xE) { c = ((c & 0x0Fu) << 12) | ((unsigned int)(s[1] & 0x3Fu) << 6) | (s[2] & 0x3Fu); s += 3; }
+            else { c = ((c & 0x07u) << 18) | ((unsigned int)(s[1] & 0x3Fu) << 12) | ((unsigned int)(s[2] & 0x3Fu) << 6) | (s[3] & 0x3Fu); s += 4; }
+            cps.push_back(c);
+        }
+    }
+    std::sort(cps.begin(), cps.end());
+    cps.erase(std::unique(cps.begin(), cps.end()), cps.end());
+    out.clear();
+    if (cps.empty())
+    {
+        out.push_back(0);
+        return;
+    }
+    out.push_back(0x0020); out.push_back(0x00FF);
+    out.push_back(0x3000); out.push_back(0x303F);
+    for (size_t i = 0; i < cps.size(); )
+    {
+        unsigned int begin = cps[i];
+        unsigned int end = begin;
+        while (i + 1 < cps.size() && cps[i + 1] == end + 1) { i++; end = cps[i]; }
+        out.push_back((ImWchar)begin);
+        out.push_back((ImWchar)end);
+        i++;
+    }
+    out.push_back(0);
+}
+
+// ---------------------------------------------------------------------------
+// 每语种一套字体：切换语言时同时切换字形
+// 简体用微软雅黑、繁体用微軟正黑體、日语用游ゴシック，保证「直」「骨」「今」等
+// 中日共用码点显示的是当地书写习惯的字形，而不是中文写法。
+// ---------------------------------------------------------------------------
+enum ImGuiI18nFontSlot
+{
+    I18N_FONT_LATIN = 0, // English / Español / Français / Deutsch 共用拉丁字体
+    I18N_FONT_JA,        // 日本語
+    I18N_FONT_ZH_CN,     // 简体中文
+    I18N_FONT_ZH_TW,     // 繁體中文
+    I18N_FONT_SLOT_COUNT
+};
+
+inline ImFont** ImGuiI18n_FontSlots()
+{
+    static ImFont* aSlots[I18N_FONT_SLOT_COUNT] = { nullptr, nullptr, nullptr, nullptr };
+    return aSlots;
+}
+
+inline int ImGuiI18n_SlotForLanguage(int nLang)
+{
+    switch (nLang)
+    {
+    case I18N_LANG_JAPANESE: return I18N_FONT_JA;
+    case I18N_LANG_ZH_CN:    return I18N_FONT_ZH_CN;
+    case I18N_LANG_ZH_TW:    return I18N_FONT_ZH_TW;
+    default:                 return I18N_FONT_LATIN;
+    }
+}
+
+// 每个槽位是否真的拿到了 CJK 字体（系统缺日文/中文字体时该语言不列出）
+inline bool* ImGuiI18n_SlotCJK()
+{
+    static bool aCJK[I18N_FONT_SLOT_COUNT] = { true, false, false, false };
+    return aCJK;
+}
+
+// 该语种的字体是否就绪（英语始终可用）
+inline bool ImGuiI18n_LanguageAvailable(int nLang)
+{
+    if (nLang < 0 || nLang >= I18N_LANG_COUNT) return false;
+    if (nLang == I18N_LANG_ENGLISH) return true;
+    const int nSlot = ImGuiI18n_SlotForLanguage(nLang);
+    if (ImGuiI18n_FontSlots()[nSlot] == nullptr) return false;
+    // 西/法/德走拉丁槽，只要拉丁字体在就可用，不看 CJK 字体
+    if (nSlot == I18N_FONT_LATIN) return true;
+    return ImGuiI18n_SlotCJK()[nSlot];
+}
+
+// 把当前语言的字体设为默认字体（ImGui 在下一帧生效，不会打断当前帧）
+inline void ImGuiI18n_ApplyFont()
+{
+    ImFont** aSlots = ImGuiI18n_FontSlots();
+    ImFont* pFont = aSlots[ImGuiI18n_SlotForLanguage(ImGuiI18n_Language())];
+    if (pFont == nullptr) pFont = aSlots[I18N_FONT_LATIN];
+    if (pFont != nullptr)
+        ImGui::GetIO().FontDefault = pFont;
+}
+
+// 收集「某一种语言」译文 + 全部语言名称 + CJK 标点/假名整段，作为该语种字体的字形范围。
+// 这样每套字体只需要装载本语言用到的字，图集不会被四种语言的字撑爆。
+inline void ImGuiI18n_CollectGlyphRangesForLanguage(int nLang, std::vector<ImWchar>& out)
+{
+    std::vector<unsigned int> cps;
+
+    auto collect = [&cps](const char* text)
+    {
+        if (text == nullptr) return;
+        const unsigned char* s = (const unsigned char*)text;
+        while (*s)
+        {
+            unsigned int c = *s;
+            if (c < 0x80) { s++; }
+            else if ((c >> 5) == 0x6) { c = ((c & 0x1Fu) << 6) | (s[1] & 0x3Fu); s += 2; }
+            else if ((c >> 4) == 0xE) { c = ((c & 0x0Fu) << 12) | ((unsigned int)(s[1] & 0x3Fu) << 6) | (s[2] & 0x3Fu); s += 3; }
+            else { c = ((c & 0x07u) << 18) | ((unsigned int)(s[1] & 0x3Fu) << 12) | ((unsigned int)(s[2] & 0x3Fu) << 6) | (s[3] & 0x3Fu); s += 4; }
+            if (c >= 0x80) cps.push_back(c);
+        }
+    };
+
+    if (nLang > I18N_LANG_ENGLISH && nLang < I18N_LANG_COUNT)
+    {
+        const int nCol = nLang - 1;
+        for (const auto& e : kImGuiI18nTable)
+            collect(e.l[nCol]);
+    }
+    else
+    {
+        for (const auto& e : kImGuiI18nTable)
+            collect(e.en);
+    }
+
+    // 下拉框会列出全部语言名，各自用自己语言的字体渲染；这里仍统一收录，防止遗漏
+    for (int i = 0; i < I18N_LANG_COUNT; i++)
+        collect(kI18nLanguageNames[i]);
+
+    // CJK 标点 + 平假名 + 片假名整段（菜单里出现任何假名都能显示）
+    for (unsigned int c = 0x3000; c <= 0x30FF; c++)
+        cps.push_back(c);
+
+    // 物品名、服装名等外部表补充自己用到的字形。
+    // 必须在下面排序去重之前注入，否则重复码点会把图集撑大。
+    if (ImGuiI18n_ExtraCpsHook() != nullptr)
+        ImGuiI18n_ExtraCpsHook()(nLang, cps);
+
+    std::sort(cps.begin(), cps.end());
+    cps.erase(std::unique(cps.begin(), cps.end()), cps.end());
+    out.clear();
+    if (cps.empty())
+    {
+        out.push_back(0);
+        return;
+    }
+    for (size_t i = 0; i < cps.size(); )
+    {
+        unsigned int begin = cps[i];
+        unsigned int end = begin;
+        while (i + 1 < cps.size() && cps[i + 1] == end + 1) { i++; end = cps[i]; }
+        out.push_back((ImWchar)begin);
+        out.push_back((ImWchar)end);
+        i++;
+    }
+    out.push_back(0);
+}
+
+// 语言切换下拉框
+// 每一项都用「该语言自己的字体」渲染，避免出现「简体中文」的「简」由别的字体兜底
+// 而显得偏小的情况；某语种字体缺失时不列出。
+inline bool ImGuiI18n_DrawLanguageCombo(float width)
+{
+    ImFont** aSlots = ImGuiI18n_FontSlots();
+    const int nCur = ImGuiI18n_Language();
+    bool changed = false;
+
+    ImGui::SetNextItemWidth(width);
+    if (ImGui::BeginCombo("##i18n_language", ImGuiI18n_LanguageName(nCur)))
+    {
+        for (int i = 0; i < I18N_LANG_COUNT; i++)
+        {
+            if (!ImGuiI18n_LanguageAvailable(i))
+                continue;
+
+            ImFont* pFont = aSlots[ImGuiI18n_SlotForLanguage(i)];
+            if (pFont != nullptr)
+                ImGui::PushFont(pFont);
+
+            const bool bSel = (i == nCur);
+            if (ImGui::Selectable(ImGuiI18n_LanguageName(i), bSel))
+            {
+                ImGuiI18n_Language() = i;
+                ImGuiI18n_ApplyFont(); // 切语言同时切字形
+                changed = true;
+            }
+
+            if (pFont != nullptr)
+                ImGui::PopFont();
+        }
+        ImGui::EndCombo();
+    }
+    return changed;
+}

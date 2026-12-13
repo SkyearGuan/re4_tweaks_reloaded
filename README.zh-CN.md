@@ -1,0 +1,205 @@
+<div align="center">
+
+# RE4 Tweaks Reloaded
+
+**为《生化危机 4》UHD 移植版提供修复、画面调节与完整中文界面的插件。**
+
+[![版本](https://img.shields.io/badge/version-2.0.0-blue?style=flat-square)](CHANGELOG.md)
+[![平台](https://img.shields.io/badge/platform-Windows%20x86-lightgrey?style=flat-square)](#安装)
+[![语言](https://img.shields.io/badge/languages-7-orange?style=flat-square)](#语言)
+[![许可](https://img.shields.io/badge/license-zlib--style-green?style=flat-square)](LICENSE)
+
+[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md)
+
+</div>
+
+---
+
+## 这是什么
+
+RE4 Tweaks Reloaded 是 [re4_tweaks](https://github.com/nipkownix/re4_tweaks)（作者 **nipkownix**）的社区维护延续版，基于 1.9.1 源码继续开发。
+
+原插件的全部修复与调节功能一个不少，同时补上了它一直缺少的部分：一套完整的界面本地化、按语言区分的字形渲染，以及终于能用的输入法文本输入。
+
+本项目与 Capcom 无关，不包含也不修改任何游戏资源，只是一个在运行时挂进游戏的 `dinput8.dll`。
+
+## 2.0 新增内容
+
+| 改动 | 说明 |
+| --- | --- |
+| **界面完整本地化** | 菜单、选项、悬停提示、修改器各页、标志位编辑器、调试窗口，全部支持 English / 日本語 / 简体中文 / 繁體中文 / Español / Français / Deutsch。 |
+| **各语言使用本地字形** | 简体用微软雅黑、繁体用微軟正黑體、日语用游ゴシック，汉字按该语言习惯的字形绘制，不再借用别的语言的写法。 |
+| **游戏数据本地化** | 物品与武器名、分类筛选、服装、难度、352 个房间名、标志位分类与说明，中/日文界面下均已翻译。 |
+| **多语言搜索** | 所有搜索框同时匹配英文原名与各语言译名：输入 `Water`、`水面` 或 `水面の`，命中的是同一行。 |
+| **中文输入修复** | 输入法打出的中文不会再变成 `Äã` 这类拉丁符号。双字节编码与完整 Unicode 码点两条路径都已处理。 |
+| **不联网** | 在线更新模块已彻底移除。DLL 不发起任何外部连接，不会卡在 `api.github.com` 握手上，也不会提示把本地化版本覆盖成英文版。 |
+
+## 界面截图
+
+<p align="center">
+  <img src="docs/images/menu-zh-cn.png" width="32%" alt="简体中文设置菜单">
+  <img src="docs/images/menu-ja.png" width="32%" alt="日语设置菜单">
+  <img src="docs/images/trainer-zh-cn.png" width="32%" alt="已汉化的修改器物品列表">
+</p>
+
+## 语言
+
+界面语言在游戏内菜单切换（**F1 → 语言**），设置保存在 `re4_tweaks/language.ini`：
+
+```ini
+[IMGUI]
+Language=2
+```
+
+| 数值 | 语言 | 汉字/假名字体 |
+| --- | --- | --- |
+| `0` | English（默认） | — |
+| `1` | 日本語 | 游ゴシック / Meiryo / MS ゴシック |
+| `2` | 简体中文 | 微软雅黑 / 黑体 / 等线 / 宋体 |
+| `3` | 繁體中文 | 微軟正黑體 / 細明體 |
+| `4` | Español | — |
+| `5` | Français | — |
+| `6` | Deutsch | — |
+
+中日文字形全部调用系统自带字体，不打包字体文件，体积与原版一致——内置的只有原版本来就带的拉丁字体。系统中缺少某语言文字所需字体时，该语言不会出现在下拉框里；`language.ini` 里写入未知数值则回退英文。
+
+## 安装
+
+需要 Steam 版《生化危机 4（2005）/ UHD》，Windows 10 或 11，游戏本体为 32 位。
+
+1. 关闭游戏。
+2. 打开 `Steam\steamapps\common\Resident Evil 4\Bin32`。
+3. 把压缩包里的以下内容解压到该目录：
+   - `dinput8.dll`
+   - `dinput8.ini`
+   - 整个 `re4_tweaks` 文件夹（含 `re4_tweaks/language.ini`）
+4. 启动游戏，按 **F1** 打开设置菜单。
+
+所有选项也可以直接改 `dinput8.ini`，文件内有逐条注释。
+
+**Linux / Proton**——在游戏启动项里加入：
+
+```
+WINEDLLOVERRIDES="dinput8=n,b" %command%
+```
+
+**同时使用其他 `dinput8.dll` 模组**——同类插件不能共用同一个文件名。如果你还装了 Raz0r 的 *Ultimate Trainer Companion* 或别的 `dinput8` 模组，把本插件的文件改名为 `winmm.dll` 或 `xinput1_3.dll`，ini 同步改名即可。
+
+**卸载**——删除 `dinput8.dll`、`dinput8.ini` 和 `re4_tweaks` 文件夹。存档与游戏设置不受影响。
+
+## 功能一览
+
+原版插件的功能全部保留。
+
+<details>
+<summary><b>画面与性能</b></summary>
+
+- 调整视野（FOV）
+- 修复超宽屏比例（21:9 / 32:9）
+- 去除 16:10 下的上下黑边
+- 修复高 DPI 缩放导致的分辨率异常
+- 关闭垂直同步
+- 修复非 60Hz 全屏黑屏
+- 修复画面轻微模糊（顶点缓冲精度）
+- 关闭胶片颗粒
+- 恢复 GC 版景深模糊与开镜模糊
+- 无边框窗口
+- 用低 CPU 占用的帧率限制器替换原版
+- 通过 DXVK 启用 Vulkan 渲染
+- 多线程 DirectX 9 修复
+- EnableFastMath、PrecacheModels、RaiseVertexAlloc、RaiseInventoryAlloc
+</details>
+
+<details>
+<summary><b>操作</b></summary>
+
+- 鼠标转身（生化 5 式）
+- 原始鼠标输入
+- 键鼠翻转物品栏物品
+- 键鼠做摩托艇特技
+- QTE 按键可自定义，屏幕提示同步变化
+- 手柄灵敏度与 XInput 死区调节
+- 镜头与瞄准分离、狙击镜缩放与聚焦修复
+- 修复「重试/读取」界面的鼠标误选
+- 无需举枪即可换弹
+- 冲刺改为切换
+</details>
+
+<details>
+<summary><b>玩法、修复与还原</b></summary>
+
+- 60 FPS 相关修复（掉落物速度、门与抽屉、QTE 判定、后退转身、艾什莉物理）
+- 激光颜色自定义（含彩虹激光）
+- 恢复拾取界面的透明效果
+- 关闭失效的 Filter03 橙色滤镜
+- 音乐 / 音效 / 过场音量分开调节
+- 恢复演示视频
+- NTSC 模式
+- 跳过开场厂标
+- 艾什莉章节的日版固定视角
+- 过场中里昂的黑帮装
+- 暴力等级覆盖、静音铠甲艾什莉、艾什莉背摔
+- 持玛蒂尔达时快速转身
+- 非美式键盘的按键图标回退
+- 存档跨账号转移（移除 SteamID 校验）
+- 自动应用 4GB 补丁
+</details>
+
+<details>
+<summary><b>模组与调试</b></summary>
+
+- 启用游戏内未使用的调试菜单（“tool menu”）并追加自定义项
+- ModExpansion 挂钩（生成敌人时指定速度与体型）
+- 命令行参数支持
+- Ditman 技巧修复
+- 关闭 QTE / 自动完成连打 QTE
+- 高分辨率 SFD 影片支持
+- **修改器**——生命、弹药、物品管理、标志位编辑、房间跳转等，界面与数据均已翻译
+</details>
+
+## 从源码编译
+
+需要 Visual Studio 2022，并安装 **使用 C++ 的桌面开发**工作负载。
+
+```bat
+git clone https://github.com/<你的账号>/re4_tweaks_reloaded.git
+cd re4_tweaks_reloaded
+msbuild re4_tweaks.sln /p:Configuration=Release /p:Platform=Win32 /p:PostBuildEventUseInBuild=false
+```
+
+产物为 `dllmain\Release\dinput8.dll`。要组装成可发布的目录：
+
+```bat
+copy settings\settings.ini dinput8.ini
+xcopy /E /I dist\Bin32\re4_tweaks Release\re4_tweaks
+```
+
+第三方库已全部内置在 `external/`，无需初始化子模块。`dllmain/gitparams.h` 由编译过程根据 git 版本自动生成，不纳入版本管理。
+
+译文不要直接改生成出来的头文件。唯一的数据源是 `tools/i18n/data/strings.tsv`，改完后运行：
+
+```powershell
+pwsh -File tools/i18n/generate.ps1
+```
+
+脚本会逐条核对 `printf` 占位符与英文原文是否一致，然后重写 `dllmain/ImGuiI18n.h`。列的含义与新增语言的步骤见 [docs/LANGUAGES.md](docs/LANGUAGES.md)。
+
+## 已知限制
+
+- 代码基线是上游 **1.9.1**，之后的上游提交尚未合并。
+- 字形依赖系统字体。若系统精简掉了中日文字体，对应语言无法选择。
+- 输入法的候选框不会跟随输入位置，拼音未上屏时也不会显示在框内。这属于即时渲染界面的限制，与译文无关。
+- 仅在 Steam 版、Windows 10 / 11 上验证过，其他商店版本未测试。
+
+## 致谢
+
+- **nipkow / [nipkownix](https://github.com/nipkownix)**——原版 [re4_tweaks](https://github.com/nipkownix/re4_tweaks) 的作者，本项目的一切都建立在他的工作之上。
+- **[emoose](https://github.com/emoose)**——大部分修复背后的逆向分析与研究。
+- **MeganGrass**——逆向分析协助。
+- 以及所有上游贡献者，他们的补丁仍在当前代码中。
+
+内置第三方代码：[Dear ImGui](https://github.com/ocornut/imgui)、[spdlog](https://github.com/gabime/spdlog)、[SimpleIni](https://github.com/brofield/simpleini)、[DirectXMath](https://github.com/microsoft/DirectXMath)、[nlohmann/json](https://github.com/nlohmann/json)、[injector](https://github.com/thelink2012/injector)、[ModUtils](https://github.com/CookiePLMonster/ModUtils)、[Logging](https://github.com/elishacloud/Logging)、[ImGuiFileDialog](https://github.com/aiekick/ImGuiFileDialog)、[freetype](https://freetype.org/)、[miniz](https://github.com/richgel999/miniz)、[DXVK](https://github.com/doitsujin/dxvk)。
+
+## 许可
+
+沿用原项目的 zlib 式许可，详见 [LICENSE](LICENSE)。本项目是 re4_tweaks 的修改版本，改动记录见 [CHANGELOG.md](CHANGELOG.md) 与 [NOTICE.md](NOTICE.md)，这是许可条款的要求。

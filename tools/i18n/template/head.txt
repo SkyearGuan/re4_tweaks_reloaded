@@ -1,0 +1,59 @@
+// 多语言支持（English / 日本語 / 简体中文 / 繁體中文 / Español / Français / Deutsch）
+// 本文件由 tools/i18n/generate.ps1 从 tools/i18n/data/strings.tsv 生成，请勿手改。
+// Generated from tools/i18n/data/strings.tsv by tools/i18n/generate.ps1 - do not edit by hand.
+#pragma once
+#include <string>
+#include <cstring>
+#include <unordered_map>
+#include <vector>
+#include <algorithm>
+#include "imgui.h"
+
+// 菜单语言索引（同时决定下拉框顺序）
+enum ImGuiI18nLanguage
+{
+    I18N_LANG_ENGLISH = 0,
+    I18N_LANG_JAPANESE,
+    I18N_LANG_ZH_CN,
+    I18N_LANG_ZH_TW,
+    I18N_LANG_SPANISH,
+    I18N_LANG_FRENCH,
+    I18N_LANG_GERMAN,
+    I18N_LANG_COUNT
+};
+
+// 当前菜单语言，默认英语
+inline int& ImGuiI18n_Language()
+{
+    static int nLanguage = I18N_LANG_ENGLISH;
+    return nLanguage;
+}
+
+// CJK 字体是否成功加载（找不到系统中文字体/日文字体时只保留拉丁语系，避免显示方块）
+inline bool& ImGuiI18n_CJKFontLoaded()
+{
+    static bool bLoaded = true;
+    return bLoaded;
+}
+
+// 补充字形的钩子：物品名、服装名等表可以把自己用到的码点交进来，
+// 在图集收集范围之前由 ImGuiI18nFonts.h 调用，避免重复码点撑大图集。
+typedef void (*ImGuiI18n_CpsHook)(int nLang, std::vector<unsigned int>& cps);
+
+inline ImGuiI18n_CpsHook& ImGuiI18n_ExtraCpsHook()
+{
+    static ImGuiI18n_CpsHook pHook = nullptr;
+    return pHook;
+}
+
+// 旧接口兼容
+inline bool& ImGuiI18n_ChineseFontLoaded()
+{
+    return ImGuiI18n_CJKFontLoaded();
+}
+
+// 第 0 列 = 日语，之后依次 简体 / 繁体 / 西班牙语 / 法语 / 德语，与语言索引 1..6 一一对应
+struct ImGuiI18nEntry { const char* en; const char* l[6]; };
+
+static const ImGuiI18nEntry kImGuiI18nTable[] =
+{

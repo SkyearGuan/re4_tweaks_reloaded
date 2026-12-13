@@ -1,0 +1,26 @@
+# Notice
+
+**RE4 Tweaks Reloaded is a modified version of `re4_tweaks`.**
+
+- Original work: *re4_tweaks* — Copyright (C) 2021 nipkow
+  <https://github.com/nipkownix/re4_tweaks>
+- This repository is based on the upstream 1.9.1 source tree and is maintained independently.
+- It is **not** the original software, and it is not published, endorsed or supported by the original author.
+- It is not affiliated with, endorsed by, or licensed by Capcom. *Resident Evil 4* and all related assets are property of their respective owners. No game assets are distributed here.
+
+## What was changed
+
+A summary — the full list is in [CHANGELOG.md](CHANGELOG.md):
+
+1. Added a localization layer (`dllmain/ImGuiI18n*.h`) covering the entire interface in seven languages, with per-language font atlases built from system fonts.
+2. Translated item names, categories, costumes, difficulties, room names, flag categories and flag descriptions for Simplified Chinese, Traditional Chinese and Japanese.
+3. Extended the search boxes so they match translated strings as well as the English originals.
+4. Rewrote the text input path to accept IME input on an ANSI window.
+5. Removed the online update checker and every network request it performed.
+6. Changed the version number to 2.0.0 and reorganized the build tree (vendored third-party libraries, `tools/i18n/` translation pipeline).
+
+## Third-party components
+
+`external/`, `dxvk/` and `includes/` contain code from other projects, each under its own license. Their copyright notices are kept in place. See the Credits section of the [README](README.md) for the list.
+
+The license of the original project is reproduced verbatim in [LICENSE](LICENSE) and must not be removed or altered.

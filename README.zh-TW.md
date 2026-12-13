@@ -1,0 +1,205 @@
+<div align="center">
+
+# RE4 Tweaks Reloaded
+
+**為《惡靈古堡 4》UHD 移植版提供修正、畫面調整與完整中文介面的外掛。**
+
+[![版本](https://img.shields.io/badge/version-2.0.0-blue?style=flat-square)](CHANGELOG.md)
+[![平台](https://img.shields.io/badge/platform-Windows%20x86-lightgrey?style=flat-square)](#安裝)
+[![語言](https://img.shields.io/badge/languages-7-orange?style=flat-square)](#語言)
+[![授權](https://img.shields.io/badge/license-zlib--style-green?style=flat-square)](LICENSE)
+
+[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md)
+
+</div>
+
+---
+
+## 這是什麼
+
+RE4 Tweaks Reloaded 是 [re4_tweaks](https://github.com/nipkownix/re4_tweaks)（作者 **nipkownix**）的社群維護續作，以 1.9.1 原始碼為基礎繼續開發。
+
+原外掛的修正與調整功能一項都沒少，同時補上它長久缺少的部分：完整的介面在地化、依語言區分的字形呈現，以及終於能正常運作的輸入法文字輸入。
+
+本專案與 Capcom 無關，不含也不修改任何遊戲資源，只是一個在執行時掛入遊戲的 `dinput8.dll`。
+
+## 2.0 新增內容
+
+| 變更 | 說明 |
+| --- | --- |
+| **介面完整在地化** | 選單、選項、游標提示、修改器各頁、旗標編輯器、除錯視窗，全部支援 English / 日本語 / 简体中文 / 繁體中文 / Español / Français / Deutsch。 |
+| **各語言使用當地字形** | 簡體用微軟雅黑、繁體用微軟正黑體、日文用游ゴシック，漢字以該語言的習慣字形繪製，不再借用其他語言的寫法。 |
+| **遊戲資料在地化** | 物品與武器名稱、分類篩選、服裝、難度、352 個房間名稱、旗標分類與說明，在中／日文介面下皆已翻譯。 |
+| **多語言搜尋** | 所有搜尋框同時比對英文原名與各語言譯名：輸入 `Water`、`水面` 或 `水面の`，命中同一列。 |
+| **中文輸入修正** | 輸入法打出的中文不再變成 `Äã` 這類拉丁符號。雙位元組編碼與完整 Unicode 碼點兩條路徑都已處理。 |
+| **不連網** | 線上更新模組已完全移除。DLL 不發出任何外部連線，不會卡在 `api.github.com` 握手，也不會提示把在地化版本覆蓋成英文版。 |
+
+## 介面截圖
+
+<p align="center">
+  <img src="docs/images/menu-zh-cn.png" width="32%" alt="簡體中文設定選單">
+  <img src="docs/images/menu-ja.png" width="32%" alt="日文設定選單">
+  <img src="docs/images/trainer-zh-cn.png" width="32%" alt="已中文化的修改器物品清單">
+</p>
+
+## 語言
+
+介面語言在遊戲內選單切換（**F1 → 語言**），設定儲存在 `re4_tweaks/language.ini`：
+
+```ini
+[IMGUI]
+Language=3
+```
+
+| 數值 | 語言 | 漢字／假名字型 |
+| --- | --- | --- |
+| `0` | English（預設） | — |
+| `1` | 日本語 | 游ゴシック / Meiryo / MS ゴシック |
+| `2` | 简体中文 | 微軟雅黑 / 黑体 / 等线 / 宋体 |
+| `3` | 繁體中文 | 微軟正黑體 / 細明體 |
+| `4` | Español | — |
+| `5` | Français | — |
+| `6` | Deutsch | — |
+
+中日文字形全部取自系統字型，不打包字型檔，體積與原版相同——內建的只有原版本來就附的拉丁字型。系統若缺少某語言所需的字型，該語言不會出現在下拉選單中；`language.ini` 填入未知數值則回復為英文。
+
+## 安裝
+
+需要 Steam 版《惡靈古堡 4（2005）/ UHD》，Windows 10 或 11，遊戲本體為 32 位元。
+
+1. 關閉遊戲。
+2. 開啟 `Steam\steamapps\common\Resident Evil 4\Bin32`。
+3. 將壓縮檔中的下列內容解壓縮到該目錄：
+   - `dinput8.dll`
+   - `dinput8.ini`
+   - 整個 `re4_tweaks` 資料夾（含 `re4_tweaks/language.ini`）
+4. 啟動遊戲，按 **F1** 開啟設定選單。
+
+所有選項也可以直接編輯 `dinput8.ini`，檔案內有逐項註解。
+
+**Linux / Proton**——在遊戲啟動選項加入：
+
+```
+WINEDLLOVERRIDES="dinput8=n,b" %command%
+```
+
+**同時使用其他 `dinput8.dll` 模組**——同類外掛不能共用檔名。若你另外安裝了 Raz0r 的 *Ultimate Trainer Companion* 或其他 `dinput8` 模組，請把本外掛改名為 `winmm.dll` 或 `xinput1_3.dll`，ini 一併改名。
+
+**移除**——刪除 `dinput8.dll`、`dinput8.ini` 與 `re4_tweaks` 資料夾。存檔與遊戲設定不受影響。
+
+## 功能一覽
+
+原版外掛的功能全部保留。
+
+<details>
+<summary><b>畫面與效能</b></summary>
+
+- 調整視野（FOV）
+- 修正超寬比例（21:9 / 32:9）
+- 移除 16:10 下的上下黑邊
+- 修正高 DPI 縮放造成的解析度異常
+- 關閉垂直同步
+- 修正非 60Hz 全螢幕黑屏
+- 修正畫面輕微模糊（頂點緩衝精度）
+- 關閉底片顆粒
+- 還原 GC 版景深模糊與開鏡模糊
+- 無邊框視窗
+- 以低 CPU 佔用的張數限制器取代原版
+- 透過 DXVK 啟用 Vulkan 算繪
+- 多執行緒 DirectX 9 修正
+- EnableFastMath、PrecacheModels、RaiseVertexAlloc、RaiseInventoryAlloc
+</details>
+
+<details>
+<summary><b>操作</b></summary>
+
+- 滑鼠轉身（生化 5 式）
+- 原始滑鼠輸入
+- 鍵鼠翻轉物品欄物品
+- 鍵鼠做水上摩托車特技
+- QTE 按鍵可自訂，螢幕提示同步變化
+- 手把靈敏度與 XInput 死區調整
+- 鏡頭與瞄準分離、狙擊鏡縮放與對焦修正
+- 修正「重試／讀取」畫面的滑鼠誤選
+- 不必舉槍即可換彈
+- 衝刺改為切換
+</details>
+
+<details>
+<summary><b>玩法、修正與還原</b></summary>
+
+- 60 FPS 相關修正（掉落物速度、門與抽屜、QTE 判定、倒退轉身、艾殊莉物理）
+- 雷射顏色自訂（含彩虹雷射）
+- 還原拾取畫面的透明效果
+- 關閉失效的 Filter03 橘色濾鏡
+- 音樂／音效／過場音量分開調整
+- 還原示範影片
+- NTSC 模式
+- 略過開場廠標
+- 艾殊莉章節的日版固定視角
+- 過場中里昂的黑幫裝
+- 暴力等級覆寫、靜音鎧甲艾殊莉、艾殊莉背摔
+- 持瑪蒂爾達時快速轉身
+- 非美式鍵盤的按鍵圖示退回
+- 存檔跨帳號轉移（移除 SteamID 檢查）
+- 自動套用 4GB 修補
+</details>
+
+<details>
+<summary><b>模組與除錯</b></summary>
+
+- 啟用遊戲內未使用的除錯選單（「tool menu」）並追加自訂項目
+- ModExpansion 掛鉤（生成敵人時指定速度與體型）
+- 命令列參數支援
+- Ditman 技巧修正
+- 關閉 QTE／自動完成連打 QTE
+- 高解析度 SFD 影片支援
+- **修改器**——生命、彈藥、物品管理、旗標編輯、房間跳轉等，介面與資料皆已翻譯
+</details>
+
+## 從原始碼編譯
+
+需要 Visual Studio 2022，並安裝 **使用 C++ 的桌面開發**工作負載。
+
+```bat
+git clone https://github.com/<你的帳號>/re4_tweaks_reloaded.git
+cd re4_tweaks_reloaded
+msbuild re4_tweaks.sln /p:Configuration=Release /p:Platform=Win32 /p:PostBuildEventUseInBuild=false
+```
+
+產物為 `dllmain\Release\dinput8.dll`。若要組成可發布的目錄：
+
+```bat
+copy settings\settings.ini dinput8.ini
+xcopy /E /I dist\Bin32\re4_tweaks Release\re4_tweaks
+```
+
+第三方函式庫已全部內建於 `external/`，不需初始化子模組。`dllmain/gitparams.h` 於編譯時依 git 版本自動產生，不納入版本控制。
+
+譯文請勿直接修改產生出來的標頭檔。唯一資料來源是 `tools/i18n/data/strings.tsv`，修改後執行：
+
+```powershell
+pwsh -File tools/i18n/generate.ps1
+```
+
+指令碼會逐條核對 `printf` 佔位符與英文原文是否一致，再改寫 `dllmain/ImGuiI18n.h`。欄位定義與新增語言的步驟見 [docs/LANGUAGES.md](docs/LANGUAGES.md)。
+
+## 已知限制
+
+- 程式碼基準為上游 **1.9.1**，之後的上游提交尚未合併。
+- 字形依賴系統字型。若系統精簡掉中日文字型，對應語言無法選擇。
+- 輸入法的候選視窗不會跟隨輸入位置，拼音未上畫時也不會顯示在框內。這屬於即時算繪介面的限制，與譯文無關。
+- 僅在 Steam 版、Windows 10 / 11 驗證過，其他商店版本未測試。
+
+## 致謝
+
+- **nipkow / [nipkownix](https://github.com/nipkownix)**——原版 [re4_tweaks](https://github.com/nipkownix/re4_tweaks) 的作者，本專案的一切建立在他的工作之上。
+- **[emoose](https://github.com/emoose)**——大部分修正背後的逆向分析與研究。
+- **MeganGrass**——逆向分析協助。
+- 以及所有上游貢獻者，他們的修補仍在目前的程式碼中。
+
+內建第三方程式碼：[Dear ImGui](https://github.com/ocornut/imgui)、[spdlog](https://github.com/gabime/spdlog)、[SimpleIni](https://github.com/brofield/simpleini)、[DirectXMath](https://github.com/microsoft/DirectXMath)、[nlohmann/json](https://github.com/nlohmann/json)、[injector](https://github.com/thelink2012/injector)、[ModUtils](https://github.com/CookiePLMonster/ModUtils)、[Logging](https://github.com/elishacloud/Logging)、[ImGuiFileDialog](https://github.com/aiekick/ImGuiFileDialog)、[freetype](https://freetype.org/)、[miniz](https://github.com/richgel999/miniz)、[DXVK](https://github.com/doitsujin/dxvk)。
+
+## 授權
+
+沿用原專案的 zlib 式授權，詳見 [LICENSE](LICENSE)。本專案是 re4_tweaks 的修改版本，變更記錄見 [CHANGELOG.md](CHANGELOG.md) 與 [NOTICE.md](NOTICE.md)，此為授權條款的要求。

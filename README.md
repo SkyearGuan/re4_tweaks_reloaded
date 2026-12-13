@@ -1,0 +1,205 @@
+<div align="center">
+
+# RE4 Tweaks Reloaded
+
+**Bug fixes, display tweaks and a fully localized UI for the UHD port of Resident Evil 4.**
+
+[![Version](https://img.shields.io/badge/version-2.0.0-blue?style=flat-square)](CHANGELOG.md)
+[![Platform](https://img.shields.io/badge/platform-Windows%20x86-lightgrey?style=flat-square)](#installation)
+[![Languages](https://img.shields.io/badge/languages-7-orange?style=flat-square)](#languages)
+[![License](https://img.shields.io/badge/license-zlib--style-green?style=flat-square)](LICENSE)
+
+[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md)
+
+</div>
+
+---
+
+## About
+
+RE4 Tweaks Reloaded is a community-maintained continuation of [re4_tweaks](https://github.com/nipkownix/re4_tweaks) by **nipkownix**, rebuilt on top of the 1.9.1 source tree.
+
+It keeps everything the original plugin does — the fix and tweak list further down is unchanged — and adds what the project was missing for non-English players: a complete interface localization layer, per-language glyph rendering, and a text input path that finally works with IMEs.
+
+The project is not affiliated with Capcom. It ships no game assets: it is a single `dinput8.dll` that hooks into the game at runtime.
+
+## What's new in 2.0
+
+| Change | Detail |
+| --- | --- |
+| **Complete UI localization** | Every menu, option, tooltip, trainer page, flag editor and debug window is translated into English, 日本語, 简体中文, 繁體中文, Español, Français and Deutsch. |
+| **Native glyphs per language** | Each language is drawn with its own system font — 微软雅黑 for Simplified, 微軟正黑體 for Traditional, 游ゴシック for Japanese — so kanji look the way a native reader expects instead of borrowing another language's shapes. |
+| **Localized game data** | Item and weapon names, category filters, costumes, difficulty names, all 352 room names, flag categories and flag descriptions are translated for Chinese and Japanese. |
+| **Multilingual search** | Every search box matches the English original *and* the translations at once — type `Water`, `水面` or `水面の` and get the same row. |
+| **IME input fixed** | Chinese and Japanese input no longer turns into `Äã`-style Latin garbage. Both DBCS byte pairs and full Unicode code points are handled. |
+| **No network access** | The online updater was removed entirely. The DLL makes no outbound connection, so it never stalls on a slow `api.github.com` handshake and never offers to replace your localized build with an English one. |
+
+## Screenshots
+
+<p align="center">
+  <img src="docs/images/menu-zh-cn.png" width="32%" alt="Simplified Chinese configuration menu">
+  <img src="docs/images/menu-ja.png" width="32%" alt="Japanese configuration menu">
+  <img src="docs/images/trainer-zh-cn.png" width="32%" alt="Localized trainer with translated item names">
+</p>
+
+## Languages
+
+The interface language is chosen in the in-game menu (**F1 → Language**) and stored in `re4_tweaks/language.ini`:
+
+```ini
+[IMGUI]
+Language=2
+```
+
+| Value | Language | Font used for CJK glyphs |
+| --- | --- | --- |
+| `0` | English *(default)* | — |
+| `1` | 日本語 | 游ゴシック / Meiryo / MS ゴシック |
+| `2` | 简体中文 | 微软雅黑 / 黑体 / 等线 / 宋体 |
+| `3` | 繁體中文 | 微軟正黑體 / 細明體 |
+| `4` | Español | — |
+| `5` | Français | — |
+| `6` | Deutsch | — |
+
+CJK glyphs come from system fonts instead of bundled files, so the download stays the same size as the original plugin — the only embedded typeface is the Latin one upstream already shipped. If a language's font chain cannot be resolved, that language is hidden from the dropdown, and an unknown value in `language.ini` falls back to English.
+
+## Installation
+
+Requires the Steam release of **Resident Evil 4 (2005) / UHD** — Windows 10 or 11, 32-bit game.
+
+1. Close the game.
+2. Open `Steam\steamapps\common\Resident Evil 4\Bin32`.
+3. Extract into that folder:
+   - `dinput8.dll`
+   - `dinput8.ini`
+   - the whole `re4_tweaks` folder, including `re4_tweaks/language.ini`
+4. Start the game and press **F1** to open the configuration menu.
+
+Every option can also be edited by hand in `dinput8.ini`; the file documents itself.
+
+**Linux / Proton** — add this to the game's launch options:
+
+```
+WINEDLLOVERRIDES="dinput8=n,b" %command%
+```
+
+**Running another `dinput8.dll` mod** — plugins cannot share a file name. If you also use Raz0r's *Ultimate Trainer Companion* or any other `dinput8` mod, rename this one to `winmm.dll` or `xinput1_3.dll` and rename its ini to match.
+
+**Uninstalling** — delete `dinput8.dll`, `dinput8.ini` and the `re4_tweaks` folder. Saves and game settings are untouched.
+
+## Features
+
+Everything from the original plugin is still here.
+
+<details>
+<summary><b>Display &amp; performance</b></summary>
+
+- Increase FOV
+- Fix ultrawide aspect ratio (21:9 and 32:9)
+- Remove black bars in 16:10
+- Fix DPI scaling and high-DPI resolution issues
+- Disable V-Sync
+- Fix the fullscreen black screen issue on non-60 Hz displays
+- Fix blurry image (vertex buffer precision)
+- Disable film grain
+- Enable GC blur and GC scope blur
+- Borderless window mode
+- Replace the frame limiter with a lower-CPU-usage one
+- Vulkan renderer through DXVK
+- Multithreaded DirectX 9 fixes
+- EnableFastMath, PrecacheModels, RaiseVertexAlloc, RaiseInventoryAlloc
+</details>
+
+<details>
+<summary><b>Input</b></summary>
+
+- Mouse turning (RE5-style)
+- Raw mouse input
+- Keyboard and mouse item flipping in the inventory
+- Jet Ski tricks with keyboard and mouse
+- Rebindable QTE keys with matching on-screen prompts
+- Controller sensitivity and XInput deadzone control
+- Detach camera from aim, fix sniper zoom and sniper focus
+- Fix the "Retry/Load" mouse selector bug
+- Allow reloading without aiming
+- Sprint toggle
+</details>
+
+<details>
+<summary><b>Gameplay, fixes &amp; restoration</b></summary>
+
+- 60 FPS fixes (falling items, doors, drawers, QTE timing, backwards turn, Ashley physics)
+- Override laser color, including Rainbow Laser
+- Restore pickup screen transparency
+- Disable the broken Filter03 orange tint
+- Separate music / SFX / cutscene volume sliders
+- Restore demo videos
+- NTSC mode
+- Skip intro logos
+- Ashley's Japanese-only fixed camera angles
+- Leon's mafia outfit in cutscenes
+- Violence level override, silent armored Ashley, Ashley suplex
+- Quickturn while holding the Matilda
+- Key icon fallback for non-US keyboard layouts
+- Savegame transfers (SteamID check removed)
+- 4GB patch applied automatically
+</details>
+
+<details>
+<summary><b>Modding &amp; debug</b></summary>
+
+- Enable the unused in-game debug menu ("tool menu") with extra entries
+- ModExpansion hooks (enemy speed and scale on spawn)
+- Command-line parameter support
+- Ditman glitch fix
+- Disable QTE / automatic QTE mashing
+- High resolution SFD movie support
+- **Trainer** — health, ammo, item manager, flag editor, room jump and more, now fully translated
+</details>
+
+## Building from source
+
+Visual Studio 2022 with the **Desktop development with C++** workload is required.
+
+```bat
+git clone https://github.com/<your-account>/re4_tweaks_reloaded.git
+cd re4_tweaks_reloaded
+msbuild re4_tweaks.sln /p:Configuration=Release /p:Platform=Win32 /p:PostBuildEventUseInBuild=false
+```
+
+The build produces `dllmain\Release\dinput8.dll`. To assemble a distributable folder:
+
+```bat
+copy settings\settings.ini dinput8.ini
+xcopy /E /I dist\Bin32\re4_tweaks Release\re4_tweaks
+```
+
+All third-party libraries are vendored under `external/`, so no submodule initialisation is needed. `dllmain/gitparams.h` is generated from the current git revision during the build and is not tracked.
+
+Translations are never edited in the generated header. The single source of truth is `tools/i18n/data/strings.tsv`; after editing it, run:
+
+```powershell
+pwsh -File tools/i18n/generate.ps1
+```
+
+The script checks every `printf` placeholder against the English original and rewrites `dllmain/ImGuiI18n.h`. Column layout and the steps for adding a language are in [docs/LANGUAGES.md](docs/LANGUAGES.md).
+
+## Known limitations
+
+- The codebase is based on upstream **1.9.1**. Upstream commits after that release are not merged yet.
+- Glyph rendering depends on system fonts. On a Windows install stripped of CJK fonts, those languages cannot be selected.
+- The IME candidate window does not follow the text field, and the composition string only appears after it is committed. That is a limitation of the immediate-mode UI layer, not of the translations.
+- Tested on Windows 10 and 11 with the Steam release. Other store versions are untested.
+
+## Credits
+
+- **nipkow / [nipkownix](https://github.com/nipkownix)** — author of the original [re4_tweaks](https://github.com/nipkownix/re4_tweaks), without which this project would not exist.
+- **[emoose](https://github.com/emoose)** — the reverse engineering and research behind most of the fixes.
+- **MeganGrass** — reverse engineering assistance.
+- Every upstream contributor whose patches are still part of this tree.
+
+Bundled third-party code: [Dear ImGui](https://github.com/ocornut/imgui), [spdlog](https://github.com/gabime/spdlog), [SimpleIni](https://github.com/brofield/simpleini), [DirectXMath](https://github.com/microsoft/DirectXMath), [nlohmann/json](https://github.com/nlohmann/json), [injector](https://github.com/thelink2012/injector), [ModUtils](https://github.com/CookiePLMonster/ModUtils), [Logging](https://github.com/elishacloud/Logging), [ImGuiFileDialog](https://github.com/aiekick/ImGuiFileDialog), [freetype](https://freetype.org/), [miniz](https://github.com/richgel999/miniz), [DXVK](https://github.com/doitsujin/dxvk).
+
+## License
+
+Released under the same zlib-style license as the original project — see [LICENSE](LICENSE). This is a modified version of re4_tweaks; the changes are documented in [CHANGELOG.md](CHANGELOG.md) and [NOTICE.md](NOTICE.md), as the license requires.

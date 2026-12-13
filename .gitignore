@@ -1,0 +1,57 @@
+# ---------------------------------------------------------------- build output
+Release/
+Debug/
+*/Release/
+*/Debug/
+ipch/
+.vs/
+.vsconfig/
+*.tlog
+*.lastbuildstate
+*.obj
+*.pdb
+*.ilk
+
+# Visual Studio
+*.db
+*.opendb
+*.vcxproj.user
+*.suo
+*.user
+*.sdf
+*.opensdf
+*.aps
+
+# Compiled objects and libraries
+*.slo
+*.lo
+*.o
+*.a
+*.la
+*.lai
+*.so
+*.dylib
+
+# Generated during the build
+dllmain/gitparams.h
+
+# Local only: configs produced by copying settings/, run logs, packaged archives
+dinput8.ini
+trainer.ini
+*.log
+*.zip
+*.rar
+*.7z
+CrashDumps/
+Bin32/
+*.bak
+*.bak_*
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editors
+.vscode/
+.idea/

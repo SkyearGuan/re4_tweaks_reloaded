@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Original project
+    url: https://github.com/nipkownix/re4_tweaks
+    about: Bugs that also reproduce with the unmodified re4_tweaks 1.9.1 belong upstream, not here.
+  - name: Game crashes or fails to load
+    url: https://www.re4hd.com/?p=9454
+    about: Verify your game files first — incomplete installs cause most load failures.
