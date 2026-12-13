@@ -65,6 +65,11 @@ and put the thing they came for at the top.
 
 - **Download link and install steps first**, before anything else. Nobody should have to scroll past a
   wall of bullets to find the zip, and nobody should have to ask where the files go.
+- **A delta against the previous stable release, never against the previews.** A reader arrives from
+  `2.0.0` and wants to know what changed for *them*, not what changed between `rc2` and `rc3`. Say the
+  baseline out loud — `What's new since 2.0.0` as the subheading, one italic line stating that a reader
+  of the `2.1.0` preview builds already has all of it — and write the install note against that
+  baseline too (`Upgrading from 2.0.0?`), not against "2.0.0 or an rc build".
 - **Two languages, English first, then Simplified Chinese.** Every release gets both, whatever language
   the code or the commit message happens to be in. The two halves are separated by a blank line and
   their own `##` heading only — no `---` rule between them, the page is already full of lines.
