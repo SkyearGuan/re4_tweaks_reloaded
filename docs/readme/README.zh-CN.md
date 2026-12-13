@@ -2,7 +2,7 @@
 
 # RE4 Tweaks Reloaded
 
-**为《生化危机 4》UHD 移植版提供修复、画面调节与完整中文界面的插件。**
+**为《生化危机 4》2014 年 Steam 版提供修复、画面调节与完整中文界面的插件。**
 
 [![download](https://img.shields.io/github/v/release/SkyearGuan/re4_tweaks_reloaded?style=flat-square&label=download&color=2ea44f)](https://github.com/SkyearGuan/re4_tweaks_reloaded/releases/latest)
 [![build](https://github.com/SkyearGuan/re4_tweaks_reloaded/actions/workflows/ci.yml/badge.svg)](https://github.com/SkyearGuan/re4_tweaks_reloaded/actions/workflows/ci.yml)
@@ -23,6 +23,14 @@ RE4 Tweaks Reloaded 是 [re4_tweaks](https://github.com/nipkownix/re4_tweaks)（
 修复与调节功能沿用原插件，一项没改，功能列表在下面。这个版本加的是本地化部分：界面翻译、按语言调用字形，以及能接收输入法的文本输入。
 
 本项目与 Capcom 无关，不包含也不修改任何游戏资源，只是一个在运行时挂进游戏的 `dinput8.dll`。
+
+## 适用的游戏版本
+
+只针对一个版本：Capcom 于 2014 年 2 月在 Steam 上架的 Windows 版，**app 254700**。发行时名为 **Resident Evil 4 Ultimate HD Edition**（中文玩家一般叫「终极高清版」），2022 年 12 月 22 日在 Steam 商店改名为 **Resident Evil 4 (2005)**；日区、韩区商店显示为 **Biohazard 4 (2005)**。
+
+它不是 2007 年的 PC 移植版，不是 2011 年的 Xbox 360 / PS3 高清合集，也不是 2023 年的重制版 —— 插件挂的是 `Bin32` 里的 `bio4.exe`，别的版本没有可挂的目标。
+
+**支持的游戏版本：** `1.0.6`（2014 年原版）与 `1.1.0`（2018 年 2 月更新），包含日版 `1.0.6j`、德国删减版 `1.0.6g` 与调试版。版本号读的是标题画面输出的字符串。其他版本（例如更早的 `1.0.2`）会弹出「This version of Resident Evil 4 is not supported」，插件自行停用，不会硬挂上去。
 
 ## 相对 1.9.1 的改动
 
@@ -70,7 +78,7 @@ LangVer=3
 
 **下载**：到 [最新版本](https://github.com/SkyearGuan/re4_tweaks_reloaded/releases/latest) 页面下载 `.zip`，解压即用，不需要装任何编译工具。
 
-需要 Steam 版《生化危机 4（2005）/ UHD》，Windows 10 或 11，游戏本体为 32 位。
+需要 2014 年 Steam 版，游戏版本 `1.0.6` 或 `1.1.0`，Windows 10 或 11，游戏本体为 32 位。2023 年重制版不支持。
 
 1. 关闭游戏。
 2. 打开 `Steam\steamapps\common\Resident Evil 4\Bin32`。

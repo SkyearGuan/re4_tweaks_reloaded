@@ -2,7 +2,7 @@
 
 # RE4 Tweaks Reloaded
 
-**『バイオハザード4』UHD 版の不具合修正・描画調整と、完全な日本語 UI を提供するプラグイン。**
+**2014 年に Steam で配信された『バイオハザード4』の不具合修正・描画調整と、完全な日本語 UI を提供するプラグイン。**
 
 [![download](https://img.shields.io/github/v/release/SkyearGuan/re4_tweaks_reloaded?style=flat-square&label=download&color=2ea44f)](https://github.com/SkyearGuan/re4_tweaks_reloaded/releases/latest)
 [![build](https://github.com/SkyearGuan/re4_tweaks_reloaded/actions/workflows/ci.yml/badge.svg)](https://github.com/SkyearGuan/re4_tweaks_reloaded/actions/workflows/ci.yml)
@@ -23,6 +23,14 @@ RE4 Tweaks Reloaded は、**nipkownix** 氏による [re4_tweaks](https://github
 修正・調整機能はオリジナルのままで、一覧は下にあります。この版で加えたのはローカライズ部分です。UI の翻訳、言語ごとの字形レンダリング、IME からの入力を扱えるテキスト入力です。
 
 本プロジェクトは Capcom とは無関係です。ゲームのアセットを同梱・改変することはなく、実行時にゲームへ読み込まれる `dinput8.dll` ひとつで動作します。
+
+## 対象となるゲーム
+
+対象は 1 つだけです。Capcom が 2014 年 2 月に Steam で配信した Windows 版、**app 254700**。発売時の名称は **バイオハザード4 Ultimate HD Edition**、2022 年 12 月 22 日に Steam ストアで **Biohazard 4 (2005)** に改名されました（英語圏の表記は Resident Evil 4 (2005)）。MOD 界隈では単に UHD 版と呼ばれます。
+
+2007 年の PC 移植版でも、2011 年の Xbox 360 / PlayStation 3 版でも、2023 年のリメイクでもありません。`Bin32` 内の `bio4.exe` にフックする作りなので、ほかのバージョンには掛かりません。
+
+**対応するゲームのビルド：** `1.0.6`（2014 年の初期ビルド）と `1.1.0`（2018 年 2 月のアップデート）。日本語版 `1.0.6j`、ドイツ語の検閲版 `1.0.6g`、デバッグビルドも含みます。バージョンはタイトル画面が出力する文字列から判定しています。それ以外のビルド（古い `1.0.2` など）では「This version of Resident Evil 4 is not supported」というダイアログが出て、プラグインは読み込まれずに無効化されます。
 
 ## 1.9.1 からの変更点
 
@@ -70,7 +78,7 @@ CJK の字形は同梱せず OS のフォントから読み込むため、配布
 
 **ダウンロード**：[最新リリース](https://github.com/SkyearGuan/re4_tweaks_reloaded/releases/latest) から `.zip` を取得してください。ビルド環境は不要です。
 
-Steam 版『バイオハザード4（2005）/ UHD』、Windows 10 または 11 が必要です（ゲーム本体は 32 ビット）。
+2014 年の Steam 版（ゲームのビルド `1.0.6` または `1.1.0`）、Windows 10 または 11 が必要です（ゲーム本体は 32 ビット）。2023 年のリメイク版には対応しません。
 
 1. ゲームを終了します。
 2. `Steam\steamapps\common\Resident Evil 4\Bin32` を開きます。

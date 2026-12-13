@@ -65,4 +65,4 @@ Short imperative subject line, then a body explaining the reason for the change 
 
 ## Scope
 
-The project is a continuation of `re4_tweaks` and stays inside its remit: fixes and tweaks for the UHD port, plus localization. Content mods, texture packs and model replacements belong in their own projects.
+The project is a continuation of `re4_tweaks` and stays inside its remit: fixes and tweaks for the 2014 Steam release of Resident Evil 4 (build `1.0.6` / `1.1.0`, sold as *Ultimate HD Edition*, now listed as *Resident Evil 4 (2005)*), plus localization. Content mods, texture packs and model replacements belong in their own projects. The 2007 PC port and the 2023 remake are out of scope.

@@ -2,7 +2,7 @@
 
 # RE4 Tweaks Reloaded
 
-**Bug fixes, display tweaks and a fully localized UI for the UHD port of Resident Evil 4.**
+**Bug fixes, display tweaks and a fully localized UI for the 2014 Steam release of Resident Evil 4.**
 
 [![Download](https://img.shields.io/github/v/release/SkyearGuan/re4_tweaks_reloaded?style=flat-square&label=download&color=2ea44f)](https://github.com/SkyearGuan/re4_tweaks_reloaded/releases/latest)
 [![Build](https://github.com/SkyearGuan/re4_tweaks_reloaded/actions/workflows/ci.yml/badge.svg)](https://github.com/SkyearGuan/re4_tweaks_reloaded/actions/workflows/ci.yml)
@@ -25,6 +25,14 @@ The fixes and tweaks are the ones the original plugin already had; that list is 
 The project is not affiliated with Capcom. It ships no game assets: it is a single `dinput8.dll` that hooks into the game at runtime.
 
 It is a one-person project, so a reply can take a few days.
+
+## The game this targets
+
+One release only: the Windows version Capcom put on Steam in February 2014, **app 254700**. It shipped as **Resident Evil 4 Ultimate HD Edition** and was renamed in the Steam store to **Resident Evil 4 (2005)** on 22 December 2022; the Japanese and Korean storefronts list it as **Biohazard 4 (2005)**. Modders usually just say *RE4 UHD*.
+
+It is not the 2007 PC port, not the 2011 Xbox 360 / PlayStation 3 remaster and not the 2023 remake — the DLL hooks `bio4.exe` inside `Bin32` and has nothing to attach to anywhere else.
+
+**Supported game builds:** `1.0.6`, the 2014 build, and `1.1.0`, the February 2018 update, including the Japanese `1.0.6j`, the censored German `1.0.6g` and the debug build. The version is read from the string the title screen prints. Any other build, such as the old `1.0.2`, gets a "This version of Resident Evil 4 is not supported" dialog and the DLL turns itself off instead of hooking blindly.
 
 ## What's different from 1.9.1
 
@@ -72,7 +80,7 @@ CJK glyphs come from system fonts instead of bundled files, so the download stay
 
 **Download:** grab the `.zip` from the [latest release](https://github.com/SkyearGuan/re4_tweaks_reloaded/releases/latest). No build tools are needed; it is a drop-in `dinput8.dll`.
 
-Requires the Steam release of **Resident Evil 4 (2005) / UHD** on Windows 10 or 11. The game itself is 32-bit.
+Requires the 2014 Steam release, game build `1.0.6` or `1.1.0`, on Windows 10 or 11. The game is 32-bit; the 2023 remake is not supported.
 
 1. Close the game.
 2. Open `Steam\steamapps\common\Resident Evil 4\Bin32`.

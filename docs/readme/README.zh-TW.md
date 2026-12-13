@@ -2,7 +2,7 @@
 
 # RE4 Tweaks Reloaded
 
-**為《惡靈古堡 4》UHD 移植版提供修正、畫面調整與完整中文介面的外掛。**
+**為《惡靈古堡 4》2014 年 Steam 版提供修正、畫面調整與完整中文介面的外掛。**
 
 [![download](https://img.shields.io/github/v/release/SkyearGuan/re4_tweaks_reloaded?style=flat-square&label=download&color=2ea44f)](https://github.com/SkyearGuan/re4_tweaks_reloaded/releases/latest)
 [![build](https://github.com/SkyearGuan/re4_tweaks_reloaded/actions/workflows/ci.yml/badge.svg)](https://github.com/SkyearGuan/re4_tweaks_reloaded/actions/workflows/ci.yml)
@@ -23,6 +23,14 @@ RE4 Tweaks Reloaded 是 [re4_tweaks](https://github.com/nipkownix/re4_tweaks)（
 修正與調整功能原外掛一項沒改，功能清單在下面。這個版本加的是在地化部分：介面翻譯、依語言呈現字形，以及能接受輸入法的文字輸入。
 
 本專案與 Capcom 無關，不含也不修改任何遊戲資源，只是一個在執行時掛入遊戲的 `dinput8.dll`。
+
+## 適用的遊戲版本
+
+只針對一個版本：Capcom 於 2014 年 2 月在 Steam 上架的 Windows 版，**app 254700**。發行時名為 **Resident Evil 4 Ultimate HD Edition**（中文圈一般稱「終極高畫質版」），2022 年 12 月 22 日在 Steam 商店改名為 **Resident Evil 4 (2005)**；日區、韓區商店顯示為 **Biohazard 4 (2005)**。
+
+它不是 2007 年的 PC 移植版，不是 2011 年的 Xbox 360 / PS3 高畫質合集，也不是 2023 年的重製版 —— 外掛掛的是 `Bin32` 裡的 `bio4.exe`，其他版本沒有可掛的目標。
+
+**支援的遊戲版本：** `1.0.6`（2014 年原版）與 `1.1.0`（2018 年 2 月更新），包含日版 `1.0.6j`、德國刪減版 `1.0.6g` 與偵錯版。版本號讀的是標題畫面輸出的字串。其他版本（例如更早的 `1.0.2`）會跳出「This version of Resident Evil 4 is not supported」，外掛自行停用，不會硬掛上去。
 
 ## 相對 1.9.1 的改動
 
@@ -70,7 +78,7 @@ LangVer=3
 
 **下載**：到 [最新版本](https://github.com/SkyearGuan/re4_tweaks_reloaded/releases/latest) 頁面下載 `.zip`，解壓即用，不需要安裝任何編譯工具。
 
-需要 Steam 版《惡靈古堡 4（2005）/ UHD》，Windows 10 或 11，遊戲本體為 32 位元。
+需要 2014 年 Steam 版，遊戲版本 `1.0.6` 或 `1.1.0`，Windows 10 或 11，遊戲本體為 32 位元。2023 年重製版不支援。
 
 1. 關閉遊戲。
 2. 開啟 `Steam\steamapps\common\Resident Evil 4\Bin32`。

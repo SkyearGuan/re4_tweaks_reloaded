@@ -2,7 +2,7 @@
 
 # RE4 Tweaks Reloaded
 
-**『바이오하자드 4』 UHD판을 위한 버그 수정, 화면 조정, 그리고 완전히 번역된 인터페이스.**
+**2014년 Steam판 『바이오하자드 4』를 위한 버그 수정, 화면 조정, 그리고 완전히 번역된 인터페이스.**
 
 [![download](https://img.shields.io/github/v/release/SkyearGuan/re4_tweaks_reloaded?style=flat-square&label=download&color=2ea44f)](https://github.com/SkyearGuan/re4_tweaks_reloaded/releases/latest)
 [![build](https://github.com/SkyearGuan/re4_tweaks_reloaded/actions/workflows/ci.yml/badge.svg)](https://github.com/SkyearGuan/re4_tweaks_reloaded/actions/workflows/ci.yml)
@@ -25,6 +25,14 @@ RE4 Tweaks Reloaded는 **nipkownix**의 [re4_tweaks](https://github.com/nipkowni
 이 프로젝트는 Capcom과 아무런 관계가 없습니다. 게임 리소스는 포함하지 않으며, 실행 중에 게임에 후킹되는 `dinput8.dll` 파일 하나가 전부입니다.
 
 혼자 운영하는 프로젝트라 답장까지 며칠이 걸릴 수 있습니다.
+
+## 대상 게임
+
+대상은 하나뿐입니다. Capcom이 2014년 2월 Steam에 올린 Windows판, **app 254700**. 출시 당시 이름은 **Resident Evil 4 Ultimate HD Edition**이었고, 2022년 12월 22일 Steam 상점에서 **Biohazard 4 (2005)** 로 이름이 바뀌었습니다(영어권 표기는 Resident Evil 4 (2005)). 모드 커뮤니티에서는 보통 UHD판이라고 부릅니다.
+
+2007년 PC 이식판도, 2011년 Xbox 360 / PlayStation 3판도, 2023년 리메이크도 아닙니다. `Bin32` 안의 `bio4.exe`에 후킹하는 구조라 다른 버전에는 붙을 대상이 없습니다.
+
+**지원하는 게임 빌드:** `1.0.6`(2014년 초기 빌드)과 `1.1.0`(2018년 2월 업데이트). 일본판 `1.0.6j`, 독일 검열판 `1.0.6g`, 디버그 빌드도 포함합니다. 버전은 타이틀 화면이 출력하는 문자열로 판별합니다. 그 밖의 빌드(예: 오래된 `1.0.2`)에서는 "This version of Resident Evil 4 is not supported" 대화상자가 뜨고 플러그인이 스스로 비활성화되며, 무작정 후킹하지 않습니다.
 
 ## 1.9.1 대비 변경 사항
 
@@ -72,7 +80,7 @@ CJK 글리프는 글꼴 파일을 넣지 않고 시스템 글꼴에서 읽습니
 
 **다운로드**: [최신 릴리스](https://github.com/SkyearGuan/re4_tweaks_reloaded/releases/latest)에서 `.zip`을 받으세요. 빌드 도구는 필요 없고, 압축을 풀어 넣으면 끝입니다.
 
-Steam판 **Resident Evil 4 (2005) / UHD**, Windows 10 또는 11이 필요합니다. 게임 본체는 32비트입니다.
+2014년 Steam판(게임 빌드 `1.0.6` 또는 `1.1.0`), Windows 10 또는 11이 필요합니다. 게임 본체는 32비트이며 2023년 리메이크판은 지원하지 않습니다.
 
 1. 게임을 종료합니다.
 2. `Steam\steamapps\common\Resident Evil 4\Bin32` 폴더를 엽니다.
