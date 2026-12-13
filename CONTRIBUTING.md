@@ -41,6 +41,16 @@ The translations that ship today started as machine translation drafts and were 
 mistakes are expected. A native speaker who fixes one line is more useful than a paragraph of feedback:
 edit the cell, run the generator, open the pull request.
 
+## Where things live
+
+- `dllmain/`: the plugin. `ImGuiI18n*.h` are the translation tables.
+- `external/`, `dxvk/`: third-party code (ImGui, freetype, spdlog, DXVK and friends). It is vendored
+  rather than pulled in as submodules, so a clone builds with one command and no `--recursive` step.
+  Documentation, test suites and Vulkan codegen data were removed from them, which keeps the tree
+  readable without touching anything that gets compiled.
+- `dist/`, `settings/`: the files that ship next to the DLL.
+- `docs/`, `tools/i18n/`: project notes and the translation generator.
+
 ## Code contributions
 
 - Target the existing toolchain: Visual Studio 2022, platform toolset `v143`, `Win32` configuration, C++17.
