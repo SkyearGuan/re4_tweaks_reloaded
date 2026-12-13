@@ -17,7 +17,8 @@ A summary — the full list is in [CHANGELOG.md](CHANGELOG.md):
 3. Extended the search boxes so they match translated strings as well as the English originals.
 4. Rewrote the text input path to accept IME input on an ANSI window.
 5. Replaced the background update checker with one that runs only when it is asked to, from the About page. Nothing contacts the network at startup.
-6. Added an About page (version, credits, update check, issue tracker), and rebuilt the menu layout: page headings, bold labels, dimmed descriptions, a fixed content width that never shifts when a scrollbar appears.\n7. Changed the version number to 2.1.0 and reorganized the build tree (vendored third-party libraries, `tools/i18n/` translation pipeline).
+6. Added an About page (version, credits, update check, issue tracker), and rebuilt the menu layout: page headings, bold labels, dimmed descriptions, a fixed content width that never shifts when a scrollbar appears.
+7. **Restarted the version numbering at 2.0.0**, so this fork counts its own releases from there instead of continuing upstream's `1.9.1`, and reorganized the build tree (vendored third-party libraries, `tools/i18n/` translation pipeline).
 
 ## Translations
 
