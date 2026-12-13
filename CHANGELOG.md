@@ -3,6 +3,45 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses a three-part version number.
 
+## [2.2.0] — 2026-12-13
+
+Turns the menu into something you can dress up: a new **Interface** page with three independent opacities, a text shadow with its own strength, real background blur, eight theme colours plus any colour you like, rounded panel corners and an optional outline. The panel and every card on it are drawn by the plugin now, not by ImGui's defaults, which is what made the rest possible.
+
+### Added
+
+- **Interface page** — a new sidebar entry (`F1 → Interface`), placed right after *Display*, carrying every appearance setting. It changes the menu as you drag; nothing on it touches the game.
+- **Three opacities instead of one** — panel, cards and text fade independently. `WindowBg` and `ChildBg` follow *Panel opacity*; `FrameBg`, `Button`, `Header` and `Tab` follow *Control opacity*; text follows *Text opacity*, which fades glyphs only and leaves every filled rectangle alone. Slider grabs get a 70% base of their own, because a grab at full alpha turns into a solid bar over a translucent card.
+- **Text shadow with strength** — three stacked passes at 1.00 / 1.85 / 2.70 px and 1.00 / 0.62 / 0.34 alpha, scaled by a *Text shadow strength* slider. Shadow triangles are appended to the existing command list, and any triangle whose UV is the atlas white pixel is skipped, so the shadow follows glyphs and never the rectangles behind them.
+- **Background blur** — samples the frame behind the panel at a quarter of the resolution, twelve separable passes of a five-tap addition filter, then `StretchRect` resolves the MSAA source before a linear upscale. The rounded panel and the blur image share one radius value.
+- **Theme colours** — seven presets (Crimson, Azure, Teal, Emerald, Violet, Amber, Slate) plus a rainbow swatch that opens a full hue-wheel picker. The choice repaints buttons, tabs, sliders, check marks, headers, the outline, the sidebar icons, the selected tab, page rules, the resize grip and every tab on the trainer page. Preset 0 restores the colours ImGui started with, captured on the first frame.
+- **Panel outline** — a frame in the theme colour around the whole panel, with a width slider in the same card as its checkbox. It is drawn into the foreground draw list so nothing inside the window, text shadows included, can paint over it.
+- **Panel corners** — one rounding value (0–20 px) shared by the panel fill, the blur layer and the outline, so the three can never disagree.
+- **Restore defaults** — a button in the bottom-right corner of the Interface page that puts the ten appearance values back to the shipped set.
+- **`menu_appearance_default`** — the shipped values live in one constexpr block in `Settings.h`; the member initialisers, the restore button and both copies of `settings.ini` all read from it.
+- **`dllmain/UI_Appearance.h`** — a new header for all of the above (blur, shadow, opacity helpers, theme tables), kept out of the project file on purpose so the two `.vcxproj` files stay untouched.
+
+### Changed
+
+- **The menu draws its own panel** — `cfgMenu` renders with `NoBackground` and paints the left and right blocks itself, which is what lets the panel, the cards and the outline each have their own alpha and one shared radius.
+- **Scrollbar redrawn** — the native one is gone (its through-coloured trough read as a black mask over a translucent panel). The menu draws a 26–52 dp handle 7 dp from the right edge instead, fading with the control opacity.
+- **Resize grip follows the corners** — the bracket is now one path: a vertical arm, an arc, a horizontal arm, stroked once. Before, the arms and the arc were three separate strokes and their semi-transparent ends stacked where they met, leaving a dark knot at each joint. The arc radius and the centre are derived continuously from the panel radius, so dragging *Panel corners* has no jump at 8 px any more.
+- **Descriptions are brighter** — option descriptions moved from a `0.62` grey to `0.80`, and `ImGuiCol_TextDisabled` from `0.62` to `0.72`. On a translucent panel the old values sank into the background.
+- **Description wording carries no numbers** — the hints no longer tell you which value "looks best"; they explain what a control does. Sliders still have their own limits.
+- **Separators are one flat grey line** — the short rule between an option's title and its description no longer takes the theme colour.
+- **Shipped defaults** — Azure, 8.5 px corners, 70% controls, 65% panel, 100% text, blur on, outline on at 1.4 px, text shadow on at 35%.
+- **New interface strings** — `strings.tsv` grew to 684 rows with eight translations each, including the new page, every control label, the strength slider and the restore button.
+
+### Fixed
+
+- **Outline width's description fell back to English** — the hint under the width slider had been reworded without a matching row in the string table, so the lookup missed and printed the key. Every `ImGui_DescWrapped` call on the Interface page is now checked against the generated header.
+- **The panel edge lost its frame at fractional widths** — with 0.5 / 1.5 / 2.5 px outlines the shadow pass could paint over the inner edge of the frame, which read as the outline failing to contain the rounded background. Drawing the outline into the foreground list fixed it for every width.
+- **The custom swatch was a hard-edged rectangle** — the rainbow was six `AddRectFilledMultiColor` calls, which only take square corners. It is now filled along the same `PathRect` + `FrameRounding` silhouette as the seven preset swatches, with the hue taken from each vertex's x position, so its shape matches its neighbours exactly.
+- **The custom swatch had its own tooltip** — a hand-built colour button with a hex line. It now calls the same internal `ColorTooltip` the laser picker uses, so hovering shows the identical swatch, RGB, HSV and hex block.
+- **The trainer page went black behind its cards** — a nested `BeginChild` added a second opaque `ChildBg` on top of the first. The inner one is transparent now and only the outer card paints.
+- **Theme colour titles printed `##`** — this fork's `ImGui::Text` does not strip the `##` id suffix, so labels rendered as `Theme colour##…`. Every plain label on the page goes through `TextUnformatted(TrPlain(...))`.
+- **The blur showed an uncovered strip on the right** — the mask and the blur image were sized from different rects, leaving a sliver of the grey backdrop visible once *Panel corners* was raised; both now use the same panel rect and the same radius.
+- **The grab slider snapped to solid** — at 100% control opacity the grab was fully opaque and read as a solid bar. Its alpha now scales from a 70% base.
+
 ## [2.1.0] — 2026-12-13
 
 Adds Korean, an About page and a working update check, and rebuilds the menu's visual hierarchy.

@@ -4,7 +4,7 @@ Everything the player sees in the plugin comes from one of these headers in `dll
 
 | Header | Contents | Edited how |
 | --- | --- | --- |
-| `ImGuiI18n.h` | 654 UI strings: menu labels, option titles, tooltips, console, trainer, flag editor, debug windows | `tools/i18n/data/strings.tsv` + `tools/i18n/generate.ps1` |
+| `ImGuiI18n.h` | 684 UI strings: menu labels, option titles, tooltips, console, trainer, flag editor, debug windows | `tools/i18n/data/strings.tsv` + `tools/i18n/generate.ps1` |
 | `ImGuiI18nItems.h` | 275 item and weapon names, 15 category names | edit the arrays in place |
 | `ImGuiI18nGameData.h` | 359 room names, 81 flag descriptions, 12 flag categories | edit the table rows in place |
 | `ImGuiI18nFilter.h` | hand-written search aliases: extra spellings for each filtered option, used as a fallback | edit the candidate arrays in place |

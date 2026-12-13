@@ -46,6 +46,25 @@ Todas las correcciones y ajustes del plugin original siguen estando (la lista co
 | **Página Acerca de** | Versión, autor, licencia y crédito al proyecto original, con botones para buscar actualizaciones, abrir el repositorio y reportar un problema. |
 | **Conexión solo a petición** | El antiguo actualizador en segundo plano ya no está; la única petición saliente es la que hace la página Acerca de al pulsar su botón. |
 | **Menú más legible** | Título más grande con la versión en una línea aparte, etiquetas de la barra lateral en negrita, un encabezado y una línea en cada página, descripciones en gris suave. El control `+` / `-` de tamaño de letra se ha eliminado: se trababa en cada pulsación y deformaba la maquetación. |
+| **Aspecto a tu gusto** | Nueva página **Interfaz**: opacidad de panel, tarjetas y texto por separado, sombra de texto con su propia intensidad, desenfoque real del fondo, ocho colores de tema con selector libre para el último, esquinas redondeadas y borde opcional. |
+| **En vivo y reversible** | Todo lo de esa página cambia el menú mientras arrastras, sin reiniciar ni reabrir, y un botón devuelve el conjunto al aspecto de fábrica. |
+
+## Aspecto
+
+Todo lo que se ve del menú está en **F1 → Interfaz**. Los cambios se aplican al mover el control y nada de esa página toca el juego.
+
+| Control | Qué hace | Valor de fábrica |
+| --- | --- | --- |
+| Color del tema | Botones, pestañas, deslizadores, marcas y borde. Siete ajustes — Carmesí, Azul, Verde azulado, Esmeralda, Violeta, Ámbar, Pizarra — más una muestra arcoíris que abre la rueda de color. | Azul |
+| Borde del panel | Un marco fino del color del tema alrededor de todo el panel, con grosor propio. | activo, 1,4 px |
+| Esquinas del panel | Un solo valor de redondeo compartido por el panel, el desenfoque y el borde, así que no pueden separarse. | 8,5 px |
+| Opacidad del fondo | Lo sólido que es el panel, independiente de las tarjetas de dentro. | 65% |
+| Opacidad de los controles | La tarjeta detrás de cada opción y las casillas que lleva. Los deslizadores conservan su propia base para no volverse barras sólidas. | 70% |
+| Opacidad del texto | Atenúa solo el texto; el panel y las tarjetas se quedan igual. | 100% |
+| Sombra del texto | Un contorno oscuro detrás de cada letra, con intensidad propia, para paneles muy transparentes. | activo, 35% |
+| Desenfoque del fondo | Desenfoca el juego tras el panel a un cuarto de resolución, así que el coste sigue siendo mínimo. | activo |
+
+El panel lo dibuja ahora el propio plugin, y de ahí sale el resto: el tirador de tamaño de la esquina inferior derecha es un solo corchete que sigue el redondeo, y la barra de desplazamiento ya no es la de ImGui — un mango corto que se atenúa con la opacidad de los controles, sin canal gris ni máscara negra.
 
 ## Idiomas
 
@@ -90,7 +109,7 @@ Requiere la versión de Steam de 2014, compilación `1.0.6` o `1.1.0`, con Windo
 
 Todas las opciones también se pueden editar a mano en `dinput8.ini`; el archivo se explica solo.
 
-**Actualizar una instalación existente** — copia solo `dinput8.dll`. Los archivos `dinput8.ini` y `re4_tweaks/language.ini` del zip son los valores por defecto: si los extraes encima, pierdes tus ajustes y el idioma elegido.
+**Actualizar una instalación existente** — copia solo `dinput8.dll`. Tus ajustes viven en `dinput8.ini` y el idioma en `re4_tweaks/language.ini`; ambos se crean en el primer arranque y desde entonces son tuyos. Si cambias solo la DLL, todo lo que hayas ajustado se mantiene, y las opciones que añada una actualización empiezan en su nuevo valor por defecto. Los dos archivos del zip son los **valores por defecto**: extraerlo entero encima reinicia tus ajustes y tu idioma.
 
 **Linux / Proton** — añade esto a las opciones de lanzamiento del juego:
 

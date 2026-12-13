@@ -48,6 +48,25 @@ Every fix and tweak the original plugin had is still here; the full list is unde
 | **About page** | Version, author, license and upstream credit, with buttons for checking updates, opening the repository and reporting an issue. |
 | **Network only on request** | The old background updater is gone; the only outbound request is the one the About page makes when its button is pressed. |
 | **Menu readability** | Larger title with the version on its own line, bold sidebar labels, a heading and a rule at the top of every page, descriptions in a softer grey. The `+` / `-` font-size control is removed: it stuttered on every press and distorted the layout. |
+| **Appearance you can tune** | A new **Interface** page: panel, card and text opacity as three separate sliders, a text shadow with its own strength, real background blur, eight theme colours with a full picker for the last one, rounded panel corners and an optional outline. |
+| **Live, and reversible** | Every control on that page changes the menu as you drag — no restart, no reload — and one button puts the whole set back to the shipped look. |
+
+## Appearance
+
+Everything the menu looks like lives on **F1 → Interface**. Changes land as you drag the slider, and nothing on that page touches the game itself.
+
+| Control | What it does | Ships at |
+| --- | --- | --- |
+| Theme colour | Buttons, tabs, sliders, check marks and the outline. Seven presets — Crimson, Azure, Teal, Emerald, Violet, Amber, Slate — plus a rainbow swatch that opens a hue-wheel picker. | Azure |
+| Panel outline | A thin frame in the theme colour around the whole panel, with its own width. | on, 1.4 px |
+| Panel corners | One rounding value shared by the panel, the blur layer and the outline, so the three can never drift apart. | 8.5 px |
+| Panel opacity | How solid the panel itself is, independent of the cards inside it. | 65% |
+| Control opacity | The card behind every option and the boxes on it. Sliders keep a base of their own so they never turn into solid bars. | 70% |
+| Text opacity | Fades the text only; the panel and the cards stay where they are. | 100% |
+| Text shadow | A dark outline behind every glyph, with its own strength — the cheap way to keep a very transparent panel readable. | on, 35% |
+| Blur background | Blurs the game behind the panel at a quarter of the resolution, so the cost stays negligible even on integrated graphics. | on |
+
+The panel paints itself, which is what makes the rest possible: the resize grip in the bottom-right corner follows the corner radius as one continuous bracket, and the scrollbar is drawn by the menu instead of ImGui — a short handle that fades with the control opacity, with no grey trough and no black mask behind it.
 
 ## Languages
 
@@ -92,7 +111,7 @@ Requires the 2014 Steam release, game build `1.0.6` or `1.1.0`, on Windows 10 or
 
 Every option can also be edited by hand in `dinput8.ini`; the file documents itself.
 
-**Updating an existing install** — copy `dinput8.dll` only. The `dinput8.ini` and `re4_tweaks/language.ini` in the zip are the defaults: extracting them over your install resets your settings and your language choice.
+**Updating an existing install — copy `dinput8.dll` only.** Your settings live in `dinput8.ini` and your language choice in `re4_tweaks/language.ini`; both are created on first run and then owned by you. Replacing the DLL keeps every value you ever set, and any option an update adds simply starts at its new default the first time you run it. The copies in the zip are the *defaults*: extracting the whole archive over an existing install resets your settings and your language back to factory.
 
 **Linux / Proton** — add this to the game's launch options:
 

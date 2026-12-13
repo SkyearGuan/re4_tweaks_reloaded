@@ -46,6 +46,25 @@ Toutes les corrections et tous les réglages du plugin d'origine sont conservés
 | **Page À propos** | Version, auteur, licence et crédit au projet d'origine, avec des boutons pour rechercher des mises à jour, ouvrir le dépôt et signaler un problème. |
 | **Connexion à la demande** | L'ancien programme de mise à jour en arrière-plan a disparu ; la seule requête sortante est celle que fait la page À propos quand on appuie sur son bouton. |
 | **Menu plus lisible** | Titre plus grand avec la version sur sa propre ligne, libellés de la barre latérale en gras, un titre et un filet en haut de chaque page, descriptions en gris adouci. Le réglage `+` / `-` de taille de police est supprimé : il saccadait à chaque appui et déformait la mise en page. |
+| **Une apparence à régler** | Nouvelle page **Interface** : opacité du panneau, des cartes et du texte séparément, ombre du texte avec son intensité, vrai flou d'arrière-plan, huit couleurs de thème plus un choix libre pour la dernière, coins arrondis et cadre optionnel. |
+| **Immédiat et réversible** | Tout ce qui est sur cette page change le menu pendant le glissement, sans redémarrage ni réouverture, et un bouton remet l'ensemble dans son état d'origine. |
+
+## Apparence
+
+Tout ce qui fait l'allure du menu se règle dans **F1 → Interface**. Les changements s'appliquent pendant le réglage et rien sur cette page ne touche au jeu.
+
+| Réglage | Effet | Valeur d'origine |
+| --- | --- | --- |
+| Couleur du thème | Boutons, onglets, curseurs, coches et cadre. Sept préréglages — Cramoisi, Azur, Bleu canard, Émeraude, Violet, Ambre, Ardoise — plus une pastille arc-en-ciel qui ouvre la roue chromatique. | Azur |
+| Cadre du panneau | Un filet fin de la couleur du thème autour du panneau, avec son épaisseur. | activé, 1,4 px |
+| Coins du panneau | Une seule valeur d'arrondi partagée par le panneau, le flou et le cadre : les trois ne peuvent pas se désaligner. | 8,5 px |
+| Opacité du fond | La solidité du panneau lui-même, indépendamment des cartes qu'il contient. | 65 % |
+| Opacité des contrôles | La carte derrière chaque option et les cases qu'elle porte. Les curseurs gardent leur propre base pour ne jamais devenir des barres opaques. | 70 % |
+| Opacité du texte | N'atténue que le texte ; le panneau et les cartes restent en place. | 100 % |
+| Ombre du texte | Un contour sombre derrière chaque glyphe, avec son intensité, pour les panneaux très transparents. | activé, 35 % |
+| Flou du fond | Floute le jeu derrière le panneau au quart de la résolution, le coût reste donc négligeable. | activé |
+
+Le panneau est désormais dessiné par le plugin, et c'est ce qui rend le reste possible : la poignée de redimensionnement en bas à droite est une seule équerre qui suit l'arrondi, et la barre de défilement n'est plus celle d'ImGui — un curseur court qui s'atténue avec l'opacité des contrôles, sans rigole grise ni masque noir.
 
 ## Langues
 
@@ -90,8 +109,7 @@ Nécessite la version Steam de 2014, build `1.0.6` ou `1.1.0`, sous Windows 10 o
 
 Chaque option peut aussi être modifiée à la main dans `dinput8.ini` ; le fichier s'explique de lui-même.
 
-**Mettre à jour une installation existante** — copie uniquement dinput8.dll. Les fichiers dinput8.ini et e4_tweaks/language.ini du zip sont les valeurs par défaut : les extraire par-dessus réinitialise tes réglages et la langue choisie.
-
+**Mettre à jour une installation existante** — copie uniquement `dinput8.dll`. Tes réglages vivent dans `dinput8.ini`, la langue dans `re4_tweaks/language.ini` ; les deux sont créés au premier lancement puis t'appartiennent. En ne remplaçant que la DLL, tout ce que tu as réglé reste en place, et les options ajoutées par une mise à jour démarrent à leur nouvelle valeur par défaut. Les deux fichiers du zip sont les **valeurs par défaut** : tout extraire par-dessus réinitialise tes réglages et ta langue.
 **Linux / Proton** — ajoute ceci aux options de lancement du jeu :
 
 ```

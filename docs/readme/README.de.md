@@ -46,6 +46,25 @@ Alle Korrekturen und Anpassungen des Original-Plugins sind weiterhin enthalten (
 | **Seite „Über“** | Version, Autor, Lizenz und Dank an das Ursprungsprojekt, mit Schaltflächen für Update-Prüfung, Repository und Fehlermeldung. |
 | **Verbindung nur auf Anforderung** | Der alte Hintergrund-Updater ist entfernt; die einzige ausgehende Anfrage ist die, die die Über-Seite beim Drücken ihrer Schaltfläche auslöst. |
 | **Lesbareres Menü** | Größerer Titel mit der Version auf einer eigenen Zeile, fette Seitenleisten-Beschriftungen, eine Überschrift und eine Linie oben auf jeder Seite, Beschreibungen in gedämpftem Grau. Die Schaltflächen `+` / `-` für die Schriftgröße sind entfernt: sie ruckelten bei jedem Druck und verzogen das Layout. |
+| **Aussehen nach Wunsch** | Neue Seite **Oberfläche**: Deckkraft für Panel, Karten und Text getrennt, Textschatten mit eigener Stärke, echtes Hintergrund-Weichzeichnen, acht Themenfarben plus freie Farbwahl für die letzte, abgerundete Ecken und optionaler Rahmen. |
+| **Sofort sichtbar, sofort zurück** | Alles auf dieser Seite ändert das Menü beim Ziehen – ohne Neustart, ohne erneutes Öffnen – und eine Schaltfläche setzt das Ganze auf den Auslieferungszustand zurück. |
+
+## Aussehen
+
+Wie das Menü aussieht, steht komplett unter **F1 → Oberfläche**. Änderungen greifen beim Ziehen, und nichts auf dieser Seite berührt das Spiel.
+
+| Regler | Wirkung | Auslieferung |
+| --- | --- | --- |
+| Themenfarbe | Schaltflächen, Tabs, Schieberegler, Häkchen und Rahmen. Sieben Voreinstellungen – Karmesinrot, Azurblau, Petrol, Smaragdgrün, Violett, Bernstein, Schiefer – plus ein Regenbogenfeld, das das Farbrad öffnet. | Azurblau |
+| Panelrahmen | Eine dünne Linie in der Themenfarbe um das ganze Panel, mit eigener Stärke. | an, 1,4 px |
+| Panelecken | Ein Rundungswert für Panel, Weichzeichnen und Rahmen, damit die drei nie auseinanderlaufen. | 8,5 px |
+| Hintergrunddeckkraft | Wie deckend das Panel selbst ist, unabhängig von den Karten darin. | 65 % |
+| Steuerelement-Deckkraft | Die Karte hinter jeder Option und die Kästchen darauf. Schieberegler behalten eine eigene Basis und werden nie zu massiven Balken. | 70 % |
+| Textdeckkraft | Blendet nur den Text ab; Panel und Karten bleiben. | 100 % |
+| Textschatten | Ein dunkler Umriss hinter jeder Glyphe, mit eigener Stärke – die günstige Versicherung für sehr transparente Panels. | an, 35 % |
+| Hintergrund weichzeichnen | Zeichnet das Spiel hinter dem Panel in einem Viertel der Auflösung weich, die Kosten bleiben also auch auf integrierten GPUs gering. | an |
+
+Das Panel zeichnet jetzt das Plugin selbst – deshalb ist der Rest möglich: Der Ziehgriff unten rechts ist eine einzige Klammer, die der Rundung folgt, und die Bildlaufleiste kommt nicht mehr von ImGui. Ein kurzer Griff, der mit der Steuerelement-Deckkraft verblasst, ohne graue Rinne und ohne schwarze Maske.
 
 ## Sprachen
 
@@ -90,7 +109,7 @@ Voraussetzung ist die Steam-Fassung von 2014, Build `1.0.6` oder `1.1.0`, unter 
 
 Jede Option lässt sich auch von Hand in `dinput8.ini` ändern; die Datei erklärt sich selbst.
 
-**Bestehende Installation aktualisieren** — nur `dinput8.dll` kopieren. Die Dateien `dinput8.ini` und `re4_tweaks/language.ini` im Zip sind die Standardwerte: wer sie darüber entpackt, setzt Einstellungen und Sprachwahl zurück.
+**Bestehende Installation aktualisieren** — nur `dinput8.dll` kopieren. Die Einstellungen liegen in `dinput8.ini`, die Sprachwahl in `re4_tweaks/language.ini`; beide entstehen beim ersten Start und gehören danach dir. Wer nur die DLL tauscht, behält alles Eingestellte, und Optionen, die ein Update hinzufügt, starten beim ersten Start mit ihrem neuen Standardwert. Die beiden Dateien im Zip sind die **Standardwerte**: wer das ganze Archiv darüber entpackt, setzt Einstellungen und Sprachwahl zurück.
 
 **Linux / Proton** — in den Startoptionen des Spiels ergänzen:
 
