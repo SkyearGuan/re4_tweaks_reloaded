@@ -37,17 +37,18 @@ Press **Publish release**. The tag is created at that moment, which starts the `
 The description is what users read before they download, so it carries the same detail as the
 `CHANGELOG.md` section rather than a one-paragraph summary.
 
-- **Two languages, Chinese first, then English**, separated by a `---` rule. Every release gets both,
-  whatever language the code or the commit message happens to be in.
+- **Two languages, English first, then Simplified Chinese.** Every release gets both, whatever language
+  the code or the commit message happens to be in. The two halves are separated by a blank line and
+  their own `##` heading only — no `---` rule between them, the page is already full of lines.
 - **One line of framing** after each `##` heading, then the same four subsections the changelog uses:
-  `新增` / `变更` / `移除` / `修复` in the Chinese half, `Added` / `Changed` / `Removed` / `Fixed` in the
-  English half. Drop a subsection only when it is genuinely empty.
+  `Added` / `Changed` / `Removed` / `Fixed` in the English half, `新增` / `变更` / `移除` / `修复` in the
+  Chinese half. Drop a subsection only when it is genuinely empty.
 - **Concrete numbers and causes.** "359 room names, 81 flag descriptions" beats "more translations";
   "`releases/latest` answers with a 302 and WinHTTP followed it silently" beats "fixed the update check".
 - **Bold the leading phrase** of each bullet so the list can be skimmed.
-- Close with `安装` / `Install` and `说明` / `Notes`: where the files go, whether an upgrade can keep the
-  existing `dinput8.ini` and `language.ini`, and anything a reader would otherwise report as a bug —
-  for example that a pre-release makes the in-game update check say "up to date".
+- Close with `Installation` / `安装`: where the files go, whether an upgrade can keep the existing
+  `dinput8.ini` and `language.ini`, anything a reader would otherwise report as a bug — for example that
+  a pre-release makes the in-game update check say "up to date" — and the upstream credit line.
 
 A published description can be edited at any time from the release page, so a thin one is worth
 rewriting instead of leaving it.
