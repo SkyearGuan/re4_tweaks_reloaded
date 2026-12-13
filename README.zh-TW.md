@@ -4,7 +4,8 @@
 
 **為《惡靈古堡 4》UHD 移植版提供修正、畫面調整與完整中文介面的外掛。**
 
-[![版本](https://img.shields.io/badge/version-2.0.0-blue?style=flat-square)](CHANGELOG.md)
+[![download](https://img.shields.io/github/v/release/SkyearGuan/re4_tweaks_reloaded?style=flat-square&label=download&color=2ea44f)](https://github.com/SkyearGuan/re4_tweaks_reloaded/releases/latest)
+[![build](https://github.com/SkyearGuan/re4_tweaks_reloaded/actions/workflows/ci.yml/badge.svg)](https://github.com/SkyearGuan/re4_tweaks_reloaded/actions/workflows/ci.yml)
 [![平台](https://img.shields.io/badge/platform-Windows%20x86-lightgrey?style=flat-square)](#安裝)
 [![語言](https://img.shields.io/badge/languages-7-orange?style=flat-square)](#語言)
 [![授權](https://img.shields.io/badge/license-zlib--style-green?style=flat-square)](LICENSE)
@@ -37,9 +38,9 @@ RE4 Tweaks Reloaded 是 [re4_tweaks](https://github.com/nipkownix/re4_tweaks)（
 ## 介面截圖
 
 <p align="center">
-  <img src="docs/images/menu-zh-cn.png" width="32%" alt="簡體中文設定選單">
-  <img src="docs/images/menu-ja.png" width="32%" alt="日文設定選單">
-  <img src="docs/images/trainer-zh-cn.png" width="32%" alt="已中文化的修改器物品清單">
+  <a href="docs/images/menu-zh-cn.webp"><img src="docs/images/menu-zh-cn.webp" width="32%" alt="簡體中文設定選單"></a>
+  <a href="docs/images/menu-ja.webp"><img src="docs/images/menu-ja.webp" width="32%" alt="日文設定選單"></a>
+  <a href="docs/images/trainer-zh-cn.webp"><img src="docs/images/trainer-zh-cn.webp" width="32%" alt="已中文化的修改器物品清單"></a>
 </p>
 
 ## 語言
@@ -64,6 +65,8 @@ Language=3
 中日文字形全部取自系統字型，不打包字型檔，體積與原版相同——內建的只有原版本來就附的拉丁字型。系統若缺少某語言所需的字型，該語言不會出現在下拉選單中；`language.ini` 填入未知數值則回復為英文。
 
 ## 安裝
+
+**下載**：到 [最新版本](https://github.com/SkyearGuan/re4_tweaks_reloaded/releases/latest) 頁面下載 `.zip`，解壓即用，不需要安裝任何編譯工具。
 
 需要 Steam 版《惡靈古堡 4（2005）/ UHD》，Windows 10 或 11，遊戲本體為 32 位元。
 
@@ -162,7 +165,7 @@ WINEDLLOVERRIDES="dinput8=n,b" %command%
 需要 Visual Studio 2022，並安裝 **使用 C++ 的桌面開發**工作負載。
 
 ```bat
-git clone https://github.com/<你的帳號>/re4_tweaks_reloaded.git
+git clone https://github.com/SkyearGuan/re4_tweaks_reloaded.git
 cd re4_tweaks_reloaded
 msbuild re4_tweaks.sln /p:Configuration=Release /p:Platform=Win32 /p:PostBuildEventUseInBuild=false
 ```

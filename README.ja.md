@@ -4,7 +4,8 @@
 
 **『バイオハザード4』UHD 版の不具合修正・描画調整と、完全な日本語 UI を提供するプラグイン。**
 
-[![バージョン](https://img.shields.io/badge/version-2.0.0-blue?style=flat-square)](CHANGELOG.md)
+[![download](https://img.shields.io/github/v/release/SkyearGuan/re4_tweaks_reloaded?style=flat-square&label=download&color=2ea44f)](https://github.com/SkyearGuan/re4_tweaks_reloaded/releases/latest)
+[![build](https://github.com/SkyearGuan/re4_tweaks_reloaded/actions/workflows/ci.yml/badge.svg)](https://github.com/SkyearGuan/re4_tweaks_reloaded/actions/workflows/ci.yml)
 [![対応環境](https://img.shields.io/badge/platform-Windows%20x86-lightgrey?style=flat-square)](#インストール)
 [![言語](https://img.shields.io/badge/languages-7-orange?style=flat-square)](#対応言語)
 [![ライセンス](https://img.shields.io/badge/license-zlib--style-green?style=flat-square)](LICENSE)
@@ -37,9 +38,9 @@ RE4 Tweaks Reloaded は、**nipkownix** 氏による [re4_tweaks](https://github
 ## スクリーンショット
 
 <p align="center">
-  <img src="docs/images/menu-zh-cn.png" width="32%" alt="簡体字中国語の設定メニュー">
-  <img src="docs/images/menu-ja.png" width="32%" alt="日本語の設定メニュー">
-  <img src="docs/images/trainer-zh-cn.png" width="32%" alt="翻訳されたアイテム名を持つトレーナー">
+  <a href="docs/images/menu-zh-cn.webp"><img src="docs/images/menu-zh-cn.webp" width="32%" alt="簡体字中国語の設定メニュー"></a>
+  <a href="docs/images/menu-ja.webp"><img src="docs/images/menu-ja.webp" width="32%" alt="日本語の設定メニュー"></a>
+  <a href="docs/images/trainer-zh-cn.webp"><img src="docs/images/trainer-zh-cn.webp" width="32%" alt="翻訳されたアイテム名を持つトレーナー"></a>
 </p>
 
 ## 対応言語
@@ -64,6 +65,8 @@ Language=1
 CJK の字形は同梱せず OS のフォントから読み込むため、配布サイズはオリジナルと変わりません（同梱しているのは上流が元から持っていたラテン文字用フォントのみ）。必要なフォントが見つからない言語はドロップダウンに表示されず、`language.ini` に未知の値を書いた場合は英語に戻ります。
 
 ## インストール
+
+**ダウンロード**：[最新リリース](https://github.com/SkyearGuan/re4_tweaks_reloaded/releases/latest) から `.zip` を取得してください。ビルド環境は不要です。
 
 Steam 版『バイオハザード4（2005）/ UHD』、Windows 10 または 11 が必要です（ゲーム本体は 32 ビット）。
 
@@ -162,7 +165,7 @@ WINEDLLOVERRIDES="dinput8=n,b" %command%
 Visual Studio 2022 と **C++ によるデスクトップ開発**ワークロードが必要です。
 
 ```bat
-git clone https://github.com/<your-account>/re4_tweaks_reloaded.git
+git clone https://github.com/SkyearGuan/re4_tweaks_reloaded.git
 cd re4_tweaks_reloaded
 msbuild re4_tweaks.sln /p:Configuration=Release /p:Platform=Win32 /p:PostBuildEventUseInBuild=false
 ```

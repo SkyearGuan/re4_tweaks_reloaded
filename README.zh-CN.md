@@ -4,7 +4,8 @@
 
 **为《生化危机 4》UHD 移植版提供修复、画面调节与完整中文界面的插件。**
 
-[![版本](https://img.shields.io/badge/version-2.0.0-blue?style=flat-square)](CHANGELOG.md)
+[![download](https://img.shields.io/github/v/release/SkyearGuan/re4_tweaks_reloaded?style=flat-square&label=download&color=2ea44f)](https://github.com/SkyearGuan/re4_tweaks_reloaded/releases/latest)
+[![build](https://github.com/SkyearGuan/re4_tweaks_reloaded/actions/workflows/ci.yml/badge.svg)](https://github.com/SkyearGuan/re4_tweaks_reloaded/actions/workflows/ci.yml)
 [![平台](https://img.shields.io/badge/platform-Windows%20x86-lightgrey?style=flat-square)](#安装)
 [![语言](https://img.shields.io/badge/languages-7-orange?style=flat-square)](#语言)
 [![许可](https://img.shields.io/badge/license-zlib--style-green?style=flat-square)](LICENSE)
@@ -37,9 +38,9 @@ RE4 Tweaks Reloaded 是 [re4_tweaks](https://github.com/nipkownix/re4_tweaks)（
 ## 界面截图
 
 <p align="center">
-  <img src="docs/images/menu-zh-cn.png" width="32%" alt="简体中文设置菜单">
-  <img src="docs/images/menu-ja.png" width="32%" alt="日语设置菜单">
-  <img src="docs/images/trainer-zh-cn.png" width="32%" alt="已汉化的修改器物品列表">
+  <a href="docs/images/menu-zh-cn.webp"><img src="docs/images/menu-zh-cn.webp" width="32%" alt="简体中文设置菜单"></a>
+  <a href="docs/images/menu-ja.webp"><img src="docs/images/menu-ja.webp" width="32%" alt="日语设置菜单"></a>
+  <a href="docs/images/trainer-zh-cn.webp"><img src="docs/images/trainer-zh-cn.webp" width="32%" alt="已汉化的修改器物品列表"></a>
 </p>
 
 ## 语言
@@ -64,6 +65,8 @@ Language=2
 中日文字形全部调用系统自带字体，不打包字体文件，体积与原版一致——内置的只有原版本来就带的拉丁字体。系统中缺少某语言文字所需字体时，该语言不会出现在下拉框里；`language.ini` 里写入未知数值则回退英文。
 
 ## 安装
+
+**下载**：到 [最新版本](https://github.com/SkyearGuan/re4_tweaks_reloaded/releases/latest) 页面下载 `.zip`，解压即用，不需要装任何编译工具。
 
 需要 Steam 版《生化危机 4（2005）/ UHD》，Windows 10 或 11，游戏本体为 32 位。
 
@@ -162,7 +165,7 @@ WINEDLLOVERRIDES="dinput8=n,b" %command%
 需要 Visual Studio 2022，并安装 **使用 C++ 的桌面开发**工作负载。
 
 ```bat
-git clone https://github.com/<你的账号>/re4_tweaks_reloaded.git
+git clone https://github.com/SkyearGuan/re4_tweaks_reloaded.git
 cd re4_tweaks_reloaded
 msbuild re4_tweaks.sln /p:Configuration=Release /p:Platform=Win32 /p:PostBuildEventUseInBuild=false
 ```

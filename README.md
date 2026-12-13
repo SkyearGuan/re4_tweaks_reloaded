@@ -4,7 +4,8 @@
 
 **Bug fixes, display tweaks and a fully localized UI for the UHD port of Resident Evil 4.**
 
-[![Version](https://img.shields.io/badge/version-2.0.0-blue?style=flat-square)](CHANGELOG.md)
+[![Download](https://img.shields.io/github/v/release/SkyearGuan/re4_tweaks_reloaded?style=flat-square&label=download&color=2ea44f)](https://github.com/SkyearGuan/re4_tweaks_reloaded/releases/latest)
+[![Build](https://github.com/SkyearGuan/re4_tweaks_reloaded/actions/workflows/ci.yml/badge.svg)](https://github.com/SkyearGuan/re4_tweaks_reloaded/actions/workflows/ci.yml)
 [![Platform](https://img.shields.io/badge/platform-Windows%20x86-lightgrey?style=flat-square)](#installation)
 [![Languages](https://img.shields.io/badge/languages-7-orange?style=flat-square)](#languages)
 [![License](https://img.shields.io/badge/license-zlib--style-green?style=flat-square)](LICENSE)
@@ -37,9 +38,9 @@ The project is not affiliated with Capcom. It ships no game assets: it is a sing
 ## Screenshots
 
 <p align="center">
-  <img src="docs/images/menu-zh-cn.png" width="32%" alt="Simplified Chinese configuration menu">
-  <img src="docs/images/menu-ja.png" width="32%" alt="Japanese configuration menu">
-  <img src="docs/images/trainer-zh-cn.png" width="32%" alt="Localized trainer with translated item names">
+  <a href="docs/images/menu-zh-cn.webp"><img src="docs/images/menu-zh-cn.webp" width="32%" alt="Simplified Chinese configuration menu"></a>
+  <a href="docs/images/menu-ja.webp"><img src="docs/images/menu-ja.webp" width="32%" alt="Japanese configuration menu"></a>
+  <a href="docs/images/trainer-zh-cn.webp"><img src="docs/images/trainer-zh-cn.webp" width="32%" alt="Localized trainer with translated item names"></a>
 </p>
 
 ## Languages
@@ -64,6 +65,8 @@ Language=2
 CJK glyphs come from system fonts instead of bundled files, so the download stays the same size as the original plugin — the only embedded typeface is the Latin one upstream already shipped. If a language's font chain cannot be resolved, that language is hidden from the dropdown, and an unknown value in `language.ini` falls back to English.
 
 ## Installation
+
+**Download:** grab the `.zip` from the [latest release](https://github.com/SkyearGuan/re4_tweaks_reloaded/releases/latest) — no build tools needed, it is a drop-in `dinput8.dll`.
 
 Requires the Steam release of **Resident Evil 4 (2005) / UHD** — Windows 10 or 11, 32-bit game.
 
@@ -162,7 +165,7 @@ Everything from the original plugin is still here.
 Visual Studio 2022 with the **Desktop development with C++** workload is required.
 
 ```bat
-git clone https://github.com/<your-account>/re4_tweaks_reloaded.git
+git clone https://github.com/SkyearGuan/re4_tweaks_reloaded.git
 cd re4_tweaks_reloaded
 msbuild re4_tweaks.sln /p:Configuration=Release /p:Platform=Win32 /p:PostBuildEventUseInBuild=false
 ```
