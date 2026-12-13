@@ -187,6 +187,8 @@ pwsh -File tools/i18n/generate.ps1
 
 The script checks every `printf` placeholder against the English original and rewrites `dllmain/ImGuiI18n.h`. Column layout and the steps for adding a language are in [docs/LANGUAGES.md](docs/LANGUAGES.md).
 
+Publishing a new version — version bump, tag, and the package that is attached automatically — is described in [docs/RELEASING.md](docs/RELEASING.md).
+
 ## Known limitations
 
 - The codebase is based on upstream **1.9.1**. Upstream commits after that release are not merged yet.

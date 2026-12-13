@@ -1,0 +1,82 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag to rebuild and re-attach (for example v2.0.1)'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    name: Build and attach package
+    runs-on: windows-2022
+
+    steps:
+      - name: Resolve tag
+        id: tag
+        shell: pwsh
+        run: |
+          $tag = "${{ github.event.release.tag_name }}"
+          if ([string]::IsNullOrWhiteSpace($tag)) { $tag = "${{ inputs.tag }}" }
+          if ([string]::IsNullOrWhiteSpace($tag)) { throw "No tag given." }
+          "tag=$tag" >> $env:GITHUB_OUTPUT
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.tag.outputs.tag }}
+
+      - name: Add MSBuild to PATH
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Check version matches tag
+        shell: pwsh
+        run: |
+          $tag = "${{ steps.tag.outputs.tag }}"
+          $header = Get-Content dllmain/resource.h -Raw
+          function Field($name) {
+            [regex]::Match($header, "#define\s+$name\s+(\d+)").Groups[1].Value
+          }
+          $version = "v$(Field 'APP_MAJOR').$(Field 'APP_MINOR').$(Field 'APP_BUILDNUMBER')"
+          Write-Host "resource.h: $version"
+          Write-Host "tag:        $tag"
+          if ($tag -eq $version) { exit 0 }
+          if ($tag.StartsWith("$version-")) { exit 0 }
+          throw "Tag $tag does not match resource.h ($version). Bump dllmain/resource.h before releasing."
+
+      - name: Build
+        run: msbuild re4_tweaks.sln /p:Configuration=Release /p:Platform=Win32 /p:PostBuildEventUseInBuild=false
+
+      - name: Assemble package
+        id: package
+        shell: pwsh
+        run: |
+          $tag = "${{ steps.tag.outputs.tag }}"
+          $name = "RE4Tweaks-Reloaded-" + $tag.TrimStart("v")
+          $stage = "out/$name"
+          $game = "$stage/re4_tweaks"
+
+          New-Item -ItemType Directory -Force -Path $game | Out-Null
+          Copy-Item "dllmain/Release/dinput8.dll" "$stage/dinput8.dll"
+          Copy-Item "settings/settings.ini" "$stage/dinput8.ini"
+          Copy-Item -Recurse "external/EnglishSubtitleData/Bin32/re4_tweaks/*" $game
+          Copy-Item -Recurse "dist/Bin32/re4_tweaks/*" $game
+
+          $files = (Get-ChildItem $stage -Recurse -File | Measure-Object).Count
+          Write-Host "package: $name ($files files)"
+
+          Compress-Archive -Path "$stage/*" -DestinationPath "out/$name.zip" -CompressionLevel Optimal
+          "zip=out/$name.zip" >> $env:GITHUB_OUTPUT
+
+      - name: Attach to release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.tag.outputs.tag }}
+          files: ${{ steps.package.outputs.zip }}
+          prerelease: ${{ contains(steps.tag.outputs.tag, '-') }}
+          fail_on_unmatched_files: true
