@@ -2622,32 +2622,33 @@ void cfgMenuRender()
 		}
 
 		// ── 右下角拖拽把手
-		// 这扇面板一直能拖右下角改大小，但画面上没有任何提示。这里画三道短线当把手，
-		// 贴着实角、颜色压到很淡，只是让人知道这里能拖，不抢视线（也不做悬停变色，
-		// 鼠标一动就亮一下反而晃眼）。
+		// 这扇面板一直能拖右下角改大小，但画面上没有任何提示。
+		// 画成一个「L」形包角：两条线分别平行于右边和下边，离边距离取同一个数，
+		// 这样横竖的留白在视觉上必然一模一样（斜线包角会让人觉得一边出界、一边有空隙）。
+		// 位置再做一次视口夹取，窗口被撑到屏幕外时把手也不会跑到画外去。
 		{
+			const ImGuiViewport* vp = ImGui::GetMainViewport();
 			const ImVec2 wpos = ImGui::GetWindowPos();
 			const ImVec2 wsize = ImGui::GetWindowSize();
 
-			const float fDpiGrip = esHook._cur_monitor_dpi;
-			// 贴边：右边和下边各留 2dp，横竖取同一个数，看着才一样远
-			const float fInset = 2.0f * fDpiGrip;
-			const float fStep = 3.0f * fDpiGrip;     // 三道线之间的间距
-			const float fLen = 6.0f * fDpiGrip;      // 最短那道线的长度
+			const float fRight = wpos.x + wsize.x < vp->Pos.x + vp->Size.x ? wpos.x + wsize.x : vp->Pos.x + vp->Size.x;
+			const float fBottom = wpos.y + wsize.y < vp->Pos.y + vp->Size.y ? wpos.y + wsize.y : vp->Pos.y + vp->Size.y;
+			const ImVec2 rightBottom(fRight, fBottom);
 
-			const ImVec2 corner(wpos.x + wsize.x - fInset, wpos.y + wsize.y - fInset);
+			const float fDpiGrip = esHook._cur_monitor_dpi;
+			const float fInset = 5.0f * fDpiGrip;    // 离右边缘 / 下边缘的距离，两边同一个值
+			const float fLen = 12.0f * fDpiGrip;     // 每条臂的长度
+			const float fThick = 1.2f * fDpiGrip;
+
+			const ImVec2 corner(rightBottom.x - fInset, rightBottom.y - fInset);
 			const ImU32 col = ImColor(165, 60, 92, 110);
 
 			ImDrawList* dl = ImGui::GetForegroundDrawList();
 
-			for (int i = 0; i < 3; i++)
-			{
-				const float fOff = fStep * i;
-				dl->AddLine(
-					ImVec2(corner.x - fLen - fOff, corner.y),
-					ImVec2(corner.x, corner.y - fLen - fOff),
-					col, 1.2f * fDpiGrip);
-			}
+			// 竖臂（贴右边）
+			dl->AddLine(ImVec2(corner.x, corner.y - fLen), ImVec2(corner.x, corner.y), col, fThick);
+			// 横臂（贴下边）
+			dl->AddLine(ImVec2(corner.x - fLen, corner.y), ImVec2(corner.x, corner.y), col, fThick);
 		}
 
 		ImGui::End();

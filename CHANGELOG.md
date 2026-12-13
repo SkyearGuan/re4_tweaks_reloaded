@@ -27,7 +27,7 @@ Adds Korean, an About page and a working update check, and rebuilds the menu's v
 - Option descriptions are dimmed a further step (a `0.62` grey) so heading, option name and description read as three levels rather than a flat white block. The trainer page now draws its descriptions with the same helper as every other page.
 - The search box sits on its own row under *Pause game* and takes the rest of that row's width, so it no longer competes with the checkbox and its clear button can never be pushed past the panel edge. The unsaved-changes and restart notices moved below it, and *Pause game* itself is inset 6 dp from the top edge instead of sitting against it.
 - Every search field now ends in the same clear button — a frame-coloured square, a *Clear* tooltip and a `×` drawn as two strokes centred on the square, instead of a bare `SmallButton` carrying a font glyph whose baseline sat low. The trainer, the item manager and the console had no tooltip at all.
-- The menu shows a resize grip in the bottom-right corner: three short diagonal strokes in a dimmed accent colour, inset 2 dp from both edges so the gap to the right and to the bottom is identical, so it is visible that the window can be dragged there without the grip becoming an ornament.
+- The menu shows a resize grip in the bottom-right corner: a small L-shaped bracket in a dimmed accent colour, one arm parallel to the right edge and one to the bottom edge, both 5 dp inside, so the two gaps are identical by construction. Its position is also clamped to the viewport, so a window pushed past the screen edge cannot draw the grip outside the frame.
 
 ### Removed
 
