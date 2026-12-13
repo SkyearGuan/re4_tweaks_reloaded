@@ -69,6 +69,6 @@ Running the workflow twice replaces the asset of the same name.
 
 ## 6. Tagging mistakes
 
-A tag can not be moved once people have downloaded it — that is the point of a tag. If a release was
+A tag can not be moved once people have downloaded it. That is the point of a tag. If a release was
 published with the wrong content, bump the patch number and publish that instead. Delete a tag only
 while the release is still unreleased or minutes old.

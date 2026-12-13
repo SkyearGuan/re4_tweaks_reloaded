@@ -64,6 +64,8 @@ Language=2
 
 CJK-Glyphen stammen aus Systemschriften statt aus mitgelieferten Dateien, der Download bleibt also so groß wie beim Original-Plugin — die einzige eingebettete Schrift ist die lateinische, die das Original bereits enthielt. Lässt sich die Schriftkette einer Sprache nicht auflösen, wird diese Sprache im Dropdown ausgeblendet; ein unbekannter Wert in `language.ini` fällt auf Englisch zurück.
 
+> **Zu den Übersetzungen.** Die Texte der Oberfläche und die Sprachfassungen dieser README wurden mit maschineller Übersetzung und KI-Sprachwerkzeugen entworfen und danach von Hand geprüft und korrigiert. Es sind keine professionellen Übersetzungen. Wenn eine Zeile in deiner Sprache falsch klingt, öffne ein Issue oder schick einen Pull Request.
+
 ## Installation
 
 **Download:** nimm das `.zip` aus dem [neuesten Release](https://github.com/SkyearGuan/re4_tweaks_reloaded/releases/latest) — es wird kein Build-Werkzeug gebraucht, es ist eine `dinput8.dll` zum Kopieren.

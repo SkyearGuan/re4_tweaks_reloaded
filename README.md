@@ -24,14 +24,16 @@ The fixes and tweaks are the ones the original plugin already had; that list is 
 
 The project is not affiliated with Capcom. It ships no game assets: it is a single `dinput8.dll` that hooks into the game at runtime.
 
+It is a one-person project, so a reply can take a few days.
+
 ## What's new in 2.0
 
 | Change | Detail |
 | --- | --- |
 | **Complete UI localization** | Every menu, option, tooltip, trainer page, flag editor and debug window is translated into English, 日本語, 简体中文, 繁體中文, Español, Français and Deutsch. |
-| **Glyphs per language** | Each language is drawn with its own system font — 微软雅黑 for Simplified, 微軟正黑體 for Traditional, 游ゴシック for Japanese — instead of one shared CJK typeface. |
+| **Glyphs per language** | Each language is drawn with its own system font (微软雅黑 for Simplified, 微軟正黑體 for Traditional, 游ゴシック for Japanese) instead of one shared CJK typeface. |
 | **Localized game data** | Item and weapon names, category filters, costumes, difficulty names, all 352 room names, flag categories and flag descriptions are translated for Chinese and Japanese. |
-| **Multilingual search** | Every search box matches the English original *and* the translations at once — type `Water`, `水面` or `水面の` and get the same row. |
+| **Multilingual search** | Every search box matches the English original *and* the translations at once. Type `Water`, `水面` or `水面の` and you get the same row. |
 | **IME input fixed** | Chinese and Japanese text entered through an IME is decoded as Unicode instead of being read one byte at a time. Both DBCS byte pairs and full code points are handled. |
 | **No network access** | The online updater was removed. The DLL makes no outbound connection. |
 
@@ -62,13 +64,15 @@ Language=2
 | `5` | Français | — |
 | `6` | Deutsch | — |
 
-CJK glyphs come from system fonts instead of bundled files, so the download stays the same size as the original plugin — the only embedded typeface is the Latin one upstream already shipped. If a language's font chain cannot be resolved, that language is hidden from the dropdown, and an unknown value in `language.ini` falls back to English.
+CJK glyphs come from system fonts instead of bundled files, so the download stays the same size as the original plugin. The only embedded typeface is the Latin one upstream already shipped. If a language's font chain cannot be resolved, that language is hidden from the dropdown, and an unknown value in `language.ini` falls back to English.
+
+> **About the translations.** The interface text and the localized versions of this README were drafted with machine translation and AI language tools, then reviewed and edited by hand. They are not professional translations. If a line reads wrong in your language, an issue or a pull request is welcome.
 
 ## Installation
 
-**Download:** grab the `.zip` from the [latest release](https://github.com/SkyearGuan/re4_tweaks_reloaded/releases/latest) — no build tools needed, it is a drop-in `dinput8.dll`.
+**Download:** grab the `.zip` from the [latest release](https://github.com/SkyearGuan/re4_tweaks_reloaded/releases/latest). No build tools are needed; it is a drop-in `dinput8.dll`.
 
-Requires the Steam release of **Resident Evil 4 (2005) / UHD** — Windows 10 or 11, 32-bit game.
+Requires the Steam release of **Resident Evil 4 (2005) / UHD** on Windows 10 or 11. The game itself is 32-bit.
 
 1. Close the game.
 2. Open `Steam\steamapps\common\Resident Evil 4\Bin32`.
@@ -187,7 +191,7 @@ pwsh -File tools/i18n/generate.ps1
 
 The script checks every `printf` placeholder against the English original and rewrites `dllmain/ImGuiI18n.h`. Column layout and the steps for adding a language are in [docs/LANGUAGES.md](docs/LANGUAGES.md).
 
-Publishing a new version — version bump, tag, and the package that is attached automatically — is described in [docs/RELEASING.md](docs/RELEASING.md).
+Publishing a new version (version bump, tag, package) is described in [docs/RELEASING.md](docs/RELEASING.md).
 
 ## Known limitations
 

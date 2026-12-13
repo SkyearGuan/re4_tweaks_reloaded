@@ -27,7 +27,7 @@ column 1 = 简体中文     column 4 = Français
 column 2 = 繁體中文     column 5 = Deutsch
 ```
 
-If the key is missing, or the current language is English, the original string is returned unchanged. That is why a partially translated table degrades into English instead of showing blank labels — but it also means a typo in the key silently does nothing, so always copy the exact string out of the source.
+If the key is missing, or the current language is English, the original string is returned unchanged. That is why a partially translated table degrades into English instead of showing blank labels. It also means a typo in the key silently does nothing, so always copy the exact string out of the source.
 
 Strings are stored as UTF-8 **octal escapes** (`"\346\227\245"` for 日). The generated header stays pure ASCII, so no code page or editor setting can corrupt it, and the project keeps compiling on machines with a non-UTF-8 locale. `generate.ps1` does the escaping; never type escapes by hand.
 
@@ -61,7 +61,7 @@ The `en` field is matched against the string the game returns at runtime, charac
 
 ## Fonts
 
-`ImGuiI18nFonts.h` builds one glyph atlas per language slot. Each slot is a chain of system fonts: the first one is primary, the rest fill in missing glyphs. No CJK font is bundled — only the Latin face that upstream already embedded — so the download stays small and there is no extra font licensing question.
+`ImGuiI18nFonts.h` builds one glyph atlas per language slot. Each slot is a chain of system fonts: the first one is primary, the rest fill in missing glyphs. No CJK font is bundled (only the Latin face that upstream already embedded), so the download stays small and there is no extra font licensing question.
 
 ```cpp
 static const char* const aZhCnFonts[] =
@@ -95,5 +95,5 @@ Untranslated cells fall back to English rather than to another language, so a ha
 - Internal identifiers: `SPF_CAMERA`, `SYS_SOFT_RESET`, `bVerboseLog` and the rest of the flag symbols. They appear in community guides and cheat tables; renaming them in the UI would break cross-referencing.
 - Memory addresses, IDs, and room numbers such as `Ch.2R-01`.
 - The nine developer easter-egg room names (people's names).
-- Controller-facing presets in the depth/blur filters (`NEAR`, `NORMAL`, `Filter01`) — these are the game's own preset names.
+- Controller-facing presets in the depth/blur filters (`NEAR`, `NORMAL`, `Filter01`), which are the game's own preset names.
 - Item and weapon names in Spanish, French and German: those communities use the English names.

@@ -37,6 +37,10 @@ Things that are intentionally **not** translated:
 
 Adding a whole new language touches more than the TSV: the enum in `ImGuiI18n.h`, a font chain in `ImGuiI18nFonts.h` and the language name table. [docs/LANGUAGES.md](docs/LANGUAGES.md) walks through it.
 
+The translations that ship today started as machine translation drafts and were corrected by hand, so
+mistakes are expected. A native speaker who fixes one line is more useful than a paragraph of feedback:
+edit the cell, run the generator, open the pull request.
+
 ## Code contributions
 
 - Target the existing toolchain: Visual Studio 2022, platform toolset `v143`, `Win32` configuration, C++17.

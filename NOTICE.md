@@ -19,6 +19,15 @@ A summary — the full list is in [CHANGELOG.md](CHANGELOG.md):
 5. Removed the online update checker and every network request it performed.
 6. Changed the version number to 2.0.0 and reorganized the build tree (vendored third-party libraries, `tools/i18n/` translation pipeline).
 
+## Translations
+
+The interface strings, the game-data tables (item, room and flag names) and the localized READMEs were
+drafted with machine translation and AI language tools, then reviewed and corrected by hand. They are
+not the work of professional translators, and the maintainer does not speak all seven languages.
+
+Corrections from native speakers take priority over any other kind of report. Open an issue or send a
+pull request against the column for your language in `tools/i18n/data/strings.tsv`.
+
 ## Third-party components
 
 `external/`, `dxvk/` and `includes/` contain code from other projects, each under its own license. Their copyright notices are kept in place. See the Credits section of the [README](README.md) for the list.

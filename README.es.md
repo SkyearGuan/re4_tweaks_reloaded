@@ -64,6 +64,8 @@ Language=2
 
 Los glifos CJK salen de fuentes del sistema en lugar de archivos incluidos, así que la descarga mantiene el tamaño del plugin original: la única tipografía incrustada es la latina que ya traía el proyecto original. Si no se puede resolver la cadena de fuentes de un idioma, ese idioma se oculta del desplegable, y un valor desconocido en `language.ini` vuelve al inglés.
 
+> **Sobre las traducciones.** Los textos de la interfaz y las versiones de este README se redactaron con traducción automática y herramientas de lenguaje con IA, y después se revisaron y corrigieron a mano. No son traducciones profesionales. Si algo suena mal en tu idioma, abre un issue o manda un pull request.
+
 ## Instalación
 
 **Descarga:** toma el `.zip` de la [última versión](https://github.com/SkyearGuan/re4_tweaks_reloaded/releases/latest); no hace falta compilar nada, es un `dinput8.dll` que se copia y ya.

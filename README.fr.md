@@ -64,6 +64,8 @@ Language=2
 
 Les glyphes CJK viennent des polices système et non de fichiers embarqués : le téléchargement garde donc la taille du plugin d'origine, la seule police intégrée étant celle du latin déjà fournie en amont. Si la chaîne de polices d'une langue ne peut pas être résolue, cette langue disparaît du menu déroulant, et une valeur inconnue dans `language.ini` revient à l'anglais.
 
+> **À propos des traductions.** Les textes de l'interface et les versions de ce README ont été rédigés à l'aide de traduction automatique et d'outils linguistiques à IA, puis relus et corrigés à la main. Ce ne sont pas des traductions professionnelles. Si une phrase sonne mal dans votre langue, ouvrez une issue ou envoyez une pull request.
+
 ## Installation
 
 **Téléchargement :** prends le `.zip` de la [dernière version](https://github.com/SkyearGuan/re4_tweaks_reloaded/releases/latest) — aucun outil de compilation n'est nécessaire, c'est une `dinput8.dll` à copier.
