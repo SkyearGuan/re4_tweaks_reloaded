@@ -68,11 +68,12 @@ and put the thing they came for at the top.
 - **Two languages, English first, then Simplified Chinese.** Every release gets both, whatever language
   the code or the commit message happens to be in. The two halves are separated by a blank line and
   their own `##` heading only — no `---` rule between them, the page is already full of lines.
-- **A short list of what changed, not the changelog.** A handful of plain sentences or bullets, in the
-  voice of someone telling a friend what they did. Every point that matters has to be there; the ones
-  that only matter to whoever reads the diff do not. No four subsections, no bold leading phrase on
-  every line, no insisting on a number in every sentence — that is what `CHANGELOG.md` is for, and it
-  is where a reader who wants the full anatomy goes.
+- **Short, but still laid out.** A handful of bullets, not the changelog: every point that matters is
+  there, the ones that only matter to whoever reads the diff are not, and no sentence has to carry a
+  number just to prove it was checked — that is what `CHANGELOG.md` is for. Being brief is not a reason
+  to flatten the page, though: `###` subheadings, one **bold lead phrase** per bullet, short paragraphs
+  and blank lines between blocks. A wall of prose is a worse release note than a long list, because
+  nobody can skim it.
 - **No credit line.** The README and the About page already say that this is built on nipkow's
   `re4_tweaks` 1.9.1 and that Capcom has nothing to do with it. Repeating it under every release adds
   nothing and pushes the download link further down. Mention it only when a release is actually about
