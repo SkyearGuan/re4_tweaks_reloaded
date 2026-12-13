@@ -65,14 +65,21 @@ and put the thing they came for at the top.
 
 - **Download link and install steps first**, before anything else. Nobody should have to scroll past a
   wall of bullets to find the zip, and nobody should have to ask where the files go.
-- **Every note is a delta, and the baseline is the version before it.** The baseline is always named in
-  the subheading and in one italic line under it, and the install note is written against the same one.
+- **Every note is a delta, and the baseline lives in the subheading.** `What's new since rc2`,
+  `What's new since 2.0.0` — that is the whole announcement. No preamble sentence under the heading
+  explaining what a delta is, and no italic aside about who has already seen it; the heading says it.
 - **A preview is incremental.** Each `rc` lists only what changed since the build immediately before it —
   `rc2` against `rc1`, `rc3` against `rc2` — so a reader who followed the whole series never reads the same
   bullet twice. If the previous build's notes already covered something, it does not appear again.
 - **A stable release is the summary.** It collapses the entire preview series into one list against the
-  previous stable version (`What's new since 2.0.0`), because that is where most readers are coming from,
-  plus one italic line telling anyone who ran a preview that they already have all of it.
+  previous stable version, because that is where most readers are coming from.
+- **Write about the software, not the repository.** README restructuring, docs, CI, generator internals,
+  the wording of this file — none of it belongs in a release note. If a change does not alter what the
+  build does or how it looks, it goes in the changelog and nowhere else.
+- **Check the upgrade sentence against the zip.** The package ships `dinput8.ini` and
+  `re4_tweaks/language.ini` as the **defaults**, so "just overwrite everything" is wrong: extracting the
+  zip over an existing install resets the user's settings and their language choice. Only copying
+  `dinput8.dll` keeps them. A fresh install extracts the lot. Say which case is which, every time.
 - **Two languages, English first, then Simplified Chinese.** Every release gets both, whatever language
   the code or the commit message happens to be in. The two halves are separated by a blank line and
   their own `##` heading only — no `---` rule between them, the page is already full of lines.
