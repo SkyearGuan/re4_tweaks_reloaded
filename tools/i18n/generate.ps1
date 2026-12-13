@@ -8,10 +8,15 @@
         id <TAB> en <TAB> zh-CN <TAB> zh-TW <TAB> ja <TAB> ko <TAB> es <TAB> fr <TAB> de
 
     The generator emits a C++ table where each row is the English key plus the
-    seven translations, in the fixed column order used by ImGuiI18nLanguage
-    (ja, ko, zh-CN, zh-TW, es, fr, de). Non-ASCII characters are written as UTF-8
-    octal escapes so the header stays plain ASCII no matter which editor or
-    code page touches it.
+    seven translations, in the fixed column order
+
+        zh-CN, zh-TW, ja, ko, es, fr, de
+
+    which is exactly the order of the I18N_LANG_* enum minus one (English = 0),
+    so lookups can use `l[nLang - 1]` directly. Do not reorder the columns
+    without changing ImGuiI18n.h lookups as well.
+    Non-ASCII characters are written as UTF-8 octal escapes so the header stays
+    plain ASCII no matter which editor or code page touches it.
 
     It also checks that every row keeps the same printf placeholders as the
     English original, and refuses to write the header when something does not
@@ -106,6 +111,14 @@ if ($rows.Count -eq 0) { throw 'strings.tsv contains no rows' }
 
 $dupes = $rows | Group-Object Id | Where-Object Count -gt 1
 if ($dupes) { throw "Duplicate ids in strings.tsv: $($dupes.Name -join ', ')" }
+
+# 运行时按英文原文查表，同一个英文只能有一条译文。
+# 有两条时后写入的那条会被静默丢弃，界面永远显示第一条——正是难查的“某处翻译不生效”。
+$dupeEn = $rows | Group-Object En -CaseSensitive | Where-Object Count -gt 1
+if ($dupeEn) {
+    $detail = ($dupeEn | ForEach-Object { "'$($_.Name)' (ids: $(($_.Group | ForEach-Object { $_.Id }) -join ', '))" }) -join '; '
+    throw "Duplicate English keys in strings.tsv: $detail"
+}
 
 $rows = $rows | Sort-Object Id
 

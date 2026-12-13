@@ -22,6 +22,9 @@ Adds Korean, an About page and a working update check, and rebuilds the menu's v
 - Sidebar labels are drawn bold; option descriptions use a dimmed grey. Heading, option name and description are now three distinct levels instead of one flat block.
 - Save and Discard are 38 dp tall and the icon is separated from its label.
 - The language dropdown is inset from the left edge of the panel.
+- Every settings page now shares one content width. A page that fits without a scrollbar reserves the same space the scrollbar would take, so switching between a page that scrolls and one that does not no longer shifts the whole layout sideways.
+- Search boxes and the language dropdown carry 8 dp of inner padding, so the text no longer touches the frame.
+- The search box at the top of the menu is 320 dp wide (150 dp floor on narrow windows) and sits against the right edge of the panel, with a full-height clear button beside it. The unsaved-changes and restart notices moved to their own line instead of sharing the row.
 
 ### Removed
 
@@ -34,6 +37,10 @@ Adds Korean, an About page and a working update check, and rebuilds the menu's v
 - The Japanese `About` label was long enough to overflow its button (`このプラグインについて`, now `概要`).
 - Long translated tab labels were clipped mid-word; they now shrink to fit the button instead.
 - About page labels overlapped their values in Korean, German, French and Spanish, because the label column had a hard-coded width.
+- **Flag editor category names were scrambled** (`DEBUG`, `STOP`, `STATUS`, `SYSTEM` …). The 12-entry table stored its columns in the order Korean, Japanese, Simplified, Traditional, but lookups indexed it by the language enum. Japanese showed Simplified Chinese, Simplified showed Korean, and switching back to Simplified produced `?` — the glyph collector followed the same wrong column, so those characters were never added to the Simplified font. The table now uses named fields, lookup is a `switch` on the language, and the collector reads the matching column.
+- `Move Ashley to Player` was never translated: the table key spells `player` in lower case.
+- Two English keys were duplicated in `strings.tsv` — `Em Manager` twice with different translations, `Globals` twice with identical ones. They are merged now, and `generate.ps1` refuses to build a table that contains a duplicate key.
+- A flag without a description showed its internal symbol name (`SPF_CAMERA`) instead of falling back to the English text.
 
 ## [2.0.0] — 2026-12-13
 

@@ -352,7 +352,7 @@ static void About_RenderUI()
 
 	ImGui::Dummy(ImVec2(0, fSmallGap));
 	ImGui::SetCursorPosX(fIndent);
-	ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + ImGui::GetContentRegionAvail().x - 12 * dpi);
+	ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + ImGui_PageWidth() - 12 * dpi);
 	ImGui::TextWrapped(TrPlain("An independent continuation of re4_tweaks 1.9.1, with a localized interface for the UHD port of Resident Evil 4."));
 	ImGui::PopTextWrapPos();
 
@@ -381,7 +381,7 @@ static void About_RenderUI()
 
 	ImGui::Dummy(ImVec2(0, fGap));
 	ImGui::SetCursorPosX(fIndent);
-	ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + ImGui::GetContentRegionAvail().x - 12 * dpi);
+	ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + ImGui_PageWidth() - 12 * dpi);
 	ImGui::TextWrapped(TrPlain("Released under the zlib license. Original work by nipkow (nipkownix); most of the fixes were researched by emoose and others."));
 	ImGui::PopTextWrapPos();
 
@@ -518,11 +518,22 @@ void cfgMenuRender()
 			ImGui::Dummy(ImVec2(0, 4 * esHook._cur_monitor_dpi));
 			ImGui::SetCursorPosX(12 * esHook._cur_monitor_dpi);
 			ImGui::Text(TrPlain("Language"));
-			ImGui::SameLine(0, 8 * esHook._cur_monitor_dpi);
-			float fLangComboWidth = ImGui::GetContentRegionAvail().x - 8 * esHook._cur_monitor_dpi;
+			ImGui::SameLine(0, 10 * esHook._cur_monitor_dpi);
+			float fLangComboWidth = ImGui::GetContentRegionAvail().x - 12 * esHook._cur_monitor_dpi;
 			if (fLangComboWidth < 96 * esHook._cur_monitor_dpi)
 				fLangComboWidth = 96 * esHook._cur_monitor_dpi;
-			if (ImGuiI18n_DrawLanguageCombo(fLangComboWidth))
+
+			// 下拉框里的文字原本紧贴左边框，这里加一段内边距（宽度同步扣掉，避免把文字挤出去）
+			bool bLangChanged = false;
+			{
+				const ImGuiStyle& style = ImGui::GetStyle();
+				ImGui::PushStyleVar(ImGuiStyleVar_FramePadding,
+					ImVec2(style.FramePadding.x + 8.0f * esHook._cur_monitor_dpi, style.FramePadding.y));
+				bLangChanged = ImGuiI18n_DrawLanguageCombo(fLangComboWidth);
+				ImGui::PopStyleVar();
+			}
+
+			if (bLangChanged)
 			{
 				re4t::cfg->SaveMenuLanguage();
 
@@ -674,7 +685,12 @@ void cfgMenuRender()
 			ImGui::BeginChild("top right", ImVec2(0, topright_size_y));
 			ImGui::PopStyleColor();
 
-			// Tr("Pause game") option
+			// ── 顶栏第一行：左边「暂停游戏」，右边搜索框（加宽、贴着面板右边缘）
+			const float fDpiTop = esHook._cur_monitor_dpi;
+			const ImGuiStyle& styleTop = ImGui::GetStyle();
+			const float fRowTopY = ImGui::GetCursorPosY();
+			const float fRowH = ImGui::GetFrameHeight();
+
 			if (ImGui::Checkbox(Tr("Pause game"), &bPauseGameWhileInCfgMenu))
 			{
 				PauseGame(bCfgMenuOpen && bPauseGameWhileInCfgMenu);
@@ -682,44 +698,65 @@ void cfgMenuRender()
 			if (ImGui::IsItemHovered())
 				ImGui::SetTooltip(TrPlain("Keep the game frozen while the config menu is open"));
 
-			// Unsaved changes tip
-			float tip_offset = 45.0f;
-			tip_offset *= 1.0f;
-			tip_offset *= esHook._cur_monitor_dpi;
+			// 复选框右边界（转成窗口内坐标），搜索框不会压到它上面
+			const float fLeftLimit = ImGui::GetItemRectMax().x - ImGui::GetWindowPos().x + 24.0f * fDpiTop;
 
-			if (re4t::cfg->HasUnsavedChanges)
 			{
-				ImGui::SameLine();
+				const float fClearW = fRowH;
+				const float fPanelRight = ImGui::GetWindowWidth() - styleTop.WindowPadding.x;
+				const float fAvailW = (fPanelRight - fClearW - 8.0f * fDpiTop) - fLeftLimit;
 
-				const char* txt = TrPlain("You have unsaved changes!");
+				float fSearchW = 320.0f * fDpiTop;
+				if (fSearchW > fAvailW)
+					fSearchW = fAvailW;
+				if (fSearchW < 150.0f * fDpiTop)
+					fSearchW = 150.0f * fDpiTop;
 
-				ImGui::Dummy(ImVec2(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize(txt).x - tip_offset, ImGui::GetContentRegionAvail().y / 3.0f));
+				float fSearchX = fPanelRight - fClearW - 8.0f * fDpiTop - fSearchW;
+				if (fSearchX < fLeftLimit)
+					fSearchX = fLeftLimit;
+
 				ImGui::SameLine();
-				ImGui::BulletText(txt);
+				ImGui::SetCursorPos(ImVec2(fSearchX, fRowTopY));
+
+				ImGui::PushID("#optionsfilter");
+				const std::string searchLabel = TrPlain("Search");
+				OptionsFilter.Draw2(searchLabel.c_str(), fSearchW);
+				ImGui::PopID();
+
+				// 清空按钮：和输入框同高的图标按钮（原来那个 SmallButton 又小又贴边）
+				ImGui::SameLine(0, 8.0f * fDpiTop);
+				ImGui::SetCursorPosY(fRowTopY);
+				ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.51f, 0.00f, 0.14f, 0.25f));
+				ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(0.51f, 0.00f, 0.14f, 0.55f));
+				ImGui::PushStyleColor(ImGuiCol_ButtonActive, ImVec4(0.51f, 0.00f, 0.14f, 0.80f));
+				if (ImGui::Button(ICON_FA_BACKSPACE, ImVec2(fClearW, fRowH)))
+					OptionsFilter.Clear();
+				ImGui::PopStyleColor(3);
+				if (ImGui::IsItemHovered())
+					ImGui::SetTooltip(TrPlain("Clear"));
 			}
 
-			// Search bar
-			ImGui::PushID("#optionsfilter");
-			const std::string searchLabel = TrPlain("Search");
-			OptionsFilter.Draw2(searchLabel.c_str(), 150.0f * 1.0f * esHook._cur_monitor_dpi);
-			ImGui::PopID();
-
-			ImGui::SameLine();
-			ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.51f, 0.00f, 0.14f, 0.00f));
-			if (ImGui::SmallButton(ICON_FA_BACKSPACE))
-				OptionsFilter.Clear();
-			ImGui::PopStyleColor();
-
-			// Restart tip
-			if (NeedsToRestart)
+			// ── 顶栏第二行：未保存 / 需要重启的提示，单独一行，不再和搜索框抢位置
+			if (re4t::cfg->HasUnsavedChanges || NeedsToRestart)
 			{
-				ImGui::SameLine();
+				ImGui::SetCursorPos(ImVec2(styleTop.WindowPadding.x, fRowTopY + fRowH + 5.0f * fDpiTop));
 
-				const char* txt = TrPlain("Changes that have been made require the game to be restarted!");
+				bool bHasPrevTip = false;
 
-				ImGui::Dummy(ImVec2(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize(txt).x - tip_offset, ImGui::GetContentRegionAvail().y));
-				ImGui::SameLine();
-				ImGui::BulletText(txt);
+				if (re4t::cfg->HasUnsavedChanges)
+				{
+					ImGui::BulletText("%s", TrPlain("You have unsaved changes!"));
+					bHasPrevTip = true;
+				}
+
+				if (NeedsToRestart)
+				{
+					if (bHasPrevTip)
+						ImGui::SameLine(0, 32.0f * fDpiTop);
+
+					ImGui::BulletText("%s", TrPlain("Changes that have been made require the game to be restarted!"));
+				}
 			}
 
 			ImGui::EndChild();
@@ -732,6 +769,11 @@ void cfgMenuRender()
 			ImGui::PushStyleColor(ImGuiCol_ChildBg, ImVec4(0.0f, 0.0f, 0.0f, 0.0f));
 			ImGui::BeginChild("right side", ImVec2(0, 0));
 			ImGui::PopStyleColor();
+
+			// 各标签页统一按「永远给滚动条留一条位置」来排版：
+			// 一页放得下的标签（音频）和要滚动的标签（显示）左右边界完全一致，
+			// 切页时内容不会因为滚动条出现/消失而左右跳一下。
+			ImGui_SyncPageContentWidth();
 
 			ImGui::PushStyleVar(ImGuiStyleVar_CellPadding, ImVec2(16.f, 16.f));
 
@@ -772,7 +814,7 @@ void cfgMenuRender()
 					ImGui::Dummy(ImVec2(szHeadingSize.x, szHeadingSize.y + 6 * esHook._cur_monitor_dpi));
 
 					ImVec2 posLine = ImGui::GetCursorScreenPos();
-					drawHeading->AddLine(posLine, ImVec2(posLine.x + ImGui::GetContentRegionAvail().x - 8 * esHook._cur_monitor_dpi, posLine.y),
+					drawHeading->AddLine(posLine, ImVec2(posLine.x + ImGui_PageWidth() - 8 * esHook._cur_monitor_dpi, posLine.y),
 						ImColor(150, 10, 40), 1.0f);
 					ImGui::Dummy(ImVec2(0, 10 * esHook._cur_monitor_dpi));
 				}
@@ -780,7 +822,7 @@ void cfgMenuRender()
 
 			if (Tab == MenuTab::Display)
 			{
-				if (ImGui::BeginTable(Tr("Display"), columnCount, ImGuiTableFlags_PadOuterX, ImVec2(ImGui::GetItemRectSize().x - 12, 0)))
+				if (ImGui::BeginTable(Tr("Display"), columnCount, ImGuiTableFlags_PadOuterX, ImVec2(ImGui_PageWidth(), 0)))
 				{
 					ImGui_ColumnInit();
 
@@ -1281,7 +1323,7 @@ void cfgMenuRender()
 			
 			if (Tab == MenuTab::Audio)
 			{
-				if (ImGui::BeginTable(Tr("Audio"), 2, ImGuiTableFlags_PadOuterX, ImVec2(ImGui::GetItemRectSize().x - 12, 0)))
+				if (ImGui::BeginTable(Tr("Audio"), 2, ImGuiTableFlags_PadOuterX, ImVec2(ImGui_PageWidth(), 0)))
 				{
 					ImGui_ColumnInit();
 
@@ -1350,7 +1392,7 @@ void cfgMenuRender()
 						
 			if (Tab == MenuTab::Mouse)
 			{
-				if (ImGui::BeginTable(Tr("Mouse"), columnCount, ImGuiTableFlags_PadOuterX, ImVec2(ImGui::GetItemRectSize().x - 12, 0)))
+				if (ImGui::BeginTable(Tr("Mouse"), columnCount, ImGuiTableFlags_PadOuterX, ImVec2(ImGui_PageWidth(), 0)))
 				{
 					ImGui_ColumnInit();
 
@@ -1517,7 +1559,7 @@ void cfgMenuRender()
 
 			if (Tab == MenuTab::Keyboard)
 			{
-				if (ImGui::BeginTable(Tr("Keyboard"), columnCount, ImGuiTableFlags_PadOuterX, ImVec2(ImGui::GetItemRectSize().x - 12, 0)))
+				if (ImGui::BeginTable(Tr("Keyboard"), columnCount, ImGuiTableFlags_PadOuterX, ImVec2(ImGui_PageWidth(), 0)))
 				{
 					ImGui_ColumnInit();
 
@@ -1574,7 +1616,7 @@ void cfgMenuRender()
 
 			if (Tab == MenuTab::Controller)
 			{
-				if (ImGui::BeginTable(Tr("Controller"), columnCount, ImGuiTableFlags_PadOuterX, ImVec2(ImGui::GetItemRectSize().x - 12, 0)))
+				if (ImGui::BeginTable(Tr("Controller"), columnCount, ImGuiTableFlags_PadOuterX, ImVec2(ImGui_PageWidth(), 0)))
 				{
 					ImGui_ColumnInit();
 
@@ -1693,7 +1735,7 @@ void cfgMenuRender()
 
 			if (Tab == MenuTab::Framerate)
 			{
-				if (ImGui::BeginTable("Framerate", columnCount, ImGuiTableFlags_PadOuterX, ImVec2(ImGui::GetItemRectSize().x - 12, 0)))
+				if (ImGui::BeginTable("Framerate", columnCount, ImGuiTableFlags_PadOuterX, ImVec2(ImGui_PageWidth(), 0)))
 				{
 					ImGui_ColumnInit();
 
@@ -1853,7 +1895,7 @@ void cfgMenuRender()
 
 			if (Tab == MenuTab::Gameplay)
 			{
-				if (ImGui::BeginTable(Tr("Gameplay"), columnCount, ImGuiTableFlags_PadOuterX, ImVec2(ImGui::GetItemRectSize().x - 12, 0)))
+				if (ImGui::BeginTable(Tr("Gameplay"), columnCount, ImGuiTableFlags_PadOuterX, ImVec2(ImGui_PageWidth(), 0)))
 				{
 					ImGui_ColumnInit();
 
@@ -2064,7 +2106,7 @@ void cfgMenuRender()
 
 			if (Tab == MenuTab::Misc)
 			{
-				if (ImGui::BeginTable(Tr("Misc"), columnCount, ImGuiTableFlags_PadOuterX, ImVec2(ImGui::GetItemRectSize().x - 12, 0)))
+				if (ImGui::BeginTable(Tr("Misc"), columnCount, ImGuiTableFlags_PadOuterX, ImVec2(ImGui_PageWidth(), 0)))
 				{
 					ImGui_ColumnInit();
 
@@ -2257,7 +2299,7 @@ void cfgMenuRender()
 
 			if (Tab == MenuTab::Memory)
 			{
-				if (ImGui::BeginTable(Tr("Memory"), columnCount, ImGuiTableFlags_PadOuterX, ImVec2(ImGui::GetItemRectSize().x - 12, 0)))
+				if (ImGui::BeginTable(Tr("Memory"), columnCount, ImGuiTableFlags_PadOuterX, ImVec2(ImGui_PageWidth(), 0)))
 				{
 					ImGui_ColumnInit();
 
@@ -2323,7 +2365,7 @@ void cfgMenuRender()
 			{
 				float btn_size_x = 150 * esHook._cur_monitor_dpi;
 
-				if (ImGui::BeginTable("HotkeysTop", 1, ImGuiTableFlags_PadOuterX, ImVec2(ImGui::GetItemRectSize().x - 12, 0)))
+				if (ImGui::BeginTable("HotkeysTop", 1, ImGuiTableFlags_PadOuterX, ImVec2(ImGui_PageWidth(), 0)))
 				{
 					ImGui::TableNextColumn();
 
@@ -2340,7 +2382,7 @@ void cfgMenuRender()
 
 				ImGui::Dummy(ImVec2(0.0f, 10.0f));
 
-				if (ImGui::BeginTable(Tr("Hotkeys"), columnCount, ImGuiTableFlags_PadOuterX, ImVec2(ImGui::GetItemRectSize().x - 12, 0)))
+				if (ImGui::BeginTable(Tr("Hotkeys"), columnCount, ImGuiTableFlags_PadOuterX, ImVec2(ImGui_PageWidth(), 0)))
 				{
 					ImGui_ColumnInit();
 

@@ -373,7 +373,7 @@
 372	Patches	补丁	修補	パッチ	패치	Parches	Correctifs	Patches
 373	Overrides	替换	覆寫	上書き	오버라이드	Sobrescrituras	Remplacements	Überschreibungen
 374	Flag Editor	标志位编辑器	旗標編輯器	フラグエディタ	플래그 편집기	Editor de flags	Éditeur de drapeaux	Flag-Editor
-375	Em Manager	Em 管理器	Em 管理器	Em マネージャー	Em 관리자	Gestor de Em	Gest. des Em	Em-Manager
+375	Em Manager	敌人管理器	敵人管理器	敵マネージャー	Em 관리자	Gestor de enemigos	Gestionnaire d'ennemis	Gegner-Manager
 376	Debug Tools	调试工具	除錯工具	デバッグツール	디버그 도구	Herramientas de depuración	Outils de débogage	Debug-Werkzeuge
 377	Inventory Manager	物品栏管理器	物品欄管理	インベントリ管理	인벤토리 관리자	Gestor de inventario	Gestion de l'inventaire	Inventarverwaltung
 378	Globals	全局变量	全域變數	グローバル変数	전역	Variables globales	Variables globales	Globale Variablen
@@ -626,8 +626,6 @@
 625	Max amount of Ems	敌人列表最大数量	敵人清單最大數量	敵リストの最大数	Em 최대 수	Cantidad máx. de enemigos	Nombre max. d'ennemis	Max. Gegneranzahl
 626	Max amount of enemies	敌人追踪数量上限	敵人追蹤數量上限	敵追跡の上限数	적 최대 수	Límite de enemigos rastreados	Limite d'ennemis suivis	Limit verfolgter Gegner
 627	type	类型	類型	種類	타입	Tipo	Type	Typ
-628	Em Manager	敌人管理器	敵人管理器	敵マネージャー	Em 관리자	Gestor de enemigos	Gestionnaire d'ennemis	Gegner-Manager
-629	Globals	全局变量	全域變數	グローバル変数	전역	Variables globales	Variables globales	Globale Variablen
 630	ID Inspector	ID 检查器	ID 檢查器	ID インスペクター	ID 검사기	Inspector de ID	Inspecteur d'ID	ID-Inspektor
 631	AreaJump	区域跳转	區域跳轉	エリアジャンプ	AreaJump	Salto de área	Saut de zone	Bereichssprung
 632	FilterTool	过滤器工具	篩選器工具	フィルターツール	FilterTool	Herramienta de filtro	Outil de filtre	Filterwerkzeug

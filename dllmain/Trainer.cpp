@@ -1654,9 +1654,13 @@ void Trainer_RenderUI(int columnCount)
 
 	ImGui::BeginChild("right side", ImVec2(0, 0));
 
+	// 修改器页是配置菜单里再嵌一层的子窗口，宽度按这一层重新算，
+	// 保证切页时有/无滚动条不会让表格左右跳。
+	ImGui_SyncPageContentWidth();
+
 	if (CurTrainerTab == TrainerTab::Patches)
 	{
-		if (ImGui::BeginTable("TrainerPatches", columnCount, ImGuiTableFlags_PadOuterX, ImVec2(ImGui::GetItemRectSize().x - 12, 0)))
+		if (ImGui::BeginTable("TrainerPatches", columnCount, ImGuiTableFlags_PadOuterX, ImVec2(ImGui_PageWidth(), 0)))
 		{
 			ImGui_ColumnInit();
 
@@ -1989,7 +1993,7 @@ void Trainer_RenderUI(int columnCount)
 
 	if (CurTrainerTab == TrainerTab::Overrides)
 	{
-		if (ImGui::BeginTable("TrainerOverrides", columnCount, ImGuiTableFlags_PadOuterX, ImVec2(ImGui::GetItemRectSize().x - 12, 0)))
+		if (ImGui::BeginTable("TrainerOverrides", columnCount, ImGuiTableFlags_PadOuterX, ImVec2(ImGui_PageWidth(), 0)))
 		{
 			ImGui_ColumnInit();
 
@@ -2227,7 +2231,7 @@ void Trainer_RenderUI(int columnCount)
 	{
 		float btn_size_x = 150 * esHook._cur_monitor_dpi;
 
-		if (ImGui::BeginTable("TrainerHotkeysTop", 1, ImGuiTableFlags_PadOuterX, ImVec2(ImGui::GetItemRectSize().x - 12, 0)))
+		if (ImGui::BeginTable("TrainerHotkeysTop", 1, ImGuiTableFlags_PadOuterX, ImVec2(ImGui_PageWidth(), 0)))
 		{
 			ImGui::TableNextColumn();
 
@@ -2244,7 +2248,7 @@ void Trainer_RenderUI(int columnCount)
 
 		ImGui::Dummy(ImVec2(0.0f, 10.0f));
 
-		if (ImGui::BeginTable("TrainerHotkeys", columnCount, ImGuiTableFlags_PadOuterX, ImVec2(ImGui::GetItemRectSize().x - 12, 0)))
+		if (ImGui::BeginTable("TrainerHotkeys", columnCount, ImGuiTableFlags_PadOuterX, ImVec2(ImGui_PageWidth(), 0)))
 		{
 			ImGui_ColumnInit();
 
@@ -2407,7 +2411,7 @@ void Trainer_RenderUI(int columnCount)
 
 				ImGui::SameLine();
 
-				ImGui::TextWrapped(TrPlain("Move Ashley to Player"));
+				ImGui::TextWrapped(TrPlain("Move Ashley to player"));
 			}
 
 			// DebugTrg trigger
@@ -2567,8 +2571,13 @@ void Trainer_RenderUI(int columnCount)
 						description = (*curFlagCategory->valueDescriptions)[i].c_str();
 
 					// 说明原文（英文）仍用于判断本插件重实现的标记色，
-					// 显示与搜索则用当前语言的译文（按符号名查表）
+					// 显示与搜索则用当前语言的译文（按符号名查表）。
+					// 表里没登记这条（比如新加的 flag 还没翻译）时，ImGuiI18n_FlagDesc
+					// 会把符号名原样返回，这里必须退回英文说明，不能把 SPF_CAMERA
+					// 这种内部符号名当说明显示出来。
 					const char* descShow = description ? ImGuiI18n_FlagDesc(curFlagCategory->valueNames[i]) : nullptr;
+					if (descShow != nullptr && strcmp(descShow, curFlagCategory->valueNames[i]) == 0)
+						descShow = description;
 
 					bool makeVisible = true;
 					if (flagsFilter.IsActive())
@@ -2636,7 +2645,7 @@ void Trainer_RenderUI(int columnCount)
 
 	if (CurTrainerTab == TrainerTab::ESP)
 	{
-		if (ImGui::BeginTable("ESP", 2, ImGuiTableFlags_PadOuterX, ImVec2(ImGui::GetItemRectSize().x - 12, 0)))
+		if (ImGui::BeginTable("ESP", 2, ImGuiTableFlags_PadOuterX, ImVec2(ImGui_PageWidth(), 0)))
 		{
 			ImGui_ColumnInit();
 
@@ -2745,7 +2754,7 @@ void Trainer_RenderUI(int columnCount)
 
 	if (CurTrainerTab == TrainerTab::DebugTools)
 	{
-		if (ImGui::BeginTable("DebugTools", columnCount, ImGuiTableFlags_PadOuterX, ImVec2(ImGui::GetItemRectSize().x - 12, 0)))
+		if (ImGui::BeginTable("DebugTools", columnCount, ImGuiTableFlags_PadOuterX, ImVec2(ImGui_PageWidth(), 0)))
 		{
 			ImGui_ColumnInit();
 

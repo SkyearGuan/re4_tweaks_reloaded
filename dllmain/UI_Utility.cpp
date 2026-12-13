@@ -36,8 +36,17 @@ bool ImGuiTextFilterCustom::Draw2(const char* label, float width) {
 	if (width != 0.0f)
 		ImGui::SetNextItemWidth(width);
 
+	// 输入文字和占位提示原本紧贴左边框，这里统一加一段内边距，
+	// 所有搜索框（设置页、修改器、日志）一起生效，不用逐个调用点去调。
+	const ImGuiStyle& style = ImGui::GetStyle();
+	ImGui::PushStyleVar(ImGuiStyleVar_FramePadding,
+		ImVec2(style.FramePadding.x + 8.0f * esHook._cur_monitor_dpi, style.FramePadding.y));
+
 	std::string id = std::string("##Input_") += label;
 	bool value_changed = ImGui::InputTextWithHint(id.c_str(), label, InputBuf, IM_ARRAYSIZE(InputBuf));
+
+	ImGui::PopStyleVar();
+
 	if (value_changed)
 		Build();
 
@@ -52,6 +61,41 @@ bool ImGuiTextFilterCustom::Draw2(const char* label, float width) {
 ImColor itmbgColor = ImColor(25, 20, 20, 166);
 int itemIdx = -1;
 
+static float g_fPageContentWidth = 0.0f;
+
+void ImGui_SetPageContentWidth(float width)
+{
+	g_fPageContentWidth = width;
+}
+
+float ImGui_PageWidth()
+{
+	// 没设过（如调试窗口这种不走配置菜单的界面）就退回可用宽度
+	if (g_fPageContentWidth <= 1.0f)
+		return ImGui::GetContentRegionAvail().x;
+
+	return g_fPageContentWidth;
+}
+
+float ImGui_PageWidthAvail()
+{
+	const float fAvail = ImGui::GetContentRegionAvail().x;
+
+	if (g_fPageContentWidth <= 1.0f)
+		return fAvail;
+
+	return fAvail < g_fPageContentWidth ? fAvail : g_fPageContentWidth;
+}
+
+void ImGui_SyncPageContentWidth()
+{
+	const float fScrollbarW = ImGui::GetStyle().ScrollbarSize;
+	const float fAvailW = ImGui::GetContentRegionAvail().x;
+	const bool bHasScrollbarY = ImGui::GetScrollMaxY() > 0.5f;
+
+	ImGui_SetPageContentWidth(bHasScrollbarY ? fAvailW : fAvailW - fScrollbarW);
+}
+
 std::vector<float> columnLastY;
 void ImGui_DescWrapped(const char* text)
 {
@@ -59,7 +103,7 @@ void ImGui_DescWrapped(const char* text)
 		return;
 
 	ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(0.80f, 0.80f, 0.82f, 1.0f));
-	ImGui::PushTextWrapPos(0.0f);
+	ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + ImGui_PageWidthAvail());
 	ImGui::TextUnformatted(TrPlain(text));   // 传进来的是英文原文，这里统一查表翻译
 	ImGui::PopTextWrapPos();
 	ImGui::PopStyleColor();
