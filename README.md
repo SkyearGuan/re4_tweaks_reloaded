@@ -18,9 +18,9 @@
 
 ## About
 
-RE4 Tweaks Reloaded is a community-maintained continuation of [re4_tweaks](https://github.com/nipkownix/re4_tweaks) by **nipkownix**, rebuilt on top of the 1.9.1 source tree.
+RE4 Tweaks Reloaded is an independent continuation of [re4_tweaks](https://github.com/nipkownix/re4_tweaks) by **nipkownix**, started from the 1.9.1 source.
 
-It keeps everything the original plugin does — the fix and tweak list further down is unchanged — and adds what the project was missing for non-English players: a complete interface localization layer, per-language glyph rendering, and a text input path that finally works with IMEs.
+The fixes and tweaks are the ones the original plugin already had; that list is further down and was not rewritten. What this fork adds is localization: a translated interface, glyph rendering per language, and text input that accepts IMEs.
 
 The project is not affiliated with Capcom. It ships no game assets: it is a single `dinput8.dll` that hooks into the game at runtime.
 
@@ -29,11 +29,11 @@ The project is not affiliated with Capcom. It ships no game assets: it is a sing
 | Change | Detail |
 | --- | --- |
 | **Complete UI localization** | Every menu, option, tooltip, trainer page, flag editor and debug window is translated into English, 日本語, 简体中文, 繁體中文, Español, Français and Deutsch. |
-| **Native glyphs per language** | Each language is drawn with its own system font — 微软雅黑 for Simplified, 微軟正黑體 for Traditional, 游ゴシック for Japanese — so kanji look the way a native reader expects instead of borrowing another language's shapes. |
+| **Glyphs per language** | Each language is drawn with its own system font — 微软雅黑 for Simplified, 微軟正黑體 for Traditional, 游ゴシック for Japanese — instead of one shared CJK typeface. |
 | **Localized game data** | Item and weapon names, category filters, costumes, difficulty names, all 352 room names, flag categories and flag descriptions are translated for Chinese and Japanese. |
 | **Multilingual search** | Every search box matches the English original *and* the translations at once — type `Water`, `水面` or `水面の` and get the same row. |
-| **IME input fixed** | Chinese and Japanese input no longer turns into `Äã`-style Latin garbage. Both DBCS byte pairs and full Unicode code points are handled. |
-| **No network access** | The online updater was removed entirely. The DLL makes no outbound connection, so it never stalls on a slow `api.github.com` handshake and never offers to replace your localized build with an English one. |
+| **IME input fixed** | Chinese and Japanese text entered through an IME is decoded as Unicode instead of being read one byte at a time. Both DBCS byte pairs and full code points are handled. |
+| **No network access** | The online updater was removed. The DLL makes no outbound connection. |
 
 ## Screenshots
 
@@ -196,7 +196,7 @@ The script checks every `printf` placeholder against the English original and re
 
 ## Credits
 
-- **nipkow / [nipkownix](https://github.com/nipkownix)** — author of the original [re4_tweaks](https://github.com/nipkownix/re4_tweaks), without which this project would not exist.
+- **nipkow / [nipkownix](https://github.com/nipkownix)** — author of the original [re4_tweaks](https://github.com/nipkownix/re4_tweaks).
 - **[emoose](https://github.com/emoose)** — the reverse engineering and research behind most of the fixes.
 - **MeganGrass** — reverse engineering assistance.
 - Every upstream contributor whose patches are still part of this tree.

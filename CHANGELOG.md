@@ -3,9 +3,9 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses a three-part version number.
 
-## [2.0.0] — 2025
+## [2.0.0] — 2026-12-13
 
-The release that turns re4_tweaks into a multilingual plugin. Based on upstream **1.9.1** (`7cfcf5c`).
+Adds a multilingual interface to re4_tweaks. Based on upstream **1.9.1** (`7cfcf5c`).
 
 ### Added
 

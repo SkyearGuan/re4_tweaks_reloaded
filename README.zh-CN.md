@@ -18,9 +18,9 @@
 
 ## 这是什么
 
-RE4 Tweaks Reloaded 是 [re4_tweaks](https://github.com/nipkownix/re4_tweaks)（作者 **nipkownix**）的社区维护延续版，基于 1.9.1 源码继续开发。
+RE4 Tweaks Reloaded 是 [re4_tweaks](https://github.com/nipkownix/re4_tweaks)（作者 **nipkownix**）的独立延续版，从 1.9.1 的源码开始做。
 
-原插件的全部修复与调节功能一个不少，同时补上了它一直缺少的部分：一套完整的界面本地化、按语言区分的字形渲染，以及终于能用的输入法文本输入。
+修复与调节功能沿用原插件，一项没改，功能列表在下面。这个版本加的是本地化部分：界面翻译、按语言调用字形，以及能接收输入法的文本输入。
 
 本项目与 Capcom 无关，不包含也不修改任何游戏资源，只是一个在运行时挂进游戏的 `dinput8.dll`。
 
@@ -29,11 +29,11 @@ RE4 Tweaks Reloaded 是 [re4_tweaks](https://github.com/nipkownix/re4_tweaks)（
 | 改动 | 说明 |
 | --- | --- |
 | **界面完整本地化** | 菜单、选项、悬停提示、修改器各页、标志位编辑器、调试窗口，全部支持 English / 日本語 / 简体中文 / 繁體中文 / Español / Français / Deutsch。 |
-| **各语言使用本地字形** | 简体用微软雅黑、繁体用微軟正黑體、日语用游ゴシック，汉字按该语言习惯的字形绘制，不再借用别的语言的写法。 |
+| **各语言使用本地字形** | 简体用微软雅黑、繁体用微軟正黑體、日语用游ゴシック，各画各的，不共用一套中日韩字体。 |
 | **游戏数据本地化** | 物品与武器名、分类筛选、服装、难度、352 个房间名、标志位分类与说明，中/日文界面下均已翻译。 |
 | **多语言搜索** | 所有搜索框同时匹配英文原名与各语言译名：输入 `Water`、`水面` 或 `水面の`，命中的是同一行。 |
-| **中文输入修复** | 输入法打出的中文不会再变成 `Äã` 这类拉丁符号。双字节编码与完整 Unicode 码点两条路径都已处理。 |
-| **不联网** | 在线更新模块已彻底移除。DLL 不发起任何外部连接，不会卡在 `api.github.com` 握手上，也不会提示把本地化版本覆盖成英文版。 |
+| **中文输入修复** | 输入法打出的中文按 Unicode 解码，不再被当成单字节读出乱码。双字节编码与完整码点两条路径都已处理。 |
+| **不联网** | 在线更新模块已移除，DLL 不发起任何外部连接。 |
 
 ## 界面截图
 
@@ -196,7 +196,7 @@ pwsh -File tools/i18n/generate.ps1
 
 ## 致谢
 
-- **nipkow / [nipkownix](https://github.com/nipkownix)**——原版 [re4_tweaks](https://github.com/nipkownix/re4_tweaks) 的作者，本项目的一切都建立在他的工作之上。
+- **nipkow / [nipkownix](https://github.com/nipkownix)**——原版 [re4_tweaks](https://github.com/nipkownix/re4_tweaks) 的作者。
 - **[emoose](https://github.com/emoose)**——大部分修复背后的逆向分析与研究。
 - **MeganGrass**——逆向分析协助。
 - 以及所有上游贡献者，他们的补丁仍在当前代码中。
