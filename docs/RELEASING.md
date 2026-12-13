@@ -34,6 +34,28 @@ On GitHub: **Releases → Draft a new release**.
 | Description | Bilingual notes — see [Release description](#release-description) below |
 | Pre-release | Tick for a beta, `rc` or any build that is not meant for everyone |
 
+### Names, exactly
+
+Every pre-release follows one pattern, so a list of releases reads as a sequence and a download
+link never lies about which build it is.
+
+| Thing | Pattern | Example |
+| --- | --- | --- |
+| Tag | `v<major>.<minor>.<patch>-rc<n>` | `v2.1.0-rc3` |
+| Title | `RE4 Tweaks Reloaded v<same as tag> (pre-release)` | `RE4 Tweaks Reloaded v2.1.0-rc3 (pre-release)` |
+| Asset | `RE4Tweaks-Reloaded-<version>[-rc<n>].zip` | `RE4Tweaks-Reloaded-2.1.0-rc3.zip` |
+| Body opening | `**<First/Second/Third…> pre-release build of <version>.**` | `**Third pre-release build of 2.1.0.**` |
+
+The `v` in the title is not decoration: it is what makes the title match the tag, and the
+`(pre-release)` suffix is the only place a reader on a phone can see the flag without scrolling.
+A release that drops either one — `RE4 Tweaks Reloaded 2.1.0-rc3`, for instance — is wrong and
+gets corrected before anyone is told about it.
+
+Renaming a tag after a release exists is a trap: the API creates a **new** tag at whatever
+`target_commitish` says and leaves the release detached (`/download/untagged-…/`). Move the tag
+with `git push origin :refs/tags/<old>` and `git push origin <sha>:refs/tags/<new>`, then delete and
+recreate the release so it attaches to a tag that exists.
+
 Press **Publish release**. The tag is created at that moment, which starts the `Release` workflow.
 
 ### Release description
