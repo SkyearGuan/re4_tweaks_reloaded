@@ -16,6 +16,10 @@ A release is one commit plus one form on GitHub. The package is built and attach
   - ...
   ```
 
+- `README*.md` — nothing to do. The READMEs describe the build as a whole against upstream 1.9.1 and
+  carry no "what's new in <version>" section; a release must not add one. Version history lives in
+  `CHANGELOG.md` and in the release description. The files are `README.md` plus the seven translations
+  in `docs/readme/`.
 - Commit and push to `main`. The `CI` workflow builds both configurations on every push; wait for it
   to go green before tagging.
 

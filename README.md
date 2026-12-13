@@ -26,27 +26,20 @@ The project is not affiliated with Capcom. It ships no game assets: it is a sing
 
 It is a one-person project, so a reply can take a few days.
 
-## What's new in 2.1
+## What's different from 1.9.1
+
+Every fix and tweak the original plugin had is still here; the full list is under [Features](#features). On top of that, this build adds:
 
 | Change | Detail |
 | --- | --- |
-| **Korean interface** | A Korean column was added to every translation table. The menu, the trainer item list, room names and flag descriptions now switch to 한국어 along with the other seven languages. |
-| **About page** | A new page in the left sidebar: version, what the plugin does, author, license, upstream credit, and buttons for checking updates, opening the repository and reporting an issue. |
-| **Update check that works** | It reads `releases/latest` directly and follows the redirect itself; if the network is out it gives up on a timeout and says so. A newer version opens a dialog with a download link, otherwise the page says you are up to date. |
-| **Clearer hierarchy** | Larger title with the version on its own line, bold tab labels, a heading and a rule at the top of every page, and descriptions in a softer grey. |
-| **Font size buttons removed** | The `+` / `-` control in the top-left corner stuttered and distorted the layout. It is gone, along with the `FontSizeScale` setting. |
-| **Fixed language order** | English, 简体中文, 繁體中文, 日本語, 한국어, Español, Français, Deutsch — one order for the dropdown and for `language.ini`. |
-
-## What's new in 2.0
-
-| Change | Detail |
-| --- | --- |
-| **Complete UI localization** | Every menu, option, tooltip, trainer page, flag editor and debug window is translated into English, 日本語, 简体中文, 繁體中文, Español, Français and Deutsch. |
-| **Glyphs per language** | Each language is drawn with its own system font (微软雅黑 for Simplified, 微軟正黑體 for Traditional, 游ゴシック for Japanese) instead of one shared CJK typeface. |
-| **Localized game data** | Item and weapon names, category filters, costumes, difficulty names, all 352 room names, flag categories and flag descriptions are translated for Chinese and Japanese. |
-| **Multilingual search** | Every search box matches the English original *and* the translations at once. Type `Water`, `水面` or `水面の` and you get the same row. |
-| **IME input fixed** | Chinese and Japanese text entered through an IME is decoded as Unicode instead of being read one byte at a time. Both DBCS byte pairs and full code points are handled. |
-| **No background network access** | The old auto-updater is gone. The only outbound request is the "Check for updates" button on the About page, and it only fires when pressed. |
+| **Eight-language interface** | English, 简体中文, 繁體中文, 日本語, 한국어, Español, Français and Deutsch. The menu, every option and tooltip, the console, the trainer, the flag editor and every debug window are translated. |
+| **Glyphs per language** | Each language draws from its own chain of system fonts (微软雅黑 for Simplified, 微軟正黑體 for Traditional, 游ゴシック for Japanese, 맑은 고딕 for Korean) instead of one shared CJK typeface, so no font file is shipped. |
+| **Localized game data** | 275 item and weapon names, 15 item categories, costumes, difficulty names, 359 room names, 12 flag categories and 81 flag descriptions. |
+| **Multilingual search** | Every search box matches the English original and the translation, so `Water`, `水面` or `물` all find the same row. |
+| **IME input** | Chinese, Japanese and Korean text typed through an IME is read as Unicode instead of byte by byte. |
+| **About page** | Version, author, license and upstream credit, with buttons for checking updates, opening the repository and reporting an issue. |
+| **Network only on request** | The old background updater is gone; the only outbound request is the one the About page makes when its button is pressed. |
+| **Menu readability** | Larger title with the version on its own line, bold sidebar labels, a heading and a rule at the top of every page, descriptions in a softer grey. The `+` / `-` font-size control is removed: it stuttered on every press and distorted the layout. |
 
 ## Screenshots
 
@@ -77,7 +70,7 @@ LangVer=3
 | `6` | Français | — |
 | `7` | Deutsch | — |
 
-The values changed in 2.1. An older `language.ini` is migrated automatically through its `LangVer` key, so the file does not have to be deleted: English, Simplified and Traditional Chinese kept their numbers, while Japanese, Spanish, French and German moved.
+`LangVer` records which order the numbers follow. A `language.ini` written by an older build is migrated automatically on load, so the file never has to be deleted; since the order changed, only English, Simplified Chinese and Traditional Chinese keep their numbers.
 
 CJK glyphs come from system fonts instead of bundled files, so the download stays the same size as the original plugin. The only embedded typeface is the Latin one upstream already shipped. If a language's font chain cannot be resolved, that language is hidden from the dropdown, and an unknown value in `language.ini` falls back to English.
 

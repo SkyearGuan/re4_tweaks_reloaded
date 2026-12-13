@@ -24,27 +24,20 @@ Les correctifs et réglages sont ceux du plugin d'origine ; cette liste plus bas
 
 Le projet n'est pas affilié à Capcom. Il ne contient aucune ressource du jeu : c'est un unique `dinput8.dll` qui s'accroche au jeu à l'exécution.
 
-## Nouveautés de la version 2.1
+## Différences par rapport à 1.9.1
+
+Toutes les corrections et tous les réglages du plugin d'origine sont conservés (la liste complète se trouve dans [Fonctionnalités](#fonctionnalités)). Par-dessus, cette compilation ajoute :
 
 | Changement | Détail |
 | --- | --- |
-| **Interface coréenne** | Une colonne coréenne a été ajoutée à toutes les tables : le menu, la liste d'objets du trainer, les noms de salles et les descriptions de flags passent en 한국어, aux côtés des sept autres langues. |
-| **Page À propos** | Nouvelle page dans la barre latérale : version, présentation du plugin, auteur, licence, crédit au projet d'origine, et des boutons pour vérifier les mises à jour, ouvrir le dépôt et signaler un problème. |
-| **Vérification des mises à jour fonctionnelle** | Elle lit directement `releases/latest` et suit la redirection elle-même ; sans réseau, elle prévient au bout du délai. Une version plus récente ouvre une boîte de dialogue avec le lien de téléchargement, sinon la page indique que tout est à jour. |
-| **Hiérarchie plus lisible** | Titre plus grand avec la version sur sa propre ligne, onglets en gras, un en-tête souligné en haut de chaque page et des descriptions dans un gris plus doux. |
-| **Boutons de taille de police supprimés** | Le `+` / `-` en haut à gauche saccadait et déformait la mise en page ; il a été retiré, ainsi que le réglage `FontSizeScale`. |
-| **Ordre des langues fixe** | English, 简体中文, 繁體中文, 日本語, 한국어, Español, Français, Deutsch : le même ordre dans le menu déroulant et dans `language.ini`. |
-
-## Nouveautés de la version 2.0
-
-| Changement | Détail |
-| --- | --- |
-| **Interface entièrement traduite** | Tous les menus, options, infobulles, pages du trainer, l'éditeur de flags et les fenêtres de débogage sont traduits en English, 日本語, 简体中文, 繁體中文, Español, Français et Deutsch. |
-| **Glyphes par langue** | Chaque langue est dessinée avec sa propre police système —微软雅黑 pour le chinois simplifié, 微軟正黑體 pour le traditionnel, 游ゴシック pour le japonais— au lieu d'une police CJK commune. |
-| **Données du jeu traduites** | Noms d'objets et d'armes, filtres de catégorie, costumes, difficultés, les 352 noms de salles, catégories et descriptions de flags sont traduits en chinois et en japonais. |
-| **Recherche multilingue** | Chaque champ de recherche compare l'original anglais *et* les traductions à la fois : tape `Water`, `水面` ou `水面の` et tu obtiens la même ligne. |
-| **Saisie IME corrigée** | Le texte chinois et japonais saisi via un IME est décodé en Unicode au lieu d'être lu octet par octet. Les paires d'octets DBCS comme les points de code complets sont gérés. |
-| **Aucune connexion en arrière-plan** | L'ancien système de mise à jour automatique a disparu. La seule requête sortante vient du bouton « Vérifier les mises à jour » de la page À propos, et seulement quand on le presse. |
+| **Interface en huit langues** | English, 简体中文, 繁體中文, 日本語, 한국어, Español, Français et Deutsch. Le menu, chaque option et infobulle, la console, le trainer, l'éditeur de flags et toutes les fenêtres de débogage sont traduits. |
+| **Glyphes par langue** | Chaque langue est dessinée avec sa propre chaîne de polices système (微软雅黑 pour le chinois simplifié, 微軟正黑體 pour le traditionnel, 游ゴシック pour le japonais, 맑은 고딕 pour le coréen) au lieu d'une police CJK commune : aucun fichier de police n'est livré. |
+| **Données du jeu traduites** | 275 noms d'objets et d'armes, 15 catégories, costumes, noms de difficulté, 359 noms de salles, 12 catégories de flags et 81 descriptions de flags. |
+| **Recherche multilingue** | Chaque champ de recherche correspond à l'original anglais et à la traduction : `Water`, `水面` ou `물` trouvent la même ligne. |
+| **Saisie par IME** | Le texte chinois, japonais et coréen saisi via un IME est lu en Unicode au lieu d'être lu octet par octet. |
+| **Page À propos** | Version, auteur, licence et crédit au projet d'origine, avec des boutons pour rechercher des mises à jour, ouvrir le dépôt et signaler un problème. |
+| **Connexion à la demande** | L'ancien programme de mise à jour en arrière-plan a disparu ; la seule requête sortante est celle que fait la page À propos quand on appuie sur son bouton. |
+| **Menu plus lisible** | Titre plus grand avec la version sur sa propre ligne, libellés de la barre latérale en gras, un titre et un filet en haut de chaque page, descriptions en gris adouci. Le réglage `+` / `-` de taille de police est supprimé : il saccadait à chaque appui et déformait la mise en page. |
 
 ## Captures d'écran
 
@@ -75,7 +68,7 @@ LangVer=3
 | `6` | Français | — |
 | `7` | Deutsch | — |
 
-Les valeurs ont changé en 2.1. Un ancien `language.ini` est migré automatiquement grâce à sa clé `LangVer`, il n'y a donc pas besoin de supprimer le fichier : l'anglais, le chinois simplifié et le chinois traditionnel gardent leur numéro, tandis que le japonais, l'espagnol, le français et l'allemand ont bougé.
+`LangVer` enregistre l'ordre des numéros. Un `language.ini` écrit par une compilation précédente est migré automatiquement au chargement, il n'y a donc pas besoin de supprimer le fichier ; depuis le changement d'ordre, seuls l'anglais, le chinois simplifié et le chinois traditionnel gardent leur numéro.
 
 Les glyphes CJK viennent des polices système et non de fichiers embarqués : le téléchargement garde donc la taille du plugin d'origine, la seule police intégrée étant celle du latin déjà fournie en amont. Si la chaîne de polices d'une langue ne peut pas être résolue, cette langue disparaît du menu déroulant, et une valeur inconnue dans `language.ini` revient à l'anglais.
 

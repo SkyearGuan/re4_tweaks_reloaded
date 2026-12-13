@@ -24,27 +24,20 @@ Die Korrekturen und Optionen sind die des Original-Plugins; die Liste weiter unt
 
 Das Projekt steht in keiner Verbindung zu Capcom. Es enthält keine Spieldaten: es ist eine einzelne `dinput8.dll`, die sich zur Laufzeit ins Spiel einklinkt.
 
-## Neu in Version 2.1
+## Unterschiede zu 1.9.1
 
-| Änderung | Details |
+Alle Korrekturen und Anpassungen des Original-Plugins sind weiterhin enthalten (die vollständige Liste steht unter [Funktionen](#funktionen)). Darüber hinaus bringt dieser Build:
+
+| Änderung | Detail |
 | --- | --- |
-| **Koreanische Oberfläche** | Alle Übersetzungstabellen haben eine koreanische Spalte bekommen: Menü, Gegenstandsliste des Trainers, Raumnamen und Flag-Beschreibungen lassen sich auf 한국어 umstellen, neben den sieben bisherigen Sprachen. |
-| **Seite „Über“** | Neue Seite in der Seitenleiste: Version, Kurzbeschreibung, Autor, Lizenz, Hinweis auf das Ursprungsprojekt und Schaltflächen für Update-Prüfung, Repository und Fehlermeldung. |
-| **Update-Prüfung funktioniert** | Sie liest `releases/latest` direkt und folgt der Weiterleitung selbst; ohne Netz meldet sie nach Ablauf der Zeitüberschreitung. Bei einer neueren Version erscheint ein Dialog mit Download-Link, sonst steht auf der Seite, dass alles aktuell ist. |
-| **Klarere Hierarchie** | Größerer Titel mit der Version in eigener Zeile, fette Reiter, eine Überschrift mit Trennlinie je Seite und Beschreibungen in gedämpftem Grau. |
-| **Schriftgrößen-Schaltflächen entfernt** | Das `+` / `-` oben links ruckelte und hat das Layout verzogen; es ist samt der Einstellung `FontSizeScale` entfallen. |
-| **Feste Reihenfolge der Sprachen** | English, 简体中文, 繁體中文, 日本語, 한국어, Español, Français, Deutsch — dieselbe Reihenfolge im Dropdown und in `language.ini`. |
-
-## Neu in Version 2.0
-
-| Änderung | Details |
-| --- | --- |
-| **Vollständig übersetzte Oberfläche** | Alle Menüs, Optionen, Tooltips, Trainer-Seiten, der Flag-Editor und die Debug-Fenster sind in English, 日本語, 简体中文, 繁體中文, Español, Français und Deutsch verfügbar. |
-| **Glyphen je Sprache** | Jede Sprache wird mit ihrer eigenen Systemschrift gezeichnet —微软雅黑 für vereinfachtes Chinesisch, 微軟正黑體 für traditionelles, 游ゴシック für Japanisch— statt mit einer gemeinsamen CJK-Schrift. |
-| **Übersetzte Spieldaten** | Namen von Gegenständen und Waffen, Kategoriefilter, Kostüme, Schwierigkeitsgrade, alle 352 Raumnamen, Flag-Kategorien und -Beschreibungen sind für Chinesisch und Japanisch übersetzt. |
-| **Mehrsprachige Suche** | Jedes Suchfeld vergleicht das englische Original *und* die Übersetzungen gleichzeitig: `Water`, `水面` oder `水面の` liefert dieselbe Zeile. |
-| **IME-Eingabe korrigiert** | Chinesischer und japanischer Text aus einem IME wird als Unicode dekodiert statt byteweise gelesen. Sowohl DBCS-Bytepaare als auch vollständige Codepoints werden verarbeitet. |
-| **Kein Hintergrund-Netzzugriff** | Der alte Auto-Updater ist weg. Die einzige ausgehende Anfrage löst die Schaltfläche „Nach Updates suchen“ auf der Seite „Über“ aus, und nur wenn man sie drückt. |
+| **Oberfläche in acht Sprachen** | English, 简体中文, 繁體中文, 日本語, 한국어, Español, Français und Deutsch. Menü, jede Option und jeder Tooltip, die Konsole, der Trainer, der Flag-Editor und alle Debug-Fenster sind übersetzt. |
+| **Glyphen pro Sprache** | Jede Sprache wird mit ihrer eigenen Kette von Systemschriften gezeichnet (微软雅黑 für vereinfachtes Chinesisch, 微軟正黑體 für traditionelles, 游ゴシック für Japanisch, 맑은 고딕 für Koreanisch) statt mit einer gemeinsamen CJK-Schrift; es wird also keine Schriftdatei mitgeliefert. |
+| **Übersetzte Spieldaten** | 275 Gegenstands- und Waffennamen, 15 Kategorien, Kostüme, Schwierigkeitsgrade, 359 Raumnamen, 12 Flag-Kategorien und 81 Flag-Beschreibungen. |
+| **Mehrsprachige Suche** | Jedes Suchfeld trifft das englische Original und die Übersetzung: `Water`, `水面` oder `물` finden dieselbe Zeile. |
+| **IME-Eingabe** | Über ein IME eingegebener chinesischer, japanischer und koreanischer Text wird als Unicode gelesen statt byteweise. |
+| **Seite „Über“** | Version, Autor, Lizenz und Dank an das Ursprungsprojekt, mit Schaltflächen für Update-Prüfung, Repository und Fehlermeldung. |
+| **Verbindung nur auf Anforderung** | Der alte Hintergrund-Updater ist entfernt; die einzige ausgehende Anfrage ist die, die die Über-Seite beim Drücken ihrer Schaltfläche auslöst. |
+| **Lesbareres Menü** | Größerer Titel mit der Version auf einer eigenen Zeile, fette Seitenleisten-Beschriftungen, eine Überschrift und eine Linie oben auf jeder Seite, Beschreibungen in gedämpftem Grau. Die Schaltflächen `+` / `-` für die Schriftgröße sind entfernt: sie ruckelten bei jedem Druck und verzogen das Layout. |
 
 ## Screenshots
 
@@ -75,7 +68,7 @@ LangVer=3
 | `6` | Français | — |
 | `7` | Deutsch | — |
 
-In 2.1 haben sich die Werte geändert. Eine ältere `language.ini` wird über ihren `LangVer`-Schlüssel automatisch umgestellt, die Datei muss also nicht gelöscht werden: Englisch, vereinfachtes und traditionelles Chinesisch behalten ihre Zahl, Japanisch, Spanisch, Französisch und Deutsch sind verschoben.
+`LangVer` hält fest, in welcher Reihenfolge die Zahlen stehen. Eine `language.ini` aus einem älteren Build wird beim Laden automatisch umgestellt, die Datei muss also nicht gelöscht werden; seit der Änderung der Reihenfolge behalten nur Englisch, vereinfachtes und traditionelles Chinesisch ihre Zahl.
 
 CJK-Glyphen stammen aus Systemschriften statt aus mitgelieferten Dateien, der Download bleibt also so groß wie beim Original-Plugin — die einzige eingebettete Schrift ist die lateinische, die das Original bereits enthielt. Lässt sich die Schriftkette einer Sprache nicht auflösen, wird diese Sprache im Dropdown ausgeblendet; ein unbekannter Wert in `language.ini` fällt auf Englisch zurück.
 
