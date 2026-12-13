@@ -4,6 +4,7 @@
 //   每个 szKey 必须能在 dllmain 源码的过滤调用里找到，改动方式见 docs/LANGUAGES.md
 #pragma once
 #include "imgui.h"
+#include "ImGuiI18n.h"
 
 struct I18nFilterAlias { const char* szKey; const char* const* aCand; int nCount; };
 
@@ -1229,6 +1230,12 @@ inline bool ImGuiI18n_FilterMatch(const ImGuiTextFilter& filter, const char* szK
 	if (szKey == nullptr || *szKey == 0)
 		return true;
 	if (!filter.IsActive())
+		return true;
+
+	// 屏幕上实际显示的那串文字（当前语言）。用户照着看到的字输入，
+	// 这条通道对每种语言都成立，也不依赖下面的手写表。
+	const char* szShown = TrPlain(szKey);
+	if (szShown && *szShown && filter.PassFilter(szShown))
 		return true;
 
 	bool bKnownKey = false;

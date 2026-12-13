@@ -2630,7 +2630,8 @@ void cfgMenuRender()
 			const ImVec2 wsize = ImGui::GetWindowSize();
 
 			const float fDpiGrip = esHook._cur_monitor_dpi;
-			const float fInset = 6.0f * fDpiGrip;    // 离圆角的内缩
+			// 贴边：右边和下边各留 2dp，横竖取同一个数，看着才一样远
+			const float fInset = 2.0f * fDpiGrip;
 			const float fStep = 3.0f * fDpiGrip;     // 三道线之间的间距
 			const float fLen = 6.0f * fDpiGrip;      // 最短那道线的长度
 

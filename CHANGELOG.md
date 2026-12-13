@@ -27,7 +27,7 @@ Adds Korean, an About page and a working update check, and rebuilds the menu's v
 - Option descriptions are dimmed a further step (a `0.62` grey) so heading, option name and description read as three levels rather than a flat white block. The trainer page now draws its descriptions with the same helper as every other page.
 - The search box sits on its own row under *Pause game* and takes the rest of that row's width, so it no longer competes with the checkbox and its clear button can never be pushed past the panel edge. The unsaved-changes and restart notices moved below it, and *Pause game* itself is inset 6 dp from the top edge instead of sitting against it.
 - Every search field now ends in the same clear button — a frame-coloured square, a *Clear* tooltip and a `×` drawn as two strokes centred on the square, instead of a bare `SmallButton` carrying a font glyph whose baseline sat low. The trainer, the item manager and the console had no tooltip at all.
-- The menu shows a resize grip in the bottom-right corner: three short diagonal strokes in a dimmed accent colour, sized to hug the corner, so it is visible that the window can be dragged there without the grip becoming an ornament.
+- The menu shows a resize grip in the bottom-right corner: three short diagonal strokes in a dimmed accent colour, inset 2 dp from both edges so the gap to the right and to the bottom is identical, so it is visible that the window can be dragged there without the grip becoming an ornament.
 
 ### Removed
 
@@ -47,6 +47,7 @@ Adds Korean, an About page and a working update check, and rebuilds the menu's v
 - `Move Ashley to Player` was never translated: the table key spells `player` in lower case.
 - Two English keys were duplicated in `strings.tsv` — `Em Manager` twice with different translations, `Globals` twice with identical ones. They are merged now, and `generate.ps1` refuses to build a table that contains a duplicate key.
 - A flag without a description showed its internal symbol name (`SPF_CAMERA`) instead of falling back to the English text.
+- Searching by the exact text on screen did not always work: the alias table held hand-written spellings, so a row could be visible as one string and unreachable by typing it. The filter now also tests the string the row is currently drawing (`TrPlain(key)`), which makes any language searchable as long as the text is on screen.
 - **Searching in Korean found nothing, and searching in Japanese missed four options.** The search alias table only carried English, Chinese, Japanese, Spanish, French and German spellings: the Korean column was never filled in, and `Audio volume`, `Invincibility`, `Infinite Ammo` and `Enemy HP multiplier` had no Japanese entry. Korean and Japanese aliases are now generated from `strings.tsv` by `tools/i18n/gen_filter_extra.ps1` into `dllmain/ImGuiI18nFilterExtra.h`, and the filter walks both tables, so every one of the 98 filter keys matches in all eight languages.
 
 ## [2.0.0] — 2026-12-13
