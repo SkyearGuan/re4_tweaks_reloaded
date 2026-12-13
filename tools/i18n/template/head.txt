@@ -1,4 +1,4 @@
-// 多语言支持（English / 日本語 / 简体中文 / 繁體中文 / Español / Français / Deutsch）
+// 多语言支持（English / 简体中文 / 繁體中文 / 日本語 / 한국어 / Español / Français / Deutsch）
 // 本文件由 tools/i18n/generate.ps1 从 tools/i18n/data/strings.tsv 生成，请勿手改。
 // Generated from tools/i18n/data/strings.tsv by tools/i18n/generate.ps1 - do not edit by hand.
 #pragma once
@@ -13,9 +13,10 @@
 enum ImGuiI18nLanguage
 {
     I18N_LANG_ENGLISH = 0,
-    I18N_LANG_JAPANESE,
     I18N_LANG_ZH_CN,
     I18N_LANG_ZH_TW,
+    I18N_LANG_JAPANESE,
+    I18N_LANG_KOREAN,
     I18N_LANG_SPANISH,
     I18N_LANG_FRENCH,
     I18N_LANG_GERMAN,
@@ -52,8 +53,8 @@ inline bool& ImGuiI18n_ChineseFontLoaded()
     return ImGuiI18n_CJKFontLoaded();
 }
 
-// 第 0 列 = 日语，之后依次 简体 / 繁体 / 西班牙语 / 法语 / 德语，与语言索引 1..6 一一对应
-struct ImGuiI18nEntry { const char* en; const char* l[6]; };
+// 第 0 列 = 简体中文，之后依次 繁体 / 日语 / 韩语 / 西班牙语 / 法语 / 德语，与语言索引 1..7 一一对应
+struct ImGuiI18nEntry { const char* en; const char* l[7]; };
 
 static const ImGuiI18nEntry kImGuiI18nTable[] =
 {

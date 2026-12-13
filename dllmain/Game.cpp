@@ -890,13 +890,13 @@ bool re4t::init::Game()
 				gameVersion = "1.1.0";
 			else // We don't support legacy ver 1.0.2
 			{
-				MessageBoxA(NULL, "This version of Resident Evil 4 is not supported.\nre4_tweaks has been disabled.", "re4_tweaks", MB_ICONWARNING | MB_SYSTEMMODAL | MB_SETFOREGROUND);
+				MessageBoxA(NULL, "This version of Resident Evil 4 is not supported.\nre4_tweaks has been disabled.", "RE4 Tweaks Reloaded", MB_ICONWARNING | MB_SYSTEMMODAL | MB_SETFOREGROUND);
 				return false;
 			}
 		}
 		else // Unknown .exe, as every supported should have the version str
 		{
-			MessageBoxA(NULL, "This version of Resident Evil 4 is not supported.\nre4_tweaks has been disabled.", "re4_tweaks", MB_ICONWARNING | MB_SYSTEMMODAL | MB_SETFOREGROUND);
+			MessageBoxA(NULL, "This version of Resident Evil 4 is not supported.\nre4_tweaks has been disabled.", "RE4 Tweaks Reloaded", MB_ICONWARNING | MB_SYSTEMMODAL | MB_SETFOREGROUND);
 			return false;
 		}
 

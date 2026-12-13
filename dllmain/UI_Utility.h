@@ -14,6 +14,7 @@ enum class MenuTab
 	Memory,
 	Hotkeys,
 	Trainer,
+	About,
 	NumTabs,
 };
 extern MenuTab Tab;
@@ -42,6 +43,9 @@ struct ImGuiTextFilterCustom : public ImGuiTextFilter {
 };
 
 extern ImGuiTextFilterCustom OptionsFilter; // UI_Utility.cpp
+
+// 说明文字：比选项名淡一档的浅灰，保持可读的同时拉开层次
+void ImGui_DescWrapped(const char* text);
 
 void ImGui_ColumnInit();
 void ImGui_ColumnSwitch();

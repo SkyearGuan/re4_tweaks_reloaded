@@ -349,7 +349,7 @@ bool UI_EmManager::Render(bool WindowMode)
 					else
 					{
 						ImGui::PushStyleVar(ImGuiStyleVar_CellPadding, ImVec2(5.0f, 5.0f));
-						if (ImGui::BeginTable("##flags", 2, ImGuiTableFlags_ScrollY, ImVec2(ImGui::GetContentRegionAvail().x, 245 * re4t::cfg->fFontSizeScale * esHook._cur_monitor_dpi)))
+						if (ImGui::BeginTable("##flags", 2, ImGuiTableFlags_ScrollY, ImVec2(ImGui::GetContentRegionAvail().x, 245 * 1.0f * esHook._cur_monitor_dpi)))
 						{
 							ImGui::TableNextColumn();
 
@@ -708,7 +708,7 @@ bool UI_IDInspector::Render(bool WindowMode)
 
 		ImGui::Separator();
 
-		ImGui::PushItemWidth(225 * re4t::cfg->fFontSizeScale * esHook._cur_monitor_dpi);
+		ImGui::PushItemWidth(225 * 1.0f * esHook._cur_monitor_dpi);
 		if (ImGui::BeginCombo(Tr("ID_CLASS"), IDClassNames[IDClassIdx], ImGuiComboFlags_HeightLarge))
 		{
 			for (int i = 0; i < IM_ARRAYSIZE(IDClassNames); ++i)
@@ -902,7 +902,7 @@ bool UI_IDInspector::Render(bool WindowMode)
 
 			ImGui::Dummy(ImVec2(10, 5 * esHook._cur_monitor_dpi));
 
-			ImGui::PushItemWidth(140 * re4t::cfg->fFontSizeScale * esHook._cur_monitor_dpi);
+			ImGui::PushItemWidth(140 * 1.0f * esHook._cur_monitor_dpi);
 
 			ImGui::InputFloat(Tr("posX"), &selectedId->pos0_94.x, 0.1f, 1.0f, "%.4f");
 
@@ -935,7 +935,7 @@ bool UI_IDInspector::Render(bool WindowMode)
 			if (ImGui::Button(Tr("Reset Time")))
 				curIDSystem->setTime(selectedId, 0); // useful for resetting animated textures
 
-			ImGui::PushItemWidth(200 * re4t::cfg->fFontSizeScale * esHook._cur_monitor_dpi);
+			ImGui::PushItemWidth(200 * 1.0f * esHook._cur_monitor_dpi);
 
 			ImGui::SameLine(175);
 			ImVec4 color0 = ImGui::ColorConvertU32ToFloat4(selectedId->col0_A_EF << 24 | selectedId->col0_B_EE << 16 | selectedId->col0_G_ED << 8 | selectedId->col0_R_EC);

@@ -1614,7 +1614,7 @@ void Trainer_RenderUI(int columnCount)
 	ImColor active = ImColor(150, 10, 40, 255);
 	ImColor inactive = ImColor(31, 30, 31, 0);
 
-	ImVec2 btn_size = ImVec2(135 * re4t::cfg->fFontSizeScale * esHook._cur_monitor_dpi, 31 * re4t::cfg->fFontSizeScale * esHook._cur_monitor_dpi);
+	ImVec2 btn_size = ImVec2(135 * 1.0f * esHook._cur_monitor_dpi, 31 * 1.0f * esHook._cur_monitor_dpi);
 
 	// Patches
 	ImGui_TrainerTabButton("##patches", TrPlain("Patches"), active, inactive, TrainerTab::Patches, ICON_FA_DESKTOP, icn_color, IM_COL32_WHITE, btn_size);
@@ -1638,7 +1638,7 @@ void Trainer_RenderUI(int columnCount)
 	ImGui_TrainerTabButton("##dbgtools", TrPlain("Debug Tools"), active, inactive, TrainerTab::DebugTools, ICON_FA_VIRUS, icn_color, IM_COL32_WHITE, btn_size);
 
 	// ItemAdder
-	ImVec2 btn_size_itmadder = ImVec2(170 * re4t::cfg->fFontSizeScale * esHook._cur_monitor_dpi, 31 * re4t::cfg->fFontSizeScale * esHook._cur_monitor_dpi);
+	ImVec2 btn_size_itmadder = ImVec2(170 * 1.0f * esHook._cur_monitor_dpi, 31 * 1.0f * esHook._cur_monitor_dpi);
 	ImGui_TrainerTabButton("##itemmgr", TrPlain("Inventory Manager"), active, inactive, TrainerTab::ItemMgr, ICON_FA_SUITCASE, icn_color, IM_COL32_WHITE, btn_size_itmadder);
 
 	// Globals
@@ -2009,7 +2009,7 @@ void Trainer_RenderUI(int columnCount)
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
 				ImGui::BeginDisabled(!re4t::cfg->bOverrideCostumes);
-				ImGui::PushItemWidth(150 * re4t::cfg->fFontSizeScale * esHook._cur_monitor_dpi);
+				ImGui::PushItemWidth(150 * 1.0f * esHook._cur_monitor_dpi);
 
 				if (ImGui::BeginCombo(Tr("Leon"), ImGuiI18n_CostumeName(0, (int)re4t::cfg->CostumeOverride.Leon)))
 				{
@@ -2065,7 +2065,7 @@ void Trainer_RenderUI(int columnCount)
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
 				ImGui::BeginDisabled(!re4t::cfg->bOverrideDifficulty);
-				ImGui::PushItemWidth(150 * re4t::cfg->fFontSizeScale * esHook._cur_monitor_dpi);
+				ImGui::PushItemWidth(150 * 1.0f * esHook._cur_monitor_dpi);
 				if (ImGui::BeginCombo(Tr("Difficulty"), ImGuiI18n_DifficultyName(int(re4t::cfg->NewDifficulty))))
 				{
 					for (int i = 0; i < IM_ARRAYSIZE(sGameDifficultyNames); i++)
@@ -2488,7 +2488,7 @@ void Trainer_RenderUI(int columnCount)
 		{
 			ImGui::TableNextColumn();
 
-			ImGui::PushItemWidth(120.0f * re4t::cfg->fFontSizeScale * esHook._cur_monitor_dpi);
+			ImGui::PushItemWidth(120.0f * 1.0f * esHook._cur_monitor_dpi);
 			if (ImGui::BeginCombo(Tr("Category"), ImGuiI18n_CategoryName(flagCategoryInfo[flagCategory].categoryName)))
 			{
 				for (size_t i = 0; i < flagCategoryInfo.size(); i++)
@@ -2511,8 +2511,8 @@ void Trainer_RenderUI(int columnCount)
 
 			// Search bar
 			ImGui::PushID("#flagsfilter");
-			const std::string searchLabel = ICON_FA_SEARCH + std::string(" ") + TrPlain("Search");
-			flagsFilter.Draw2(searchLabel.c_str(), 220.0f * re4t::cfg->fFontSizeScale * esHook._cur_monitor_dpi);
+			const std::string searchLabel = TrPlain("Search");
+			flagsFilter.Draw2(searchLabel.c_str(), 220.0f * 1.0f * esHook._cur_monitor_dpi);
 			ImGui::PopID();
 
 			ImGui::SameLine();

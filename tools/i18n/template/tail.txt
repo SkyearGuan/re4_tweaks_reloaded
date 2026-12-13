@@ -84,7 +84,7 @@ inline const char* TrPlain(const char* en)
 inline const char* ImGuiI18n_IconLabel(const char* icon, const char* en)
 {
     static std::string buf;
-    buf.assign(icon != nullptr ? icon : "").append(Tr(en));
+    buf.assign(icon != nullptr ? icon : "").append("  ").append(Tr(en));
     return buf.c_str();
 }
 
@@ -111,7 +111,7 @@ inline void ImGuiI18n_CollectGlyphRanges(std::vector<ImWchar>& out)
 
     for (const auto& e : kImGuiI18nTable)
     {
-        for (int n = 0; n < 6; n++)
+        for (int n = 0; n < 7; n++)
         {
             const unsigned char* s = (const unsigned char*)e.l[n];
             if (s == nullptr) continue;
@@ -193,6 +193,7 @@ enum ImGuiI18nFontSlot
 {
     I18N_FONT_LATIN = 0, // English / Español / Français / Deutsch 共用拉丁字体
     I18N_FONT_JA,        // 日本語
+    I18N_FONT_KO,        // 한국어
     I18N_FONT_ZH_CN,     // 简体中文
     I18N_FONT_ZH_TW,     // 繁體中文
     I18N_FONT_SLOT_COUNT
@@ -200,7 +201,7 @@ enum ImGuiI18nFontSlot
 
 inline ImFont** ImGuiI18n_FontSlots()
 {
-    static ImFont* aSlots[I18N_FONT_SLOT_COUNT] = { nullptr, nullptr, nullptr, nullptr };
+    static ImFont* aSlots[I18N_FONT_SLOT_COUNT] = { nullptr, nullptr, nullptr, nullptr, nullptr };
     return aSlots;
 }
 
@@ -209,6 +210,7 @@ inline int ImGuiI18n_SlotForLanguage(int nLang)
     switch (nLang)
     {
     case I18N_LANG_JAPANESE: return I18N_FONT_JA;
+    case I18N_LANG_KOREAN:   return I18N_FONT_KO;
     case I18N_LANG_ZH_CN:    return I18N_FONT_ZH_CN;
     case I18N_LANG_ZH_TW:    return I18N_FONT_ZH_TW;
     default:                 return I18N_FONT_LATIN;
@@ -218,7 +220,7 @@ inline int ImGuiI18n_SlotForLanguage(int nLang)
 // 每个槽位是否真的拿到了 CJK 字体（系统缺日文/中文字体时该语言不列出）
 inline bool* ImGuiI18n_SlotCJK()
 {
-    static bool aCJK[I18N_FONT_SLOT_COUNT] = { true, false, false, false };
+    static bool aCJK[I18N_FONT_SLOT_COUNT] = { true, false, false, false, false };
     return aCJK;
 }
 

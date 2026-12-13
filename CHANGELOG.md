@@ -3,6 +3,38 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses a three-part version number.
 
+## [2.1.0] — 2026-12-13
+
+Adds Korean, an About page and a working update check, and rebuilds the menu's visual hierarchy.
+
+### Added
+
+- **Korean interface** — a ninth column in `tools/i18n/data/strings.tsv`, bringing the UI table to 654 strings. Every table behind the trainer and the debug tools gained a Korean column too: 359 room names, 81 flag descriptions, 12 flag categories, 275 item and weapon names and 15 item categories. Korean has its own glyph slot (맑은 고딕 / 굴림 / 바탕, raster scale `0.97`).
+- **About page** — a new sidebar entry showing the version, what the plugin does, author, license and upstream credit, with buttons for *Check for updates*, *Open GitHub page* and *Report an issue*.
+- **Update check that works** — reads `https://github.com/.../releases/latest` and handles the `302` itself; the REST API is only a fallback. 5–6 second timeouts, TLS 1.2 forced, automatic proxy with a fallback to the default proxy.
+- **Update dialog** — when a newer tag exists, a modal shows the version found, the version running, *Download* (opens the release page) and *Later*. Otherwise the page states that this is the latest version.
+- **Page headings** — every settings page opens with its own name and a thin rule, which gives the menu three readable levels.
+
+### Changed
+
+- Language order is now English, 简体中文, 繁體中文, 日本語, 한국어, Español, Français, Deutsch in both the dropdown and `language.ini` (`Language=0..7`). `LangVer=3` records the layout; files written by 2.0.0 are remapped when they are read, so no manual edit is needed.
+- The menu title is `RE4 Tweaks Reloaded` everywhere — menu, console tab, warning dialogs — and is drawn larger, with the version on the line below instead of appended to the title.
+- Sidebar labels are drawn bold; option descriptions use a dimmed grey. Heading, option name and description are now three distinct levels instead of one flat block.
+- Save and Discard are 38 dp tall and the icon is separated from its label.
+- The language dropdown is inset from the left edge of the panel.
+
+### Removed
+
+- The font-size `+` / `-` control and the `FontSizeScale` setting. It stuttered on every press and the resized layout looked worse than the default one. The menu is drawn at a fixed size again.
+
+### Fixed
+
+- Option descriptions fell back to English as soon as the language was switched: the helper introduced for the dimmed style skipped the translation lookup.
+- The update check always reported a connection failure. `releases/latest` answers with a `302` and WinHTTP followed it silently, so the tag was never parsed.
+- The Japanese `About` label was long enough to overflow its button (`このプラグインについて`, now `概要`).
+- Long translated tab labels were clipped mid-word; they now shrink to fit the button instead.
+- About page labels overlapped their values in Korean, German, French and Spanish, because the label column had a hard-coded width.
+
 ## [2.0.0] — 2026-12-13
 
 Adds a multilingual interface to re4_tweaks. Based on upstream **1.9.1** (`7cfcf5c`).

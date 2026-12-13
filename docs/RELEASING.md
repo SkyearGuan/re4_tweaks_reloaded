@@ -44,9 +44,13 @@ Press **Publish release**. The tag is created at that moment, which starts the `
 
 It takes about five minutes. Refresh the release page and the asset is there.
 
-A tag containing a hyphen (`v2.0.1-beta.1`, `v2.1.0-rc.1`) is marked as a pre-release automatically.
+The Pre-release tick is respected: the workflow copies the flag from the release that triggered it, so
+publishing `v2.1.0` with the box ticked keeps it a pre-release after the asset is attached. A tag with a
+hyphen (`v2.1.0-rc.1`) is marked as a pre-release as well.
+
 GitHub keeps pre-releases out of "latest", so the download badge on the README keeps pointing at the
-last stable build.
+last stable build, and in-game *Check for updates* keeps telling pre-release users that they are up to
+date. That is deliberate: a pre-release is not something to push at everyone.
 
 ## 4. Links
 

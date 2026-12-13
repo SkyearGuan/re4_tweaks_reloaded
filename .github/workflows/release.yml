@@ -91,5 +91,5 @@ jobs:
         with:
           tag_name: ${{ steps.tag.outputs.tag }}
           files: ${{ steps.package.outputs.zip }}
-          prerelease: ${{ contains(steps.tag.outputs.tag, '-') }}
+          prerelease: ${{ github.event.release.prerelease || contains(steps.tag.outputs.tag, '-') }}
           fail_on_unmatched_files: true

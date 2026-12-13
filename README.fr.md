@@ -7,10 +7,10 @@
 [![download](https://img.shields.io/github/v/release/SkyearGuan/re4_tweaks_reloaded?style=flat-square&label=download&color=2ea44f)](https://github.com/SkyearGuan/re4_tweaks_reloaded/releases/latest)
 [![build](https://github.com/SkyearGuan/re4_tweaks_reloaded/actions/workflows/ci.yml/badge.svg)](https://github.com/SkyearGuan/re4_tweaks_reloaded/actions/workflows/ci.yml)
 [![Plateforme](https://img.shields.io/badge/platform-Windows%20x86-lightgrey?style=flat-square)](#installation)
-[![Langues](https://img.shields.io/badge/languages-7-orange?style=flat-square)](#langues)
+[![Langues](https://img.shields.io/badge/languages-8-orange?style=flat-square)](#langues)
 [![Licence](https://img.shields.io/badge/license-zlib--style-green?style=flat-square)](LICENSE)
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
+[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 
 </div>
 
@@ -24,6 +24,17 @@ Les correctifs et réglages sont ceux du plugin d'origine ; cette liste plus bas
 
 Le projet n'est pas affilié à Capcom. Il ne contient aucune ressource du jeu : c'est un unique `dinput8.dll` qui s'accroche au jeu à l'exécution.
 
+## Nouveautés de la version 2.1
+
+| Changement | Détail |
+| --- | --- |
+| **Interface coréenne** | Une colonne coréenne a été ajoutée à toutes les tables : le menu, la liste d'objets du trainer, les noms de salles et les descriptions de flags passent en 한국어, aux côtés des sept autres langues. |
+| **Page À propos** | Nouvelle page dans la barre latérale : version, présentation du plugin, auteur, licence, crédit au projet d'origine, et des boutons pour vérifier les mises à jour, ouvrir le dépôt et signaler un problème. |
+| **Vérification des mises à jour fonctionnelle** | Elle lit directement `releases/latest` et suit la redirection elle-même ; sans réseau, elle prévient au bout du délai. Une version plus récente ouvre une boîte de dialogue avec le lien de téléchargement, sinon la page indique que tout est à jour. |
+| **Hiérarchie plus lisible** | Titre plus grand avec la version sur sa propre ligne, onglets en gras, un en-tête souligné en haut de chaque page et des descriptions dans un gris plus doux. |
+| **Boutons de taille de police supprimés** | Le `+` / `-` en haut à gauche saccadait et déformait la mise en page ; il a été retiré, ainsi que le réglage `FontSizeScale`. |
+| **Ordre des langues fixe** | English, 简体中文, 繁體中文, 日本語, 한국어, Español, Français, Deutsch : le même ordre dans le menu déroulant et dans `language.ini`. |
+
 ## Nouveautés de la version 2.0
 
 | Changement | Détail |
@@ -33,7 +44,7 @@ Le projet n'est pas affilié à Capcom. Il ne contient aucune ressource du jeu :
 | **Données du jeu traduites** | Noms d'objets et d'armes, filtres de catégorie, costumes, difficultés, les 352 noms de salles, catégories et descriptions de flags sont traduits en chinois et en japonais. |
 | **Recherche multilingue** | Chaque champ de recherche compare l'original anglais *et* les traductions à la fois : tape `Water`, `水面` ou `水面の` et tu obtiens la même ligne. |
 | **Saisie IME corrigée** | Le texte chinois et japonais saisi via un IME est décodé en Unicode au lieu d'être lu octet par octet. Les paires d'octets DBCS comme les points de code complets sont gérés. |
-| **Aucun accès réseau** | Le système de mise à jour en ligne a été supprimé. La DLL n'établit aucune connexion sortante. |
+| **Aucune connexion en arrière-plan** | L'ancien système de mise à jour automatique a disparu. La seule requête sortante vient du bouton « Vérifier les mises à jour » de la page À propos, et seulement quand on le presse. |
 
 ## Captures d'écran
 
@@ -49,18 +60,22 @@ La langue de l'interface se choisit dans le menu du jeu (**F1 → Language**) et
 
 ```ini
 [IMGUI]
-Language=2
+Language=6
+LangVer=3
 ```
 
 | Valeur | Langue | Police utilisée pour les glyphes CJK |
 | --- | --- | --- |
 | `0` | English *(par défaut)* | — |
-| `1` | 日本語 | 游ゴシック / Meiryo / MS ゴシック |
-| `2` | 简体中文 | 微软雅黑 / 黑体 / 等线 / 宋体 |
-| `3` | 繁體中文 | 微軟正黑體 / 細明體 |
-| `4` | Español | — |
-| `5` | Français | — |
-| `6` | Deutsch | — |
+| `1` | 简体中文 | 微软雅黑 / 黑体 / 等线 / 宋体 |
+| `2` | 繁體中文 | 微軟正黑體 / 細明體 |
+| `3` | 日本語 | 游ゴシック / Meiryo / MS ゴシック |
+| `4` | 한국어 | 맑은 고딕 / 굴림 / 바탕 |
+| `5` | Español | — |
+| `6` | Français | — |
+| `7` | Deutsch | — |
+
+Les valeurs ont changé en 2.1. Un ancien `language.ini` est migré automatiquement grâce à sa clé `LangVer`, il n'y a donc pas besoin de supprimer le fichier : l'anglais, le chinois simplifié et le chinois traditionnel gardent leur numéro, tandis que le japonais, l'espagnol, le français et l'allemand ont bougé.
 
 Les glyphes CJK viennent des polices système et non de fichiers embarqués : le téléchargement garde donc la taille du plugin d'origine, la seule police intégrée étant celle du latin déjà fournie en amont. Si la chaîne de polices d'une langue ne peut pas être résolue, cette langue disparaît du menu déroulant, et une valeur inconnue dans `language.ini` revient à l'anglais.
 

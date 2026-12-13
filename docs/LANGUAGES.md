@@ -4,9 +4,9 @@ Everything the player sees in the plugin comes from one of five headers in `dllm
 
 | Header | Contents | Edited how |
 | --- | --- | --- |
-| `ImGuiI18n.h` | 635 UI strings: menu labels, option titles, tooltips, console, trainer, flag editor, debug windows | `tools/i18n/data/strings.tsv` + `tools/i18n/generate.ps1` |
+| `ImGuiI18n.h` | 654 UI strings: menu labels, option titles, tooltips, console, trainer, flag editor, debug windows | `tools/i18n/data/strings.tsv` + `tools/i18n/generate.ps1` |
 | `ImGuiI18nItems.h` | 275 item and weapon names, 15 category names | edit the arrays in place |
-| `ImGuiI18nGameData.h` | 352 room names, 81 flag descriptions, 12 flag categories | edit the table rows in place |
+| `ImGuiI18nGameData.h` | 359 room names, 81 flag descriptions, 12 flag categories | edit the table rows in place |
 | `ImGuiI18nFilter.h` | search aliases: for each filtered option, its title in every language | edit the candidate arrays in place |
 | `ImGuiI18nFonts.h` | font chains and rasterisation scaling per language | edit by hand |
 
@@ -22,9 +22,9 @@ ImGui::Text(TrPlain("Increase FOV"));    // translated, no widget id
 The **English string is the key**. `Tr` walks `kImGuiI18nTable` for an exact match, then returns column `nLang - 1`:
 
 ```
-column 0 = 日本語       column 3 = Español
-column 1 = 简体中文     column 4 = Français
-column 2 = 繁體中文     column 5 = Deutsch
+column 0 = 简体中文     column 3 = 한국어      column 6 = Deutsch
+column 1 = 繁體中文     column 4 = Español
+column 2 = 日本語       column 5 = Français
 ```
 
 If the key is missing, or the current language is English, the original string is returned unchanged. That is why a partially translated table degrades into English instead of showing blank labels. It also means a typo in the key silently does nothing, so always copy the exact string out of the source.
@@ -33,7 +33,7 @@ Strings are stored as UTF-8 **octal escapes** (`"\346\227\245"` for 日). The ge
 
 ## Editing a UI string
 
-1. Open `tools/i18n/data/strings.tsv`. One row per string: `id`, then `en`, `zh-CN`, `zh-TW`, `ja`, `es`, `fr`, `de`, separated by tabs.
+1. Open `tools/i18n/data/strings.tsv`. One row per string: `id`, then `en`, `zh-CN`, `zh-TW`, `ja`, `ko`, `es`, `fr`, `de`, separated by tabs. The column order follows the language order, so the file reads in the same sequence as the dropdown.
 2. Change the cell for your language. Keep placeholders (`%s`, `%d`) exactly as in the English cell, and never append `##` — the widget id is added by `Tr` at runtime.
 3. Run:
 
@@ -64,6 +64,13 @@ The `en` field is matched against the string the game returns at runtime, charac
 `ImGuiI18nFonts.h` builds one glyph atlas per language slot. Each slot is a chain of system fonts: the first one is primary, the rest fill in missing glyphs. No CJK font is bundled (only the Latin face that upstream already embedded), so the download stays small and there is no extra font licensing question.
 
 ```cpp
+static const char* const aKoFonts[] =
+{
+    "C:\\Windows\\Fonts\\malgun.ttf",   // 맑은 고딕
+    "C:\\Windows\\Fonts\\gulim.ttc",    // 굴림
+    ...
+};
+
 static const char* const aZhCnFonts[] =
 {
     "C:\\Windows\\Fonts\\msyh.ttc",   // 微软雅黑
@@ -75,9 +82,13 @@ static const char* const aZhCnFonts[] =
 Two details worth knowing before touching this file:
 
 - Do not let the Latin layer claim the kana block (`U+3000`–`U+30FF`). If the small built-in Latin font owns kana while a CJK font draws the kanji, Japanese ends up with two visibly different glyph sizes on the same line.
-- `aSlotRasterScale` shrinks a slot at rasterisation time to even out how "full" different fonts look at the same point size. Japanese is at `0.86` because 游ゴシック fills its em box far more than 微软雅黑 does.
+- `aSlotRasterScale` shrinks a slot at rasterisation time to even out how "full" different fonts look at the same point size. Japanese is at `0.86` because 游ゴシック fills its em box far more than 微软雅黑 does; Korean is at `0.97`, a little under 1.0 because 맑은 고딕 sits slightly wide next to the Latin face.
 
 The atlas is 2048×2048 at the default font size (4096 wide above 24 px). If you add a lot of new strings with rare characters, check `io.Fonts->TexDesiredWidth` and that the atlas does not overflow.
+
+## Language order and `LangVer`
+
+The enumerator order in `I18N_LANG_*` is both the dropdown order and the column index, so moving a language around rewrites what stored settings mean. `re4_tweaks/language.ini` carries a `LangVer` key for that reason: when the order changes, bump `LangVer` and add the old number-to-new number mapping to `LoadMenuLanguage`, which then rescans the file on the next start. 2.1 uses `LangVer=3`; files with no key, or with a lower one, are remapped instead of being taken at face value.
 
 ## Adding a language
 

@@ -4,7 +4,7 @@
 
 #define APP_NAME				"re4_tweaks"
 #define APP_MAJOR				2
-#define APP_MINOR				0
+#define APP_MINOR				1
 #define APP_BUILDNUMBER			0
 #define APP_REVISION			0
 #define APP_COMPANYNAME			"nipkow"

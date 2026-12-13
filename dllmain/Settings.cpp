@@ -320,9 +320,6 @@ void ReadSettingsIni(std::wstring ini_path, setType type)
 		re4t::cfg->bIgnoreFPSWarning = ini.getBool("WARNING", "IgnoreFPSWarning", re4t::cfg->bIgnoreFPSWarning);
 
 		// IMGUI
-		re4t::cfg->fFontSizeScale = ini.getFloat("IMGUI", "FontSizeScale", re4t::cfg->fFontSizeScale);
-		re4t::cfg->fFontSizeScale = fmin(fmax(re4t::cfg->fFontSizeScale, 1.0f), 1.25f); // limit between 1.0 - 1.25
-
 		re4t::cfg->bEnableDPIScale = ini.getBool("IMGUI", "EnableDPIScale", re4t::cfg->bEnableDPIScale);
 		re4t::cfg->bDisableMenuTip = ini.getBool("IMGUI", "DisableMenuTip", re4t::cfg->bDisableMenuTip);
 
@@ -509,7 +506,7 @@ void re4t_cfg::LoadMenuLanguage()
 	// 语言设置单独存放在 re4_tweaks\language.ini，避免为了一个语言开关重写 dinput8.ini 里的注释
 	std::wstring iniPath = rootPath + L"re4_tweaks\\language.ini";
 
-	// 新格式：Language=0..6（0=English, 1=日本語, 2=简体中文, 3=繁體中文, 4=Español, 5=Français, 6=Deutsch）
+	// 新格式：Language=0..7（0=English, 1=简体中文, 2=繁體中文, 3=日本語, 4=한국어, 5=Español, 6=Français, 7=Deutsch）
 	// 没有 Language 时兼容旧版的 SimplifiedChinese=0/1
 	if (GetFileAttributesW(iniPath.c_str()) != INVALID_FILE_ATTRIBUTES)
 	{
@@ -518,6 +515,25 @@ void re4t_cfg::LoadMenuLanguage()
 		if (buf[0] != 0)
 		{
 			int nLang = _wtoi(buf);
+
+			// 语言顺序调整过两次，老配置按写入时的版本号换算一次：
+			//   LangVer 1（2.0.0 及更早）：1=日本語 2=简中 3=繁中 4=西 5=法 6=德
+			//   LangVer 2（韩语插在日语之后的测试版）：1=日本語 2=한국어 3=简中 4=繁中 5=西 6=法 7=德
+			//   LangVer 3（当前）：1=简中 2=繁中 3=日本語 4=한국어 5=西 6=法 7=德
+			{
+				const int nLangVer = GetPrivateProfileIntW(L"IMGUI", L"LangVer", 1, iniPath.c_str());
+				if (nLangVer < 3)
+				{
+					static const int aFromV1[8] = { 0, 3, 1, 2, 5, 6, 7, 7 };
+					static const int aFromV2[8] = { 0, 3, 4, 1, 2, 5, 6, 7 };
+					const int* aMap = (nLangVer >= 2) ? aFromV2 : aFromV1;
+					if (nLang >= 0 && nLang < 8)
+						nLang = aMap[nLang];
+
+					WritePrivateProfileStringW(L"IMGUI", L"LangVer", L"3", iniPath.c_str());
+				}
+			}
+
 			if (nLang < 0 || nLang >= I18N_LANG_COUNT)
 				nLang = I18N_LANG_ENGLISH;
 			ImGuiI18n_Language() = nLang;
@@ -536,6 +552,7 @@ void re4t_cfg::SaveMenuLanguage()
 	wchar_t buf[16] = {};
 	swprintf_s(buf, L"%d", ImGuiI18n_Language());
 	WritePrivateProfileStringW(L"IMGUI", L"Language", buf, iniPath.c_str());
+	WritePrivateProfileStringW(L"IMGUI", L"LangVer", L"3", iniPath.c_str());
 }
 
 void re4t_cfg::ReadSettings()
@@ -792,8 +809,6 @@ void re4t_cfg::WriteSettings(bool trainerOnly)
 		ini.setString("HOTKEYS", "JetSkiTricks", re4t::cfg->sJetSkiTrickCombo);
 
 		// IMGUI
-		ini.setFloat("IMGUI", "FontSizeScale", re4t::cfg->fFontSizeScale);
-
 		// Save main .ini file
 		ini.writeIni();
 
@@ -1163,7 +1178,6 @@ void re4t_cfg::LogSettings()
 
 	// IMGUI
 	spd::log()->info("+ IMGUI--------------------------+-----------------+");
-	spd::log()->info("| {:<30} | {:>15} |", "FontSizeScale", re4t::cfg->fFontSizeScale);
 	spd::log()->info("| {:<30} | {:>15} |", "DisableMenuTip", re4t::cfg->bDisableMenuTip ? "true" : "false");
 	spd::log()->info("+--------------------------------+-----------------+");
 

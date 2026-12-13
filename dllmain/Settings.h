@@ -172,7 +172,6 @@ public:
 	bool bIgnoreFPSWarning = false;
 
 	// IMGUI
-	float fFontSizeScale = 1.0f;
 	bool bEnableDPIScale = true;
 	bool bDisableMenuTip = false;
 	

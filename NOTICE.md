@@ -12,7 +12,7 @@
 
 A summary — the full list is in [CHANGELOG.md](CHANGELOG.md):
 
-1. Added a localization layer (`dllmain/ImGuiI18n*.h`) covering the entire interface in seven languages, with per-language font atlases built from system fonts.
+1. Added a localization layer (`dllmain/ImGuiI18n*.h`) covering the entire interface in eight languages, with per-language font atlases built from system fonts.
 2. Translated item names, categories, costumes, difficulties, room names, flag categories and flag descriptions for Simplified Chinese, Traditional Chinese and Japanese.
 3. Extended the search boxes so they match translated strings as well as the English originals.
 4. Rewrote the text input path to accept IME input on an ANSI window.
@@ -23,7 +23,7 @@ A summary — the full list is in [CHANGELOG.md](CHANGELOG.md):
 
 The interface strings, the game-data tables (item, room and flag names) and the localized READMEs were
 drafted with machine translation and AI language tools, then reviewed and corrected by hand. They are
-not the work of professional translators, and the maintainer does not speak all seven languages.
+not the work of professional translators, and the maintainer does not speak all eight languages.
 
 Corrections from native speakers take priority over any other kind of report. Open an issue or send a
 pull request against the column for your language in `tools/i18n/data/strings.tsv`.

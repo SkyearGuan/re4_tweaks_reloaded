@@ -366,7 +366,7 @@ void BuildFontAtlas()
 	io.Fonts->Clear();
 
 	float fFontSize = 18.1f; // Base size
-	fFontSize *= re4t::cfg->fFontSizeScale;
+	fFontSize *= 1.0f;
 	fFontSize *= esHook._cur_monitor_dpi;
 
 	// 本插件原版用 0x20-0xFFFF 全量范围配 IBM Plex Sans JP，但该字体不含简体专用字

@@ -74,7 +74,7 @@ void ConsoleOutput::Render()
         if (ImGui::BeginTabBar("ConsoleTabs", ImGuiTabBarFlags_NoCloseWithMiddleMouseButton))
         {
             #ifdef VERBOSE
-            if (ImGui::BeginTabItem(Tr("re4_tweaks log")))
+            if (ImGui::BeginTabItem(Tr("RE4 Tweaks Reloaded log")))
             {
                 // Options menu
                 if (ImGui::BeginPopup("Options"))
@@ -97,7 +97,7 @@ void ConsoleOutput::Render()
 
                 // Search bar
                 ImGui::PushID("#consolefilter");
-                const std::string searchLabel = ICON_FA_SEARCH + std::string(" ") + TrPlain("Search");
+                const std::string searchLabel = TrPlain("Search");
                 Filter.Draw2(searchLabel.c_str(), -50.0f);
                 ImGui::PopID();
 
@@ -160,7 +160,7 @@ void ConsoleOutput::Render()
 
                 // Search bar
                 ImGui::PushID("#game_consolefilter");
-                const std::string searchLabel = ICON_FA_SEARCH + std::string(" ") + TrPlain("Search");
+                const std::string searchLabel = TrPlain("Search");
                 Filter_game.Draw2(searchLabel.c_str(), -50.0f);
                 ImGui::PopID();
 

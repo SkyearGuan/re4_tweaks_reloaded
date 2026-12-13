@@ -53,6 +53,18 @@ ImColor itmbgColor = ImColor(25, 20, 20, 166);
 int itemIdx = -1;
 
 std::vector<float> columnLastY;
+void ImGui_DescWrapped(const char* text)
+{
+	if (text == nullptr)
+		return;
+
+	ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(0.80f, 0.80f, 0.82f, 1.0f));
+	ImGui::PushTextWrapPos(0.0f);
+	ImGui::TextUnformatted(TrPlain(text));   // 传进来的是英文原文，这里统一查表翻译
+	ImGui::PopTextWrapPos();
+	ImGui::PopStyleColor();
+}
+
 void ImGui_ColumnInit()
 {
 	itemIdx = -1;
@@ -271,8 +283,20 @@ bool ImGui_TabButton(const char* btnID, const char* text, const ImVec4& activeCo
 	float text_pos_y = (p1.y - p0.y) / 4;
 	float icon_pos_y = (p1.y - p0.y) / 4;
 
+	// 各语种长度差得远（日语「コントローラー」、韩语「게임패드」都容易顶到右边），
+	// 这里按剩余宽度等比缩字号，最小缩到 0.72 倍，避免被裁掉半截。
+	float fTextFontSize = ImGui::GetFontSize();
+	{
+		const float fAvailW = (p1.x - p0.x) - text_pos_x - 6.0f;
+		const float fTextW = ImGui::CalcTextSize(text).x;
+		if (fTextW > fAvailW && fTextW > 0.0f)
+			fTextFontSize *= fmaxf(fAvailW / fTextW, 0.72f);
+	}
+
 	drawList->AddText(ImGui::GetFont(), ImGui::GetFontSize(), ImVec2(p0.x + icon_pos_x, p0.y + icon_pos_y), iconColor, icon, NULL, 0.0f, &ImVec4(p0.x, p0.y, p1.x, p1.y));
-	drawList->AddText(ImGui::GetFont(), ImGui::GetFontSize(), ImVec2(p0.x + text_pos_x, p0.y + text_pos_y), textColor, text, NULL, 0.0f, &ImVec4(p0.x, p0.y, p1.x, p1.y));
+	drawList->AddText(ImGui::GetFont(), fTextFontSize, ImVec2(p0.x + text_pos_x, p0.y + text_pos_y), textColor, text, NULL, 0.0f, &ImVec4(p0.x, p0.y, p1.x, p1.y));
+	// 伪粗：同一串再描一遍，右移不到一个像素，标签比正文明显更重
+	drawList->AddText(ImGui::GetFont(), fTextFontSize, ImVec2(p0.x + text_pos_x + 0.7f, p0.y + text_pos_y), textColor, text, NULL, 0.0f, &ImVec4(p0.x, p0.y, p1.x, p1.y));
 
 	if (ret)
 	{
@@ -306,8 +330,18 @@ bool ImGui_TrainerTabButton(const char* btnID, const char* text, const ImVec4& a
 	float x_icon_offset = x_text_offset - iconWidth - 7.0f;
 	float y_icon_offset = y_text_offset * 1.0f;
 
-	drawList->AddText(ImGui::GetFont(), ImGui::GetFontSize(), ImVec2(p0.x + x_icon_offset, p0.y + y_icon_offset), iconColor, icon, NULL, 0.0f, &ImVec4(p0.x, p0.y, p1.x, p1.y));
-	drawList->AddText(ImGui::GetFont(), ImGui::GetFontSize(), ImVec2(p0.x + x_text_offset, p0.y + y_text_offset), textColor, text, NULL, 0.0f, &ImVec4(p0.x, p0.y, p1.x, p1.y));
+	// 同上：整体（图标+间距+文字）超宽时等比缩字
+	float fTrainerFontSize = ImGui::GetFontSize();
+	{
+		const float fAvailW = (p1.x - p0.x) - 8.0f;
+		const float fTotalW = textWidth + iconWidth + 7.0f;
+		if (fTotalW > fAvailW && fTotalW > 0.0f)
+			fTrainerFontSize *= fmaxf(fAvailW / fTotalW, 0.72f);
+	}
+
+	drawList->AddText(ImGui::GetFont(), fTrainerFontSize, ImVec2(p0.x + x_icon_offset, p0.y + y_icon_offset), iconColor, icon, NULL, 0.0f, &ImVec4(p0.x, p0.y, p1.x, p1.y));
+	drawList->AddText(ImGui::GetFont(), fTrainerFontSize, ImVec2(p0.x + x_text_offset, p0.y + y_text_offset), textColor, text, NULL, 0.0f, &ImVec4(p0.x, p0.y, p1.x, p1.y));
+	drawList->AddText(ImGui::GetFont(), fTrainerFontSize, ImVec2(p0.x + x_text_offset + 0.7f, p0.y + y_text_offset), textColor, text, NULL, 0.0f, &ImVec4(p0.x, p0.y, p1.x, p1.y));
 
 	if (ret && tabID != TrainerTab::NumTabs)
 		CurTrainerTab = tabID;

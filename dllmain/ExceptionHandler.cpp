@@ -184,7 +184,7 @@ LONG WINAPI CustomUnhandledExceptionFilter(LPEXCEPTION_POINTERS ExceptionInfo)
     // Exit the application
     wchar_t	error[1024];
     swprintf_s(error, L"Fatal error (0x%08X) at 0x%08X.\n\nA crash log has been saved to \"%s\".", (int)ExceptionInfo->ExceptionRecord->ExceptionCode, (int)ExceptionInfo->ExceptionRecord->ExceptionAddress, zip_filename);
-    MessageBoxW(NULL, error, L"re4_tweaks", MB_ICONERROR | MB_OK);
+    MessageBoxW(NULL, error, L"RE4 Tweaks Reloaded", MB_ICONERROR | MB_OK);
 
     ShowCursor(TRUE);
     hWnd = FindWindowW(0, L"");

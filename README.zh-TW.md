@@ -7,10 +7,10 @@
 [![download](https://img.shields.io/github/v/release/SkyearGuan/re4_tweaks_reloaded?style=flat-square&label=download&color=2ea44f)](https://github.com/SkyearGuan/re4_tweaks_reloaded/releases/latest)
 [![build](https://github.com/SkyearGuan/re4_tweaks_reloaded/actions/workflows/ci.yml/badge.svg)](https://github.com/SkyearGuan/re4_tweaks_reloaded/actions/workflows/ci.yml)
 [![平台](https://img.shields.io/badge/platform-Windows%20x86-lightgrey?style=flat-square)](#安裝)
-[![語言](https://img.shields.io/badge/languages-7-orange?style=flat-square)](#語言)
+[![語言](https://img.shields.io/badge/languages-8-orange?style=flat-square)](#語言)
 [![授權](https://img.shields.io/badge/license-zlib--style-green?style=flat-square)](LICENSE)
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
+[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 
 </div>
 
@@ -24,6 +24,17 @@ RE4 Tweaks Reloaded 是 [re4_tweaks](https://github.com/nipkownix/re4_tweaks)（
 
 本專案與 Capcom 無關，不含也不修改任何遊戲資源，只是一個在執行時掛入遊戲的 `dinput8.dll`。
 
+## 2.1 新增內容
+
+| 變更 | 說明 |
+| --- | --- |
+| **韓語介面** | 所有翻譯表都加入韓語欄，選單、修改器物品清單、房間名稱、旗標說明都能切到 한국어，與原有七種語言並列。 |
+| **關於頁** | 左側新增一頁：版本號、外掛簡介、作者、授權、上游致謝，以及檢查更新、開啟儲存庫、回報問題三個按鈕。 |
+| **檢查更新可用了** | 改為直接讀 `releases/latest` 並自行處理轉向，連不上會依逾時給出提示。有新版本彈出視窗並附下載入口，沒有就在下方顯示已是最新。 |
+| **層級更清楚** | 標題更大、版本號獨立一行；左側標籤加粗；每頁頂端有頁面標題與分隔線；說明文字改為偏淡的灰。 |
+| **移除字級按鈕** | 左上角 `+` / `-` 調整字級會卡頓、排版也走樣，入口與 `FontSizeScale` 設定一併刪除。 |
+| **語言順序固定** | 英文、簡體中文、繁體中文、日文、韓文、西班牙文、法文、德文，下拉選單與 `language.ini` 統一為此順序。 |
+
 ## 2.0 新增內容
 
 | 變更 | 說明 |
@@ -33,7 +44,7 @@ RE4 Tweaks Reloaded 是 [re4_tweaks](https://github.com/nipkownix/re4_tweaks)（
 | **遊戲資料在地化** | 物品與武器名稱、分類篩選、服裝、難度、352 個房間名稱、旗標分類與說明，在中／日文介面下皆已翻譯。 |
 | **多語言搜尋** | 所有搜尋框同時比對英文原名與各語言譯名：輸入 `Water`、`水面` 或 `水面の`，命中同一列。 |
 | **中文輸入修正** | 輸入法打出的中文以 Unicode 解碼，不再被當成單位元組讀成亂碼。雙位元組編碼與完整碼點兩條路徑都已處理。 |
-| **不連網** | 線上更新模組已移除，DLL 不發出任何外部連線。 |
+| **不背景連網** | 原有的自動更新已移除。唯一的外部請求發生在「關於」頁按下「檢查更新」時，不按就不連。 |
 
 ## 介面截圖
 
@@ -49,18 +60,22 @@ RE4 Tweaks Reloaded 是 [re4_tweaks](https://github.com/nipkownix/re4_tweaks)（
 
 ```ini
 [IMGUI]
-Language=3
+Language=2
+LangVer=3
 ```
 
 | 數值 | 語言 | 漢字／假名字型 |
 | --- | --- | --- |
 | `0` | English（預設） | — |
-| `1` | 日本語 | 游ゴシック / Meiryo / MS ゴシック |
-| `2` | 简体中文 | 微軟雅黑 / 黑体 / 等线 / 宋体 |
-| `3` | 繁體中文 | 微軟正黑體 / 細明體 |
-| `4` | Español | — |
-| `5` | Français | — |
-| `6` | Deutsch | — |
+| `1` | 简体中文 | 微软雅黑 / 黑体 / 等线 / 宋体 |
+| `2` | 繁體中文 | 微軟正黑體 / 細明體 |
+| `3` | 日本語 | 游ゴシック / Meiryo / MS ゴシック |
+| `4` | 한국어 | 맑은 고딕 / 굴림 / 바탕 |
+| `5` | Español | — |
+| `6` | Français | — |
+| `7` | Deutsch | — |
+
+2.1 更改了數值順序。舊版 `language.ini` 會依 `LangVer` 鍵自動移轉，不需要手動刪檔：英文、簡體、繁體數值未變，日文、西班牙文、法文、德文變了。
 
 中日文字形全部取自系統字型，不打包字型檔，體積與原版相同——內建的只有原版本來就附的拉丁字型。系統若缺少某語言所需的字型，該語言不會出現在下拉選單中；`language.ini` 填入未知數值則回復為英文。
 

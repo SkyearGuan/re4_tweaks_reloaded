@@ -1014,7 +1014,7 @@ void re4t::init::Misc()
 						" and changed the \"variableframerate\" value to something other than 30 or 60.\n\nTo prevent the problems mentioned, re4_tweaks automatically" +
 						" changed the FPS to " + std::to_string(intNewFPS) + ".\n\nThis warning and the automatic change can be disabled by editing re4_tweaks' .ini file.";
 
-					MessageBoxA(NULL, Msg.c_str(), "re4_tweaks", MB_ICONERROR | MB_SYSTEMMODAL | MB_SETFOREGROUND);
+					MessageBoxA(NULL, Msg.c_str(), "RE4 Tweaks Reloaded", MB_ICONERROR | MB_SYSTEMMODAL | MB_SETFOREGROUND);
 
 					// Use new FPS value
 					SetGameVariableFrameRate(intNewFPS);

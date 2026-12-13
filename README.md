@@ -7,10 +7,10 @@
 [![Download](https://img.shields.io/github/v/release/SkyearGuan/re4_tweaks_reloaded?style=flat-square&label=download&color=2ea44f)](https://github.com/SkyearGuan/re4_tweaks_reloaded/releases/latest)
 [![Build](https://github.com/SkyearGuan/re4_tweaks_reloaded/actions/workflows/ci.yml/badge.svg)](https://github.com/SkyearGuan/re4_tweaks_reloaded/actions/workflows/ci.yml)
 [![Platform](https://img.shields.io/badge/platform-Windows%20x86-lightgrey?style=flat-square)](#installation)
-[![Languages](https://img.shields.io/badge/languages-7-orange?style=flat-square)](#languages)
+[![Languages](https://img.shields.io/badge/languages-8-orange?style=flat-square)](#languages)
 [![License](https://img.shields.io/badge/license-zlib--style-green?style=flat-square)](LICENSE)
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
+[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 
 </div>
 
@@ -26,6 +26,17 @@ The project is not affiliated with Capcom. It ships no game assets: it is a sing
 
 It is a one-person project, so a reply can take a few days.
 
+## What's new in 2.1
+
+| Change | Detail |
+| --- | --- |
+| **Korean interface** | A Korean column was added to every translation table. The menu, the trainer item list, room names and flag descriptions now switch to 한국어 along with the other seven languages. |
+| **About page** | A new page in the left sidebar: version, what the plugin does, author, license, upstream credit, and buttons for checking updates, opening the repository and reporting an issue. |
+| **Update check that works** | It reads `releases/latest` directly and follows the redirect itself; if the network is out it gives up on a timeout and says so. A newer version opens a dialog with a download link, otherwise the page says you are up to date. |
+| **Clearer hierarchy** | Larger title with the version on its own line, bold tab labels, a heading and a rule at the top of every page, and descriptions in a softer grey. |
+| **Font size buttons removed** | The `+` / `-` control in the top-left corner stuttered and distorted the layout. It is gone, along with the `FontSizeScale` setting. |
+| **Fixed language order** | English, 简体中文, 繁體中文, 日本語, 한국어, Español, Français, Deutsch — one order for the dropdown and for `language.ini`. |
+
 ## What's new in 2.0
 
 | Change | Detail |
@@ -35,7 +46,7 @@ It is a one-person project, so a reply can take a few days.
 | **Localized game data** | Item and weapon names, category filters, costumes, difficulty names, all 352 room names, flag categories and flag descriptions are translated for Chinese and Japanese. |
 | **Multilingual search** | Every search box matches the English original *and* the translations at once. Type `Water`, `水面` or `水面の` and you get the same row. |
 | **IME input fixed** | Chinese and Japanese text entered through an IME is decoded as Unicode instead of being read one byte at a time. Both DBCS byte pairs and full code points are handled. |
-| **No network access** | The online updater was removed. The DLL makes no outbound connection. |
+| **No background network access** | The old auto-updater is gone. The only outbound request is the "Check for updates" button on the About page, and it only fires when pressed. |
 
 ## Screenshots
 
@@ -51,18 +62,22 @@ The interface language is chosen in the in-game menu (**F1 → Language**) and s
 
 ```ini
 [IMGUI]
-Language=2
+Language=0
+LangVer=3
 ```
 
 | Value | Language | Font used for CJK glyphs |
 | --- | --- | --- |
 | `0` | English *(default)* | — |
-| `1` | 日本語 | 游ゴシック / Meiryo / MS ゴシック |
-| `2` | 简体中文 | 微软雅黑 / 黑体 / 等线 / 宋体 |
-| `3` | 繁體中文 | 微軟正黑體 / 細明體 |
-| `4` | Español | — |
-| `5` | Français | — |
-| `6` | Deutsch | — |
+| `1` | 简体中文 | 微软雅黑 / 黑体 / 等线 / 宋体 |
+| `2` | 繁體中文 | 微軟正黑體 / 細明體 |
+| `3` | 日本語 | 游ゴシック / Meiryo / MS ゴシック |
+| `4` | 한국어 | 맑은 고딕 / 굴림 / 바탕 |
+| `5` | Español | — |
+| `6` | Français | — |
+| `7` | Deutsch | — |
+
+The values changed in 2.1. An older `language.ini` is migrated automatically through its `LangVer` key, so the file does not have to be deleted: English, Simplified and Traditional Chinese kept their numbers, while Japanese, Spanish, French and German moved.
 
 CJK glyphs come from system fonts instead of bundled files, so the download stays the same size as the original plugin. The only embedded typeface is the Latin one upstream already shipped. If a language's font chain cannot be resolved, that language is hidden from the dropdown, and an unknown value in `language.ini` falls back to English.
 

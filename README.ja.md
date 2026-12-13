@@ -7,10 +7,10 @@
 [![download](https://img.shields.io/github/v/release/SkyearGuan/re4_tweaks_reloaded?style=flat-square&label=download&color=2ea44f)](https://github.com/SkyearGuan/re4_tweaks_reloaded/releases/latest)
 [![build](https://github.com/SkyearGuan/re4_tweaks_reloaded/actions/workflows/ci.yml/badge.svg)](https://github.com/SkyearGuan/re4_tweaks_reloaded/actions/workflows/ci.yml)
 [![対応環境](https://img.shields.io/badge/platform-Windows%20x86-lightgrey?style=flat-square)](#インストール)
-[![言語](https://img.shields.io/badge/languages-7-orange?style=flat-square)](#対応言語)
+[![言語](https://img.shields.io/badge/languages-8-orange?style=flat-square)](#対応言語)
 [![ライセンス](https://img.shields.io/badge/license-zlib--style-green?style=flat-square)](LICENSE)
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
+[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md)
 
 </div>
 
@@ -24,6 +24,17 @@ RE4 Tweaks Reloaded は、**nipkownix** 氏による [re4_tweaks](https://github
 
 本プロジェクトは Capcom とは無関係です。ゲームのアセットを同梱・改変することはなく、実行時にゲームへ読み込まれる `dinput8.dll` ひとつで動作します。
 
+## 2.1 の変更点
+
+| 変更 | 内容 |
+| --- | --- |
+| **韓国語 UI** | すべての翻訳テーブルに韓国語の列を追加しました。メニュー、トレーナーのアイテム一覧、部屋名、フラグの説明が 한국어 に切り替わります。 |
+| **About ページ** | 左側に新しいページを追加しました。バージョン、概要、作者、ライセンス、上流プロジェクトの表示と、アップデート確認・リポジトリ・不具合報告のボタンがあります。 |
+| **アップデート確認が動作** | `releases/latest` を直接読み、リダイレクトも自前で処理します。接続できないときはタイムアウトでその旨を表示します。新しい版があればダウンロード先付きのダイアログ、なければ最新である旨を表示します。 |
+| **階層を整理** | タイトルを大きくしてバージョンは別の行に、左のタブは太字、各ページの先頭にページ見出しと区切り線、説明文は淡いグレーにしました。 |
+| **文字サイズのボタンを削除** | 左上の `+` / `-` は動作が重くレイアウトも崩れていたため、入口と `FontSizeScale` 設定ごと削除しました。 |
+| **言語の並び順を固定** | English、简体中文、繁體中文、日本語、한국어、Español、Français、Deutsch の順に、ドロップダウンと `language.ini` を統一しました。 |
+
 ## 2.0 の変更点
 
 | 変更 | 内容 |
@@ -33,7 +44,7 @@ RE4 Tweaks Reloaded は、**nipkownix** 氏による [re4_tweaks](https://github
 | **ゲームデータの翻訳** | アイテム名・武器名、カテゴリ絞り込み、コスチューム、難易度、352 件の部屋名、フラグの分類と説明を中国語・日本語向けに翻訳。 |
 | **多言語検索** | すべての検索ボックスが英語の原名と各言語の訳語を同時に照合します。`Water` でも `水面` でも `水面の` でも同じ行がヒットします。 |
 | **IME 入力の修正** | IME からの日本語入力を Unicode として扱います。1 バイトずつ読んで文字化けすることはありません。DBCS の 2 バイトと完全なコードポイントの両方に対応します。 |
-| **ネットワーク接続なし** | オンラインアップデータを削除しました。外部への通信は行いません。 |
+| **常時接続なし** | 従来の自動アップデータは削除しました。外部への通信は「About」ページで更新を確認したときだけです。 |
 
 ## スクリーンショット
 
@@ -49,18 +60,22 @@ RE4 Tweaks Reloaded は、**nipkownix** 氏による [re4_tweaks](https://github
 
 ```ini
 [IMGUI]
-Language=1
+Language=3
+LangVer=3
 ```
 
 | 値 | 言語 | 漢字・かなに使うフォント |
 | --- | --- | --- |
 | `0` | English（既定） | — |
-| `1` | 日本語 | 游ゴシック / Meiryo / MS ゴシック |
-| `2` | 简体中文 | 微软雅黑 / 黑体 / 等线 / 宋体 |
-| `3` | 繁體中文 | 微軟正黑體 / 細明體 |
-| `4` | Español | — |
-| `5` | Français | — |
-| `6` | Deutsch | — |
+| `1` | 简体中文 | 微软雅黑 / 黑体 / 等线 / 宋体 |
+| `2` | 繁體中文 | 微軟正黑體 / 細明體 |
+| `3` | 日本語 | 游ゴシック / Meiryo / MS ゴシック |
+| `4` | 한국어 | 맑은 고딕 / 굴림 / 바탕 |
+| `5` | Español | — |
+| `6` | Français | — |
+| `7` | Deutsch | — |
+
+2.1 で値の順序が変わりました。以前の `language.ini` は `LangVer` キーを見て自動的に移行されるので、ファイルを消す必要はありません。英語・簡体字・繁体字は値がそのまま、日本語・スペイン語・フランス語・ドイツ語は変わりました。
 
 CJK の字形は同梱せず OS のフォントから読み込むため、配布サイズはオリジナルと変わりません（同梱しているのは上流が元から持っていたラテン文字用フォントのみ）。必要なフォントが見つからない言語はドロップダウンに表示されず、`language.ini` に未知の値を書いた場合は英語に戻ります。
 

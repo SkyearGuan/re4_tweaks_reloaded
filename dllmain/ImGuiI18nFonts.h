@@ -50,6 +50,7 @@ inline void ImGuiI18n_BuildFontAtlases(ImGuiIO& io, float fFontSize,
 	{
 		1.00f, // LATIN
 		0.86f, // JA
+		0.97f, // KO
 		1.00f, // ZH_CN
 		1.00f, // ZH_TW
 	};
@@ -63,6 +64,14 @@ inline void ImGuiI18n_BuildFontAtlases(ImGuiIO& io, float fFontSize,
 		"C:\\Windows\\Fonts\\msgothic.ttc",     // MS ゴシック
 		"C:\\Windows\\Fonts\\BIZ-UDGothicR.ttf",// BIZ UDゴシック
 		"C:\\Windows\\Fonts\\BIZ-UDGothicB.ttf",
+	};
+	static const char* const aKoFonts[] =
+	{
+		"C:\\Windows\\Fonts\\malgun.ttf",      // 맑은 고딕（Win10/11 默认韩文界面字体）
+		"C:\\Windows\\Fonts\\malgunbd.ttf",    // 맑은 고딕 Bold
+		"C:\\Windows\\Fonts\\malgunsl.ttf",    // 맑은 고딕 Semilight
+		"C:\\Windows\\Fonts\\gulim.ttc",       // 굴림
+		"C:\\Windows\\Fonts\\batang.ttc",      // 바탕
 	};
 	static const char* const aZhCnFonts[] =
 	{
@@ -102,6 +111,7 @@ inline void ImGuiI18n_BuildFontAtlases(ImGuiIO& io, float fFontSize,
 	{
 		{ I18N_FONT_LATIN,  I18N_LANG_ENGLISH,  nullptr,    0 },
 		{ I18N_FONT_JA,     I18N_LANG_JAPANESE, aJaFonts,   (int)(sizeof(aJaFonts) / sizeof(aJaFonts[0])) },
+		{ I18N_FONT_KO,     I18N_LANG_KOREAN,   aKoFonts,   (int)(sizeof(aKoFonts) / sizeof(aKoFonts[0])) },
 		{ I18N_FONT_ZH_CN,  I18N_LANG_ZH_CN,    aZhCnFonts, (int)(sizeof(aZhCnFonts) / sizeof(aZhCnFonts[0])) },
 		{ I18N_FONT_ZH_TW,  I18N_LANG_ZH_TW,    aZhTwFonts, (int)(sizeof(aZhTwFonts) / sizeof(aZhTwFonts[0])) },
 	};
@@ -201,7 +211,7 @@ inline void ImGuiI18n_BuildFontAtlases(ImGuiIO& io, float fFontSize,
 
 	// 一个 CJK 字体都没有时只保留拉丁语系，避免满屏方块
 	ImGuiI18n_CJKFontLoaded() =
-		(aSlotCJK[I18N_FONT_JA] || aSlotCJK[I18N_FONT_ZH_CN] || aSlotCJK[I18N_FONT_ZH_TW]);
+		(aSlotCJK[I18N_FONT_JA] || aSlotCJK[I18N_FONT_KO] || aSlotCJK[I18N_FONT_ZH_CN] || aSlotCJK[I18N_FONT_ZH_TW]);
 
 	// 保存的语言在本机没有对应字体时回退英语
 	if (!ImGuiI18n_LanguageAvailable(ImGuiI18n_Language()))

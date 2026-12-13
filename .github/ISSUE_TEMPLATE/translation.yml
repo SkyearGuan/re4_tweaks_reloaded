@@ -20,9 +20,10 @@ body:
     attributes:
       label: Language
       options:
-        - 日本語 (Japanese)
         - 简体中文 (Simplified Chinese)
         - 繁體中文 (Traditional Chinese)
+        - 日本語 (Japanese)
+        - 한국어 (Korean)
         - Español (Spanish)
         - Français (French)
         - Deutsch (German)

@@ -5,11 +5,11 @@
 .DESCRIPTION
     Every translatable UI string lives in one TSV row:
 
-        id <TAB> en <TAB> zh-CN <TAB> zh-TW <TAB> ja <TAB> es <TAB> fr <TAB> de
+        id <TAB> en <TAB> zh-CN <TAB> zh-TW <TAB> ja <TAB> ko <TAB> es <TAB> fr <TAB> de
 
     The generator emits a C++ table where each row is the English key plus the
-    six translations, in the fixed column order used by ImGuiI18nLanguage
-    (ja, zh-CN, zh-TW, es, fr, de). Non-ASCII characters are written as UTF-8
+    seven translations, in the fixed column order used by ImGuiI18nLanguage
+    (ja, ko, zh-CN, zh-TW, es, fr, de). Non-ASCII characters are written as UTF-8
     octal escapes so the header stays plain ASCII no matter which editor or
     code page touches it.
 
@@ -87,7 +87,7 @@ foreach ($line in (Get-Content -LiteralPath $dataPath -Encoding UTF8)) {
     if ($line.StartsWith('#')) { continue }
 
     $p = $line -split "`t"
-    if ($p.Count -ne 8) { throw "strings.tsv line ${lineNo}: expected 8 columns, got $($p.Count)" }
+    if ($p.Count -ne 9) { throw "strings.tsv line ${lineNo}: expected 9 columns, got $($p.Count)" }
 
     $rows.Add([pscustomobject]@{
         Id   = [int]$p[0]
@@ -95,9 +95,10 @@ foreach ($line in (Get-Content -LiteralPath $dataPath -Encoding UTF8)) {
         ZhCn = $p[2]
         ZhTw = $p[3]
         Ja   = $p[4]
-        Es   = $p[5]
-        Fr   = $p[6]
-        De   = $p[7]
+        Ko   = $p[5]
+        Es   = $p[6]
+        Fr   = $p[7]
+        De   = $p[8]
     })
 }
 
@@ -116,6 +117,7 @@ $columns = @(
     @{ Name = 'zh-CN'; Get = { param($r) $r.ZhCn } },
     @{ Name = 'zh-TW'; Get = { param($r) $r.ZhTw } },
     @{ Name = 'ja';    Get = { param($r) $r.Ja   } },
+    @{ Name = 'ko';    Get = { param($r) $r.Ko   } },
     @{ Name = 'es';    Get = { param($r) $r.Es   } },
     @{ Name = 'fr';    Get = { param($r) $r.Fr   } },
     @{ Name = 'de';    Get = { param($r) $r.De   } }
@@ -151,9 +153,10 @@ foreach ($r in $rows) {
     # operator binds tighter than '+', so an unparenthesised list would collapse
     # into a single space-joined string.
     $cells = @(
-        ('"' + (ConvertTo-CLiteral $r.Ja)   + '"'),
         ('"' + (ConvertTo-CLiteral $r.ZhCn) + '"'),
         ('"' + (ConvertTo-CLiteral $r.ZhTw) + '"'),
+        ('"' + (ConvertTo-CLiteral $r.Ja)   + '"'),
+        ('"' + (ConvertTo-CLiteral $r.Ko)   + '"'),
         ('"' + (ConvertTo-CLiteral $r.Es)   + '"'),
         ('"' + (ConvertTo-CLiteral $r.Fr)   + '"'),
         ('"' + (ConvertTo-CLiteral $r.De)   + '"')
@@ -169,7 +172,7 @@ foreach ($r in $rows) {
 }
 [void]$sb.Append("};`n`n")
 
-$names = @('English', '日本語', '简体中文', '繁體中文', 'Español', 'Français', 'Deutsch')
+$names = @('English', '简体中文', '繁體中文', '日本語', '한국어', 'Español', 'Français', 'Deutsch')
 [void]$sb.Append("static const char* const kI18nLanguageNames[I18N_LANG_COUNT] =`n{`n")
 foreach ($n in $names) { [void]$sb.Append(('    "' + (ConvertTo-CLiteral $n) + '",') + "`n") }
 [void]$sb.Append("};`n`n")

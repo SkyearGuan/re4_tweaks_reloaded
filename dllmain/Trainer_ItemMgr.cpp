@@ -120,8 +120,8 @@ void ItemMgr_Render()
 
 			// Search bar
 			ImGui::PushID("#itmmgrfilter");
-			const std::string searchLabel = ICON_FA_SEARCH + std::string(" ") + TrPlain("Search");
-			filterItemMgr.Draw2(searchLabel.c_str(), 220.0f * re4t::cfg->fFontSizeScale * esHook._cur_monitor_dpi);
+			const std::string searchLabel = TrPlain("Search");
+			filterItemMgr.Draw2(searchLabel.c_str(), 220.0f * 1.0f * esHook._cur_monitor_dpi);
 			ImGui::PopID();
 
 			ImGui::SameLine();
@@ -130,7 +130,7 @@ void ItemMgr_Render()
 
 			ImGui::TableNextColumn();
 
-			ImGui::Dummy(ImVec2((ImGui::GetContentRegionAvail().x - (270 * re4t::cfg->fFontSizeScale * esHook._cur_monitor_dpi)), 1));
+			ImGui::Dummy(ImVec2((ImGui::GetContentRegionAvail().x - (270 * 1.0f * esHook._cur_monitor_dpi)), 1));
 
 			ImGui::SameLine();
 
@@ -210,13 +210,13 @@ void ItemMgr_Render()
 					bool makeVisible = !filterItemMgr.IsActive();
 					if (!makeVisible)
 					{
-						const char* aItemNames[4];
+						const char* aItemNames[5];
 						ImGuiI18n_ItemSearchStrings(int(item_id), aItemNames);
 						for (int i = 0; i < 4 && !makeVisible; i++)
 							if (aItemNames[i] && *aItemNames[i] && filterItemMgr.PassFilter(aItemNames[i]))
 								makeVisible = true;
 
-						const char* aTypeNames[4];
+						const char* aTypeNames[5];
 						ImGuiI18n_ItemTypeSearchStrings(curInfo.type_2, aTypeNames);
 						for (int i = 0; i < 4 && !makeVisible; i++)
 							if (aTypeNames[i] && *aTypeNames[i] && filterItemMgr.PassFilter(aTypeNames[i]))
@@ -284,7 +284,7 @@ void ItemMgr_Render()
 
 									if (ImGui::BeginPopupModal(Tr("Adjust upgrades"), NULL, ImGuiWindowFlags_AlwaysAutoResize))
 									{
-										ImGui::PushItemWidth(220.0f * re4t::cfg->fFontSizeScale * esHook._cur_monitor_dpi);
+										ImGui::PushItemWidth(220.0f * 1.0f * esHook._cur_monitor_dpi);
 
 										ImGui::BeginDisabled(maxFirePower == 1);
 										ImGui::SliderInt(Tr("Fire Power"), &customFirePower, 1, maxFirePower, "%d", ImGuiSliderFlags_NoInput);
@@ -357,7 +357,7 @@ void ItemMgr_Render()
 										ImGui::Checkbox(Tr("Ignore ammo limit"), &ignoreMaxAmmo);
 										ImGui::PopStyleVar();
 
-										ImGui::PushItemWidth(220.0f * re4t::cfg->fFontSizeScale * esHook._cur_monitor_dpi);
+										ImGui::PushItemWidth(220.0f * 1.0f * esHook._cur_monitor_dpi);
 										ImGui::SliderInt(Tr("Ammo count"), &newAmmo, 0, ignoreMaxAmmo ? 999 : maxAmmo);
 										ImGui::PopItemWidth();
 
@@ -398,7 +398,7 @@ void ItemMgr_Render()
 
 								if (ImGui::BeginPopupModal(Tr("Change stack amount"), NULL, ImGuiWindowFlags_AlwaysAutoResize))
 								{
-									ImGui::PushItemWidth(220.0f * re4t::cfg->fFontSizeScale * esHook._cur_monitor_dpi);
+									ImGui::PushItemWidth(220.0f * 1.0f * esHook._cur_monitor_dpi);
 									ImGui::SliderInt(Tr("Stack count"), &newAmount, 1, curInfo.maxNum_4);
 									ImGui::PopItemWidth();
 
@@ -578,8 +578,8 @@ void ItemMgr_Render()
 
 					// Search bar
 					ImGui::PushID("#itemadderfilter");
-					const std::string searchLabel = ICON_FA_SEARCH + std::string(" ") + TrPlain("Search");
-					filterItemAdder.Draw2(searchLabel.c_str(), 220.0f * re4t::cfg->fFontSizeScale * esHook._cur_monitor_dpi);
+					const std::string searchLabel = TrPlain("Search");
+					filterItemAdder.Draw2(searchLabel.c_str(), 220.0f * 1.0f * esHook._cur_monitor_dpi);
 					ImGui::PopID();
 
 					ImGui::SameLine();
@@ -588,7 +588,7 @@ void ItemMgr_Render()
 
 					ImGui::TableNextColumn();
 
-					ImGui::Dummy(ImVec2((ImGui::GetContentRegionAvail().x - (270 * re4t::cfg->fFontSizeScale * esHook._cur_monitor_dpi)), 1));
+					ImGui::Dummy(ImVec2((ImGui::GetContentRegionAvail().x - (270 * 1.0f * esHook._cur_monitor_dpi)), 1));
 
 					ImGui::SameLine();
 
@@ -682,13 +682,13 @@ void ItemMgr_Render()
 							bool makeVisible = !filterItemAdder.IsActive();
 							if (!makeVisible)
 							{
-								const char* aItemNames[4];
+								const char* aItemNames[5];
 								ImGuiI18n_ItemSearchStrings(int(item_id), aItemNames);
 								for (int i = 0; i < 4 && !makeVisible; i++)
 									if (aItemNames[i] && *aItemNames[i] && filterItemAdder.PassFilter(aItemNames[i]))
 										makeVisible = true;
 
-								const char* aTypeNames[4];
+								const char* aTypeNames[5];
 								ImGuiI18n_ItemTypeSearchStrings(curInfo.type_2, aTypeNames);
 								for (int i = 0; i < 4 && !makeVisible; i++)
 									if (aTypeNames[i] && *aTypeNames[i] && filterItemAdder.PassFilter(aTypeNames[i]))
@@ -752,7 +752,7 @@ void ItemMgr_Render()
 				ImGui::PushStyleVar(ImGuiStyleVar_CellPadding, ImVec2(4.f, 2.f));
 				if (ImGui::BeginTable("##wepupgrades", 4, ImGuiTableFlags_BordersInnerV))
 				{
-					float sliderwidth = 15.0f * re4t::cfg->fFontSizeScale * esHook._cur_monitor_dpi;
+					float sliderwidth = 15.0f * 1.0f * esHook._cur_monitor_dpi;
 
 					ImGui::TableNextColumn();
 
@@ -804,7 +804,7 @@ void ItemMgr_Render()
 						stackCount = info.maxNum_4;
 				}
 
-				ImGui::PushItemWidth(220.0f * re4t::cfg->fFontSizeScale * esHook._cur_monitor_dpi);
+				ImGui::PushItemWidth(220.0f * 1.0f * esHook._cur_monitor_dpi);
 				ImGui::BeginDisabled(!stackable);
 				ImGui::InputInt(Tr("Stack count"), &stackCount);
 				if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
