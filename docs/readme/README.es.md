@@ -47,7 +47,6 @@ Todas las correcciones y ajustes del plugin original siguen estando (la lista co
 | **Conexión solo a petición** | El antiguo actualizador en segundo plano ya no está; la única petición saliente es la que hace la página Acerca de al pulsar su botón. |
 | **Menú más legible** | Título más grande con la versión en una línea aparte, etiquetas de la barra lateral en negrita, un encabezado y una línea en cada página, descripciones en gris suave. El control `+` / `-` de tamaño de letra se ha eliminado: se trababa en cada pulsación y deformaba la maquetación. |
 | **Aspecto a tu gusto** | Nueva página **Interfaz**: opacidad de panel, tarjetas y texto por separado, sombra de texto con su propia intensidad, desenfoque real del fondo, ocho colores de tema con selector libre para el último, esquinas redondeadas y borde opcional. |
-| **En vivo y reversible** | Todo lo de esa página cambia el menú mientras arrastras, sin reiniciar ni reabrir, y un botón devuelve el conjunto al aspecto de fábrica. |
 
 ## Aspecto
 

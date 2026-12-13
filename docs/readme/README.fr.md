@@ -47,7 +47,6 @@ Toutes les corrections et tous les réglages du plugin d'origine sont conservés
 | **Connexion à la demande** | L'ancien programme de mise à jour en arrière-plan a disparu ; la seule requête sortante est celle que fait la page À propos quand on appuie sur son bouton. |
 | **Menu plus lisible** | Titre plus grand avec la version sur sa propre ligne, libellés de la barre latérale en gras, un titre et un filet en haut de chaque page, descriptions en gris adouci. Le réglage `+` / `-` de taille de police est supprimé : il saccadait à chaque appui et déformait la mise en page. |
 | **Une apparence à régler** | Nouvelle page **Interface** : opacité du panneau, des cartes et du texte séparément, ombre du texte avec son intensité, vrai flou d'arrière-plan, huit couleurs de thème plus un choix libre pour la dernière, coins arrondis et cadre optionnel. |
-| **Immédiat et réversible** | Tout ce qui est sur cette page change le menu pendant le glissement, sans redémarrage ni réouverture, et un bouton remet l'ensemble dans son état d'origine. |
 
 ## Apparence
 

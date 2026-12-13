@@ -47,7 +47,6 @@ Alle Korrekturen und Anpassungen des Original-Plugins sind weiterhin enthalten (
 | **Verbindung nur auf Anforderung** | Der alte Hintergrund-Updater ist entfernt; die einzige ausgehende Anfrage ist die, die die Über-Seite beim Drücken ihrer Schaltfläche auslöst. |
 | **Lesbareres Menü** | Größerer Titel mit der Version auf einer eigenen Zeile, fette Seitenleisten-Beschriftungen, eine Überschrift und eine Linie oben auf jeder Seite, Beschreibungen in gedämpftem Grau. Die Schaltflächen `+` / `-` für die Schriftgröße sind entfernt: sie ruckelten bei jedem Druck und verzogen das Layout. |
 | **Aussehen nach Wunsch** | Neue Seite **Oberfläche**: Deckkraft für Panel, Karten und Text getrennt, Textschatten mit eigener Stärke, echtes Hintergrund-Weichzeichnen, acht Themenfarben plus freie Farbwahl für die letzte, abgerundete Ecken und optionaler Rahmen. |
-| **Sofort sichtbar, sofort zurück** | Alles auf dieser Seite ändert das Menü beim Ziehen – ohne Neustart, ohne erneutes Öffnen – und eine Schaltfläche setzt das Ganze auf den Auslieferungszustand zurück. |
 
 ## Aussehen
 

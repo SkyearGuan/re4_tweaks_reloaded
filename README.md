@@ -49,7 +49,6 @@ Every fix and tweak the original plugin had is still here; the full list is unde
 | **Network only on request** | The old background updater is gone; the only outbound request is the one the About page makes when its button is pressed. |
 | **Menu readability** | Larger title with the version on its own line, bold sidebar labels, a heading and a rule at the top of every page, descriptions in a softer grey. The `+` / `-` font-size control is removed: it stuttered on every press and distorted the layout. |
 | **Appearance you can tune** | A new **Interface** page: panel, card and text opacity as three separate sliders, a text shadow with its own strength, real background blur, eight theme colours with a full picker for the last one, rounded panel corners and an optional outline. |
-| **Live, and reversible** | Every control on that page changes the menu as you drag — no restart, no reload — and one button puts the whole set back to the shipped look. |
 
 ## Appearance
 
