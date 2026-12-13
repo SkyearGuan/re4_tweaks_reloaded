@@ -103,7 +103,7 @@ void ConsoleOutput::Render()
                 ImGui::PopID();
 
                 ImGui::SameLine();
-                if (ImGui_SearchClearButton())
+                if (ImGui_SearchClearButton(0.0f, 0.0f, 1))
                     Filter.Clear();
 
                 ImGui::BeginChild("scrolling1", ImVec2(0, 0), false, ImGuiWindowFlags_HorizontalScrollbar);
@@ -166,7 +166,7 @@ void ConsoleOutput::Render()
                 ImGui::PopID();
 
                 ImGui::SameLine();
-                if (ImGui_SearchClearButton())
+                if (ImGui_SearchClearButton(0.0f, 0.0f, 2))
                     Filter_game.Clear();
 
                 ImGui::BeginChild("scrolling2", ImVec2(0, 0), false, ImGuiWindowFlags_HorizontalScrollbar);

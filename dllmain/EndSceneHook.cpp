@@ -101,7 +101,10 @@ void ApplyImGuiTheme()
 	style->WindowTitleAlign = ImVec2(0.5, 0.5);
 	style->Alpha = 1.0f;
 	style->WindowRounding = 1.0f;
-	style->FramePadding = ImVec2(4, 3);
+	// FramePadding.x = 7：输入框、下拉框、按钮里的文字原来左右只留 4dp，
+	// 看着像贴着边框。统一给到 7dp，左右对称，所有框一起生效，
+	// 也就不用再在搜索框、语言框上单独补内边距了。
+	style->FramePadding = ImVec2(7, 3);
 	style->WindowPadding = ImVec2(8, 8);
 	style->ItemInnerSpacing = ImVec2(4, 4);
 	style->ItemSpacing = ImVec2(8, 4);

@@ -23,11 +23,11 @@ Adds Korean, an About page and a working update check, and rebuilds the menu's v
 - Save and Discard are 38 dp tall and the icon is separated from its label.
 - The language dropdown is inset from the left edge of the panel.
 - Every settings page — and every nested window inside a page, such as the trainer and its sub-tabs — now lays itself out against one content width derived from the panel size, never from the scrollbar state. A page that fits without a scrollbar reserves exactly the space the scrollbar would take, so switching tabs no longer moves the content sideways, not even for a single frame.
-- Search boxes and the language dropdown carry 8 dp of inner padding, so the text no longer touches the frame.
+- Every framed control — text fields, dropdowns, sliders — now keeps 7 dp of horizontal inner padding instead of 4 dp, so left-aligned text no longer touches the frame. One style value covers the whole menu: the trainer's money field, the flag editor's category dropdown, the debug tools' level and room fields, the language dropdown and the search boxes all inherit it, and the search boxes and the language dropdown no longer add a wider padding of their own.
 - Option descriptions are dimmed a further step (a `0.62` grey) so heading, option name and description read as three levels rather than a flat white block. The trainer page now draws its descriptions with the same helper as every other page.
 - The search box sits on its own row under *Pause game* and takes the rest of that row's width, so it no longer competes with the checkbox and its clear button can never be pushed past the panel edge. The unsaved-changes and restart notices moved below it, and *Pause game* itself is inset 6 dp from the top edge instead of sitting against it.
-- Every search field now ends in the same clear button — a frame-coloured square with `×` and a *Clear* tooltip — instead of a bare `SmallButton`; the trainer, the item manager and the console had no tooltip at all.
-- The menu shows a resize grip in the bottom-right corner: three diagonal strokes that brighten while the pointer is over the panel, so it is visible that the window can be dragged there.
+- Every search field now ends in the same clear button — a frame-coloured square, a *Clear* tooltip and a `×` drawn as two strokes centred on the square, instead of a bare `SmallButton` carrying a font glyph whose baseline sat low. The trainer, the item manager and the console had no tooltip at all.
+- The menu shows a resize grip in the bottom-right corner: three short diagonal strokes in a dimmed accent colour, sized to hug the corner, so it is visible that the window can be dragged there without the grip becoming an ornament.
 
 ### Removed
 
@@ -47,6 +47,7 @@ Adds Korean, an About page and a working update check, and rebuilds the menu's v
 - `Move Ashley to Player` was never translated: the table key spells `player` in lower case.
 - Two English keys were duplicated in `strings.tsv` — `Em Manager` twice with different translations, `Globals` twice with identical ones. They are merged now, and `generate.ps1` refuses to build a table that contains a duplicate key.
 - A flag without a description showed its internal symbol name (`SPF_CAMERA`) instead of falling back to the English text.
+- **Searching in Korean found nothing, and searching in Japanese missed four options.** The search alias table only carried English, Chinese, Japanese, Spanish, French and German spellings: the Korean column was never filled in, and `Audio volume`, `Invincibility`, `Infinite Ammo` and `Enemy HP multiplier` had no Japanese entry. Korean and Japanese aliases are now generated from `strings.tsv` by `tools/i18n/gen_filter_extra.ps1` into `dllmain/ImGuiI18nFilterExtra.h`, and the filter walks both tables, so every one of the 98 filter keys matches in all eight languages.
 
 ## [2.0.0] — 2026-12-13
 

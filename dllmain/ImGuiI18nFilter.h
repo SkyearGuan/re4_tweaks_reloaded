@@ -7,6 +7,9 @@
 
 struct I18nFilterAlias { const char* szKey; const char* const* aCand; int nCount; };
 
+// 韩语 / 日语补充别名（生成物，见 tools/i18n/gen_filter_extra.ps1）
+#include "ImGuiI18nFilterExtra.h"
+
 static const char* const g_aCand0[] = {
 	"Vulkan",
 	"\345\220\257\347\224\250\345\237\272\344\272\216 DXVK \347\232\204 Vulkan \346\270\262\346\237\223\345\231\250\357\274\214\346\226\260\346\230\276\345\215\241\344\270\212\346\200\247\350\203\275\346\233\264\345\245\275\343\200\202",
@@ -1228,18 +1231,47 @@ inline bool ImGuiI18n_FilterMatch(const ImGuiTextFilter& filter, const char* szK
 	if (!filter.IsActive())
 		return true;
 
+	bool bKnownKey = false;
+
+	// 主表：英/简/繁/日/西/法/德
 	const int nTotal = (int)(sizeof(g_aI18nFilterAliases) / sizeof(g_aI18nFilterAliases[0]));
 	for (int i = 0; i < nTotal; i++)
 	{
 		if (strcmp(g_aI18nFilterAliases[i].szKey, szKey) != 0)
 			continue;
+
+		bKnownKey = true;
+
 		for (int c = 0; c < g_aI18nFilterAliases[i].nCount; c++)
 		{
 			const char* s = g_aI18nFilterAliases[i].aCand[c];
 			if (s && *s && filter.PassFilter(s))
 				return true;
 		}
-		return false;
+		break;
 	}
+
+	// 补充表：韩语、日语（gen_filter_extra.ps1 从 strings.tsv 生成，
+	// 让韩语 / 日语界面下用母语关键词也能搜到）
+	const int nExtra = (int)(sizeof(g_aI18nFilterExtraAliases) / sizeof(g_aI18nFilterExtraAliases[0]));
+	for (int i = 0; i < nExtra; i++)
+	{
+		if (strcmp(g_aI18nFilterExtraAliases[i].szKey, szKey) != 0)
+			continue;
+
+		bKnownKey = true;
+
+		for (int c = 0; c < g_aI18nFilterExtraAliases[i].nCount; c++)
+		{
+			const char* s = g_aI18nFilterExtraAliases[i].aCand[c];
+			if (s && *s && filter.PassFilter(s))
+				return true;
+		}
+		break;
+	}
+
+	if (bKnownKey)
+		return false;
+
 	return filter.PassFilter(szKey);
 }

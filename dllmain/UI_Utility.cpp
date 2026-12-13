@@ -37,16 +37,10 @@ bool ImGuiTextFilterCustom::Draw2(const char* label, float width) {
 	if (width != 0.0f)
 		ImGui::SetNextItemWidth(width);
 
-	// 输入文字和占位提示原本紧贴左边框，这里统一加一段内边距，
-	// 所有搜索框（设置页、修改器、日志）一起生效，不用逐个调用点去调。
-	const ImGuiStyle& style = ImGui::GetStyle();
-	ImGui::PushStyleVar(ImGuiStyleVar_FramePadding,
-		ImVec2(style.FramePadding.x + 8.0f * esHook._cur_monitor_dpi, style.FramePadding.y));
-
+	// 输入文字的内边距由全局 FramePadding 统一给（见 ApplyImGuiTheme），
+	// 这里不再单独加，免得搜索框比别的输入框更宽一截。
 	std::string id = std::string("##Input_") += label;
 	bool value_changed = ImGui::InputTextWithHint(id.c_str(), label, InputBuf, IM_ARRAYSIZE(InputBuf));
-
-	ImGui::PopStyleVar();
 
 	if (value_changed)
 		Build();
@@ -158,23 +152,37 @@ void ImGui_DescBulletText(const char* text)
 // 所有搜索框右侧的清空按钮共用这一个：同高正方形、用输入框那套底色（不用亮红），
 // 图标是 ×（原来的退格图标在小尺寸下糊成一团），并且带「清空」悬停提示。
 // 之前各处要么用 SmallButton 没提示，要么和输入框零间隙糊在一起。
-bool ImGui_SearchClearButton(float width, float height)
+bool ImGui_SearchClearButton(float width, float height, int nSlot)
 {
-	const float fDefault = ImGui::GetFrameHeight();
-
-	if (height <= 0.0f)
-		height = fDefault;
-	if (width <= 0.0f)
-		width = height;
+	const float fH = height > 0.0f ? height : ImGui::GetFrameHeight();
+	const float fW = width > 0.0f ? width : fH;
 
 	ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.20f, 0.22f, 0.27f, 1.00f));
 	ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(0.44f, 0.13f, 0.23f, 1.00f));
 	ImGui::PushStyleColor(ImGuiCol_ButtonActive, ImVec4(0.74f, 0.05f, 0.13f, 1.00f));
-	ImGui::PushStyleColor(ImGuiCol_Text, ImGui_DescColor());
 
-	const bool bClicked = ImGui::Button(ICON_FA_TIMES, ImVec2(width, height));
+	// 字符 × 在这个字号下基线总是偏一点，塞进方框看着不对齐。
+	// 所以按钮不画字，叉自己用两条线画在按钮矩形的几何中心上。
+	// ID 按槽位区分：同一个窗口里可能有两个搜索框（修改器、日志页），
+	// 都用同一个字符串会撞 ID，悬停和点击会互相串。
+	char szId[32];
+	snprintf(szId, sizeof(szId), "##searchclear%d", nSlot);
+	const bool bClicked = ImGui::Button(szId, ImVec2(fW, fH));
 
-	ImGui::PopStyleColor(4);
+	ImGui::PopStyleColor(3);
+
+	const bool bHot = ImGui::IsItemHovered();
+	const ImVec2 mn = ImGui::GetItemRectMin();
+	const ImVec2 mx = ImGui::GetItemRectMax();
+	const ImVec2 center((mn.x + mx.x) * 0.5f, (mn.y + mx.y) * 0.5f);
+
+	const float fArm = fH * 0.17f;                       // 叉的半边长
+	const float fThick = fH * 0.06f > 1.2f ? fH * 0.06f : 1.2f;
+	const ImU32 col = bHot ? ImColor(245, 235, 238, 255) : ImColor(196, 190, 194, 255);
+
+	ImDrawList* dl = ImGui::GetWindowDrawList();
+	dl->AddLine(ImVec2(center.x - fArm, center.y - fArm), ImVec2(center.x + fArm, center.y + fArm), col, fThick);
+	dl->AddLine(ImVec2(center.x - fArm, center.y + fArm), ImVec2(center.x + fArm, center.y - fArm), col, fThick);
 
 	if (ImGui::IsItemHovered())
 		ImGui::SetTooltip(TrPlain("Clear"));

@@ -2532,7 +2532,7 @@ void Trainer_RenderUI(int columnCount)
 			ImGui::PopID();
 
 			ImGui::SameLine();
-			if (ImGui_SearchClearButton())
+			if (ImGui_SearchClearButton(0.0f, 0.0f, 5))
 				flagsFilter.Clear();
 
 			ImGui::TableNextColumn();

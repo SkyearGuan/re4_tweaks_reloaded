@@ -524,14 +524,11 @@ void cfgMenuRender()
 			if (fLangComboWidth < 96 * esHook._cur_monitor_dpi)
 				fLangComboWidth = 96 * esHook._cur_monitor_dpi;
 
-			// 下拉框里的文字原本紧贴左边框，这里加一段内边距（宽度同步扣掉，避免把文字挤出去）
+			// 下拉框里的文字内边距走全局 FramePadding，
+			// 不再单独加宽（之前左边加了 8dp、右边没加，看着偏）
 			bool bLangChanged = false;
 			{
-				const ImGuiStyle& style = ImGui::GetStyle();
-				ImGui::PushStyleVar(ImGuiStyleVar_FramePadding,
-					ImVec2(style.FramePadding.x + 8.0f * esHook._cur_monitor_dpi, style.FramePadding.y));
 				bLangChanged = ImGuiI18n_DrawLanguageCombo(fLangComboWidth);
-				ImGui::PopStyleVar();
 			}
 
 			if (bLangChanged)
@@ -654,6 +651,9 @@ void cfgMenuRender()
 			draw->AddLine(ImVec2(ImGui::GetCursorScreenPos().x + 10, ImGui::GetCursorScreenPos().y - 10), ImVec2(ImGui::GetCursorScreenPos().x + leftside_size_x - 20, ImGui::GetCursorScreenPos().y - 10), ImColor(150, 10, 40));
 
 			ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.51f, 0.00f, 0.14f, 0.00f));
+			// 这两颗按钮宽度固定、标签又长（德语「Änderungen verwerfen」），
+			// 内边距用全局 7dp 会挤掉 6dp 文字空间，这里保持原来窄一点的 4dp
+			ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(4.0f, ImGui::GetStyle().FramePadding.y));
 			ImGui::Dummy(ImVec2(0, 13 * esHook._cur_monitor_dpi)); ImGui::SameLine();
 			if (ImGui::Button(ImGuiI18n_IconLabel(ICON_FA_ERASER, "Discard"), ImVec2(sl_btn_size_x, sl_btn_size_y)))
 			{
@@ -673,6 +673,7 @@ void cfgMenuRender()
 
 				re4t::cfg->WriteSettings(false);
 			}
+			ImGui::PopStyleVar();
 
 			ImGui::PopStyleColor();
 
@@ -2621,21 +2622,20 @@ void cfgMenuRender()
 		}
 
 		// ── 右下角拖拽把手
-		// 这扇面板一直能拖右下角改大小，但画面上没有任何提示，大部分人根本不知道。
-		// 这里画三道斜线当把手（和常见软件的 resize grip 一个意思），
-		// 用面板主色的亮一档，鼠标停在窗口上时再亮一点。
+		// 这扇面板一直能拖右下角改大小，但画面上没有任何提示。这里画三道短线当把手，
+		// 贴着实角、颜色压到很淡，只是让人知道这里能拖，不抢视线（也不做悬停变色，
+		// 鼠标一动就亮一下反而晃眼）。
 		{
 			const ImVec2 wpos = ImGui::GetWindowPos();
 			const ImVec2 wsize = ImGui::GetWindowSize();
 
 			const float fDpiGrip = esHook._cur_monitor_dpi;
-			const float fInset = 10.0f * fDpiGrip;   // 离圆角的内缩
-			const float fStep = 4.5f * fDpiGrip;     // 三道线之间的间距
-			const float fLen = 9.0f * fDpiGrip;      // 最短那道线的长度
+			const float fInset = 6.0f * fDpiGrip;    // 离圆角的内缩
+			const float fStep = 3.0f * fDpiGrip;     // 三道线之间的间距
+			const float fLen = 6.0f * fDpiGrip;      // 最短那道线的长度
 
 			const ImVec2 corner(wpos.x + wsize.x - fInset, wpos.y + wsize.y - fInset);
-			const bool bHot = ImGui::IsWindowHovered(ImGuiHoveredFlags_ChildWindows);
-			const ImU32 col = bHot ? ImColor(240, 110, 145, 235) : ImColor(190, 65, 100, 160);
+			const ImU32 col = ImColor(165, 60, 92, 110);
 
 			ImDrawList* dl = ImGui::GetForegroundDrawList();
 
@@ -2645,7 +2645,7 @@ void cfgMenuRender()
 				dl->AddLine(
 					ImVec2(corner.x - fLen - fOff, corner.y),
 					ImVec2(corner.x, corner.y - fLen - fOff),
-					col, 1.7f * fDpiGrip);
+					col, 1.2f * fDpiGrip);
 			}
 		}
 

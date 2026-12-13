@@ -125,7 +125,7 @@ void ItemMgr_Render()
 			ImGui::PopID();
 
 			ImGui::SameLine();
-			if (ImGui_SearchClearButton())
+			if (ImGui_SearchClearButton(0.0f, 0.0f, 3))
 				filterItemMgr.Clear();
 
 			ImGui::TableNextColumn();
@@ -583,7 +583,7 @@ void ItemMgr_Render()
 					ImGui::PopID();
 
 					ImGui::SameLine();
-					if (ImGui_SearchClearButton())
+					if (ImGui_SearchClearButton(0.0f, 0.0f, 4))
 						filterItemAdder.Clear();
 
 					ImGui::TableNextColumn();
