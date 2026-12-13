@@ -60,25 +60,29 @@ Press **Publish release**. The tag is created at that moment, which starts the `
 
 ### Release description
 
-The description is what users read before they download, so it carries the same detail as the
-`CHANGELOG.md` section rather than a one-paragraph summary.
+The description is what people read on a phone between two trains. Keep it short, keep it human,
+and put the thing they came for at the top.
 
+- **Download link and install steps first**, before anything else. Nobody should have to scroll past a
+  wall of bullets to find the zip, and nobody should have to ask where the files go.
 - **Two languages, English first, then Simplified Chinese.** Every release gets both, whatever language
   the code or the commit message happens to be in. The two halves are separated by a blank line and
   their own `##` heading only — no `---` rule between them, the page is already full of lines.
-- **One line of framing** after each `##` heading, then the same four subsections the changelog uses:
-  `Added` / `Changed` / `Removed` / `Fixed` in the English half, `新增` / `变更` / `移除` / `修复` in the
-  Chinese half. Drop a subsection only when it is genuinely empty.
-- **Concrete numbers and causes.** "359 room names, 81 flag descriptions" beats "more translations";
-  "`releases/latest` answers with a 302 and WinHTTP followed it silently" beats "fixed the update check".
-- **Bold the leading phrase** of each bullet so the list can be skimmed.
-- Close with `Installation` / `安装`: where the files go, whether an upgrade can keep the existing
-  `dinput8.ini` and `language.ini`, anything a reader would otherwise report as a bug — for example that
-  a pre-release makes the in-game update check say "up to date" — and the upstream credit line.
+- **A short list of what changed, not the changelog.** A handful of plain sentences or bullets, in the
+  voice of someone telling a friend what they did. Every point that matters has to be there; the ones
+  that only matter to whoever reads the diff do not. No four subsections, no bold leading phrase on
+  every line, no insisting on a number in every sentence — that is what `CHANGELOG.md` is for, and it
+  is where a reader who wants the full anatomy goes.
+- **No credit line.** The README and the About page already say that this is built on nipkow's
+  `re4_tweaks` 1.9.1 and that Capcom has nothing to do with it. Repeating it under every release adds
+  nothing and pushes the download link further down. Mention it only when a release is actually about
+  the upstream baseline.
+
+Anything worth writing in detail — the cause of a bug, a number that was checked, a file that moved —
+belongs in `CHANGELOG.md`. If the description and the changelog disagree, the changelog is right.
 
 A published description can be edited at any time from the release page, so a thin one is worth
 rewriting instead of leaving it.
-
 ## 3. What the workflow does
 
 1. Checks out the tag.
