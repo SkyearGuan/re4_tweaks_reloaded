@@ -39,14 +39,6 @@ Alle Korrekturen und Anpassungen des Original-Plugins sind weiterhin enthalten (
 | **Verbindung nur auf Anforderung** | Der alte Hintergrund-Updater ist entfernt; die einzige ausgehende Anfrage ist die, die die Über-Seite beim Drücken ihrer Schaltfläche auslöst. |
 | **Lesbareres Menü** | Größerer Titel mit der Version auf einer eigenen Zeile, fette Seitenleisten-Beschriftungen, eine Überschrift und eine Linie oben auf jeder Seite, Beschreibungen in gedämpftem Grau. Die Schaltflächen `+` / `-` für die Schriftgröße sind entfernt: sie ruckelten bei jedem Druck und verzogen das Layout. |
 
-## Screenshots
-
-<p align="center">
-  <a href="../images/menu-zh-cn.webp"><img src="../images/menu-zh-cn.webp" width="32%" alt="Konfigurationsmenü auf vereinfachtem Chinesisch"></a>
-  <a href="../images/menu-ja.webp"><img src="../images/menu-ja.webp" width="32%" alt="Konfigurationsmenü auf Japanisch"></a>
-  <a href="../images/trainer-zh-cn.webp"><img src="../images/trainer-zh-cn.webp" width="32%" alt="Übersetzter Trainer mit übersetzten Gegenstandsnamen"></a>
-</p>
-
 ## Sprachen
 
 Die Sprache der Oberfläche wird im Spielmenü gewählt (**F1 → Language**) und in `re4_tweaks/language.ini` gespeichert:

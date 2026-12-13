@@ -41,14 +41,6 @@ RE4 Tweaks Reloaded는 **nipkownix**의 [re4_tweaks](https://github.com/nipkowni
 | **필요할 때만 통신** | 예전 백그라운드 자동 업데이트는 제거했습니다. 외부 요청은 정보 페이지에서 버튼을 눌렀을 때 한 번뿐입니다. |
 | **메뉴 가독성** | 제목을 키우고 버전은 다음 줄로 분리했습니다. 왼쪽 라벨은 굵게, 각 페이지 상단에는 페이지 이름과 구분선, 설명문은 옅은 회색. 누를 때마다 끊기고 배치가 틀어지던 왼쪽 위 `+` / `-` 글자 크기 버튼은 삭제했습니다. |
 
-## 스크린샷
-
-<p align="center">
-  <a href="../images/menu-zh-cn.webp"><img src="../images/menu-zh-cn.webp" width="32%" alt="중국어 간체 설정 메뉴"></a>
-  <a href="../images/menu-ja.webp"><img src="../images/menu-ja.webp" width="32%" alt="일본어 설정 메뉴"></a>
-  <a href="../images/trainer-zh-cn.webp"><img src="../images/trainer-zh-cn.webp" width="32%" alt="아이템 이름이 번역된 트레이너"></a>
-</p>
-
 ## 언어
 
 인터페이스 언어는 게임 안 메뉴(**F1 → 언어**)에서 바꾸며, 설정은 `re4_tweaks/language.ini`에 저장됩니다.

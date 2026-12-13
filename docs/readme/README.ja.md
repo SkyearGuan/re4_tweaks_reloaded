@@ -39,14 +39,6 @@ RE4 Tweaks Reloaded は、**nipkownix** 氏による [re4_tweaks](https://github
 | **必要時のみ通信** | 以前のバックグラウンド自動更新は削除しました。外部への通信は、概要ページでボタンを押したときの 1 回だけです。 |
 | **メニューの可読性** | タイトルを大きくし、バージョンは次の行に分離。左側のラベルを太字に、各ページの先頭にページ名と区切り線、説明文は淡いグレーに。左上の `+` / `-` による文字サイズ変更は、押すたびに引っかかりレイアウトも崩れるため削除しました。 |
 
-## スクリーンショット
-
-<p align="center">
-  <a href="../images/menu-zh-cn.webp"><img src="../images/menu-zh-cn.webp" width="32%" alt="簡体字中国語の設定メニュー"></a>
-  <a href="../images/menu-ja.webp"><img src="../images/menu-ja.webp" width="32%" alt="日本語の設定メニュー"></a>
-  <a href="../images/trainer-zh-cn.webp"><img src="../images/trainer-zh-cn.webp" width="32%" alt="翻訳されたアイテム名を持つトレーナー"></a>
-</p>
-
 ## 対応言語
 
 表示言語はゲーム内メニュー（**F1 → 言語**）で切り替え、`re4_tweaks/language.ini` に保存されます。

@@ -39,14 +39,6 @@ Todas las correcciones y ajustes del plugin original siguen estando (la lista co
 | **Conexión solo a petición** | El antiguo actualizador en segundo plano ya no está; la única petición saliente es la que hace la página Acerca de al pulsar su botón. |
 | **Menú más legible** | Título más grande con la versión en una línea aparte, etiquetas de la barra lateral en negrita, un encabezado y una línea en cada página, descripciones en gris suave. El control `+` / `-` de tamaño de letra se ha eliminado: se trababa en cada pulsación y deformaba la maquetación. |
 
-## Capturas
-
-<p align="center">
-  <a href="../images/menu-zh-cn.webp"><img src="../images/menu-zh-cn.webp" width="32%" alt="Menú de configuración en chino simplificado"></a>
-  <a href="../images/menu-ja.webp"><img src="../images/menu-ja.webp" width="32%" alt="Menú de configuración en japonés"></a>
-  <a href="../images/trainer-zh-cn.webp"><img src="../images/trainer-zh-cn.webp" width="32%" alt="Trainer traducido con nombres de objetos traducidos"></a>
-</p>
-
 ## Idiomas
 
 El idioma de la interfaz se elige en el menú del juego (**F1 → Language**) y se guarda en `re4_tweaks/language.ini`:

@@ -39,14 +39,6 @@ RE4 Tweaks Reloaded 是 [re4_tweaks](https://github.com/nipkownix/re4_tweaks)（
 | **按需联网** | 原来在后台运行的自动更新已移除，唯一的外部请求是「关于」页按钮被按下时发出的那一次。 |
 | **菜单更好读** | 标题更大、版本号单独一行；左侧标签加粗；每页顶部有页面标题和分隔线；说明文字改为偏淡的灰。左上角 `+` / `-` 字号按钮已删除，它每按一次都会卡顿，排版也会走形。 |
 
-## 界面截图
-
-<p align="center">
-  <a href="../images/menu-zh-cn.webp"><img src="../images/menu-zh-cn.webp" width="32%" alt="简体中文设置菜单"></a>
-  <a href="../images/menu-ja.webp"><img src="../images/menu-ja.webp" width="32%" alt="日语设置菜单"></a>
-  <a href="../images/trainer-zh-cn.webp"><img src="../images/trainer-zh-cn.webp" width="32%" alt="已汉化的修改器物品列表"></a>
-</p>
-
 ## 语言
 
 界面语言在游戏内菜单切换（**F1 → 语言**），设置保存在 `re4_tweaks/language.ini`：

@@ -41,14 +41,6 @@ Every fix and tweak the original plugin had is still here; the full list is unde
 | **Network only on request** | The old background updater is gone; the only outbound request is the one the About page makes when its button is pressed. |
 | **Menu readability** | Larger title with the version on its own line, bold sidebar labels, a heading and a rule at the top of every page, descriptions in a softer grey. The `+` / `-` font-size control is removed: it stuttered on every press and distorted the layout. |
 
-## Screenshots
-
-<p align="center">
-  <a href="docs/images/menu-zh-cn.webp"><img src="docs/images/menu-zh-cn.webp" width="32%" alt="Simplified Chinese configuration menu"></a>
-  <a href="docs/images/menu-ja.webp"><img src="docs/images/menu-ja.webp" width="32%" alt="Japanese configuration menu"></a>
-  <a href="docs/images/trainer-zh-cn.webp"><img src="docs/images/trainer-zh-cn.webp" width="32%" alt="Localized trainer with translated item names"></a>
-</p>
-
 ## Languages
 
 The interface language is chosen in the in-game menu (**F1 → Language**) and stored in `re4_tweaks/language.ini`:
