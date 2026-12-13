@@ -43,7 +43,6 @@ trainer.ini
 *.rar
 *.7z
 CrashDumps/
-Bin32/
 *.bak
 *.bak_*
 
