@@ -16,6 +16,7 @@
 #include "resource.h"
 #include "UI_DebugWindows.h"
 #include "Trainer.h"
+#include "UI_Appearance.h"
 
 EndSceneHook esHook;
 
@@ -191,6 +192,9 @@ void ApplyImGuiTheme()
 		colors[ImGuiCol_PopupBg] = ImVec4(0.05f, 0.03f, 0.04f, 0.94f);
 		colors[ImGuiCol_Border] = ImVec4(0.17f, 0.17f, 0.20f, 0.20f);
 		colors[ImGuiCol_FrameBg] = ImVec4(0.16f, 0.16f, 0.16f, 1.00f);
+		// 说明文字（版本号、About 页那些补充说明）原来吃 ImGui 默认的 0.5 灰，
+		// 在透光面板上基本看不清；提到 0.72，还是明显比正文暗一档。
+		colors[ImGuiCol_TextDisabled] = ImVec4(0.72f, 0.72f, 0.75f, 1.00f);
 		colors[ImGuiCol_FrameBgHovered] = ImVec4(0.44f, 0.13f, 0.23f, 1.00f);
 		colors[ImGuiCol_FrameBgActive] = ImVec4(0.44f, 0.13f, 0.23f, 1.00f);
 		colors[ImGuiCol_TitleBg] = ImVec4(0.78f, 0.15f, 0.28f, 1.00f);
@@ -452,6 +456,10 @@ void EndSceneHook::EndScene_hook(LPDIRECT3DDEVICE9 pDevice)
 		bRebuildFont = false;
 	}
 
+	// 毛玻璃要在 UI 画之前把背景抓下来（此时上一帧的画面还在后缓冲里），
+	// 菜单没开或者没启用就完全不做事
+	ui_appear::Blur_Update(pDevice, re4t::cfg->bMenuBlur && bCfgMenuOpen);
+
 	ImGui_ImplDX9_NewFrame();
 	ImGui_ImplWin32_NewFrame();
 
@@ -529,6 +537,14 @@ void EndSceneHook::EndScene_hook(LPDIRECT3DDEVICE9 pDevice)
 
 	ImGui::EndFrame();
 	ImGui::Render();
+
+	// 文字效果都在 Render() 之后、提交之前处理：此时顶点和命令都齐了，
+	// 改它不用碰任何调用点
+	if (re4t::cfg->fMenuTextOpacity < 0.999f)
+		ui_appear::Text_ApplyAlpha(ImGui::GetDrawData(), re4t::cfg->fMenuTextOpacity);
+
+	if (re4t::cfg->bMenuTextShadow && bCfgMenuOpen)
+		ui_appear::Text_InsertShadow(ImGui::GetDrawData(), 1.0f * esHook._cur_monitor_dpi, re4t::cfg->fMenuTextShadowStrength);
 
 	ImGui_ImplDX9_RenderDrawData(ImGui::GetDrawData());
 

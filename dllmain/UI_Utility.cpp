@@ -24,12 +24,10 @@ void ImGui_ItemSeparator()
 
 void ImGui_ItemSeparator2()
 {
-	// ImGui::Separator() doesn't work inside tables?
-
-	ImDrawList* drawList = ImGui::GetWindowDrawList();
-	ImVec2 p0 = ImGui::GetCursorScreenPos();
-
-	drawList->AddRectFilled(ImVec2(p0.x, p0.y), ImVec2(p0.x + ImGui::GetContentRegionAvail().x, p0.y + 3), ImColor(150, 10, 40));
+	// 以前是一条 3px 的深玫红粗条，不吃主题色，夹在灰细线中间显得又粗又跳。
+	// 现在跟 ImGui_ItemSeparator 完全同一套：1px、用 Separator 那个灰，
+	// 两处看起来就是同一种线，也不再需要跟主题走。
+	ImGui_ItemSeparator();
 }
 
 // Customized version that puts the label inside the inputbox
@@ -118,9 +116,9 @@ std::vector<float> columnLastY;
 
 ImVec4 ImGui_DescColor()
 {
-	// 正文是接近纯白（1.0），说明文字压到 0.62 左右，
-	// 层级才看得出来；再暗就会和分隔线、禁用状态混在一起。
-	return ImVec4(0.62f, 0.62f, 0.66f, 1.0f);
+	// 选项下面那段说明文字。原来是 0.62 的灰，在透光面板上几乎糊成一片，
+	// 提到 0.80：仍然明显低于正文的纯白，层级还在，但完全看得清。
+	return ImVec4(0.80f, 0.80f, 0.83f, 1.0f);
 }
 
 void ImGui_DescWrapped(const char* text)
@@ -226,9 +224,14 @@ void ImGui_EndBackground(float extraMargin, float rounding, bool fillX, ImColor 
 	if (fillX)
 		groupMax.x = groupMin.x + ImGui::GetContentRegionAvail().x;
 
+	// 每个选项背后那块「卡片」就是这里画的。它的 alpha 跟着「组件背景不透明度」
+	// 一起走，否则面板和小方框都能调透，只有这一层大色块永远是实心的。
+	ImColor bg = bgCol;
+	bg.Value.w *= re4t::cfg->fMenuFrameOpacity;
+
 	bgSplitters.top().SetCurrentChannel(drawList, 0);
 
-	drawList->AddRectFilled(ImVec2(groupMin.x - extraMargin, groupMin.y - extraMargin), ImVec2(groupMax.x + extraMargin, groupMax.y + extraMargin), bgCol, rounding, ImDrawCornerFlags_All);
+	drawList->AddRectFilled(ImVec2(groupMin.x - extraMargin, groupMin.y - extraMargin), ImVec2(groupMax.x + extraMargin, groupMax.y + extraMargin), bg, rounding, ImDrawCornerFlags_All);
 
 	bgSplitters.top().Merge(drawList);
 	bgSplitters.top().Clear();

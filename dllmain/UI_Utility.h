@@ -4,6 +4,7 @@
 enum class MenuTab
 {
 	Display,
+	Interface,   // 菜单外观：背景/文字透明度、阴影、毛玻璃
 	Audio,
 	Mouse,
 	Keyboard,

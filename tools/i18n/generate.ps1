@@ -123,7 +123,7 @@ if ($dupeEn) {
 $rows = $rows | Sort-Object Id
 
 # ------------------------------------------------- validate printf placeholders
-$specRe = [regex]'%(?:%|[-+ 0#]*\d*(?:\.\d+)?[a-zA-Z])'
+$specRe = [regex]'%(?:%|[-+0#]*\d*(?:\.\d+)?[a-zA-Z])'
 $problems = New-Object System.Collections.Generic.List[string]
 
 $columns = @(

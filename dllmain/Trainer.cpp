@@ -13,6 +13,7 @@
 #include <FAhashes.h>
 #include "UI_DebugWindows.h"
 #include "UI_Utility.h"
+#include "UI_Appearance.h"
 #include "Trainer.h"
 #include <DirectXMath.h>
 
@@ -1607,11 +1608,25 @@ void Trainer_ESP()
 	ImGui::PopFont();
 }
 
+// 小标题：图标吃主题色，文字保持正文色。
+// 以前是 TextWrapped("%s  标题", 图标)，一整串同色，图标只能跟着正文走。
+inline void ImGui_TrainerIconLabel(const char* icon, const char* label)
+{
+	ImGui::PushStyleColor(ImGuiCol_Text, ui_appear::MenuTheme_Icon(re4t::cfg->nMenuTheme));
+	ImGui::TextUnformatted(icon);
+	ImGui::PopStyleColor();
+	ImGui::SameLine(0.0f, 8.0f * esHook._cur_monitor_dpi);
+	ImGui::TextUnformatted(label);
+}
+
 void Trainer_RenderUI(int columnCount)
 {
-	ImColor icn_color = ImColor(230, 15, 95);
+	// 左侧这排标签原本写死了玫红，换主题色时只剩它们还是老颜色，很割裂。
+	// 跟主菜单那边用同一套取色函数，主题一换这里跟着换。
+	ImColor icn_color = ui_appear::MenuTheme_Icon(re4t::cfg->nMenuTheme);
 
-	ImColor active = ImColor(150, 10, 40, 255);
+	ImColor active = ui_appear::MenuTheme_Line(re4t::cfg->nMenuTheme);
+	active.Value.w = 1.0f;
 	ImColor inactive = ImColor(31, 30, 31, 0);
 
 	ImVec2 btn_size = ImVec2(135 * 1.0f * esHook._cur_monitor_dpi, 31 * 1.0f * esHook._cur_monitor_dpi);
@@ -1660,6 +1675,11 @@ void Trainer_RenderUI(int columnCount)
 	// AlwaysVerticalScrollbar：子标签之间切换时，内容多的一页（补丁）有滑条、
 	// 内容少的（敌人管理器）没有，可用宽度会差一条滑条的宽度，滑条一消失
 	// 按可用宽度算的控件就往右跳一下。这里干脆让滑条常驻，宽度恒定，就不跳了。
+	// 这一层子窗口再给自己刷一遍 ChildBg，就是压在配置菜单那块右半面板上的第二层同色底。
+	// 两层同色半透明叠起来，alpha 直接翻倍：切到修改器页时右半边整片发黑，
+	// 而且吃的是「背景不透明度」，拉低面板也救不回来。这里把子窗口底色关掉，
+	// 只留配置菜单自己画的那一块面板，其它标签页和修改器页就统一了。
+	ImGui::PushStyleColor(ImGuiCol_ChildBg, ImVec4(0.0f, 0.0f, 0.0f, 0.0f));
 	ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(0.0f, ImGui::GetStyle().WindowPadding.y));
 	ImGui::BeginChild("right side", ImVec2(0, 0), false, ImGuiWindowFlags_AlwaysVerticalScrollbar);
 	ImGui::PopStyleVar();
@@ -2776,7 +2796,7 @@ void Trainer_RenderUI(int columnCount)
 				ImGui_ColumnSwitch();
 
 				ImGui::Spacing();
-				ImGui::TextWrapped(TrPlain("%s  Area Jump"), ICON_FA_SIGN);
+				ImGui_TrainerIconLabel(ICON_FA_SIGN, TrPlain("Area Jump"));
 
 				ImGui::SameLine();
 				ImGui::Dummy(ImVec2(ImGui_PageWidthAvail() - ImGui::CalcTextSize(TrPlain("Open new Area Jump window")).x - 15.0f, 0.0f));
@@ -2797,7 +2817,7 @@ void Trainer_RenderUI(int columnCount)
 				ImGui_ColumnSwitch();
 
 				ImGui::Spacing();
-				ImGui::TextWrapped(TrPlain("%s  Filter Tool"), ICON_FA_CAMERA);
+				ImGui_TrainerIconLabel(ICON_FA_CAMERA, TrPlain("Filter Tool"));
 
 				ImGui::SameLine();
 				ImGui::Dummy(ImVec2(ImGui_PageWidthAvail() - ImGui::CalcTextSize(TrPlain("Open new Filter Tool window")).x - 15.0f, 0.0f));
@@ -2817,7 +2837,7 @@ void Trainer_RenderUI(int columnCount)
 			{
 				ImGui_ColumnSwitch();
 
-				ImGui::TextWrapped(TrPlain("%s  ID Inspector"), ICON_FA_BINOCULARS);
+				ImGui_TrainerIconLabel(ICON_FA_BINOCULARS, TrPlain("ID Inspector"));
 
 				ImGui::SameLine();
 				ImGui::Dummy(ImVec2(ImGui_PageWidthAvail() - ImGui::CalcTextSize(TrPlain("Open new ID Inspector window")).x - 15.0f, 0.0f));
@@ -2844,6 +2864,7 @@ void Trainer_RenderUI(int columnCount)
 		ItemMgr_Render();
 	}
 	ImGui::EndChild();
+	ImGui::PopStyleColor();   // 子窗口底色（透明）
 
 	ImGui_SetPageContentWidth(fParentPageWidth);
 }

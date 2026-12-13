@@ -4,6 +4,7 @@
 #include "Patches.h"
 #include "Settings.h"
 #include "imgui.h"
+#include <imgui/imgui_internal.h>   // ImClamp / SetScrollY（自绘滚动条要用）
 #include "ImGuiI18n.h"
 #include "ImGuiI18nFilter.h"
 #include "imgui\misc\cpp\imgui_stdlib.h"
@@ -17,6 +18,7 @@
 
 extern std::vector<UI_Window*> DebugWindows; // EndSceneHook.cpp
 #include "UI_Utility.h"
+#include "UI_Appearance.h"
 #include "Trainer.h"
 #include "AudioTweaks.h"
 #include "HUDTweaks.h"
@@ -361,7 +363,7 @@ static void About_RenderUI()
 	ImGui::Dummy(ImVec2(0, fGap));
 
 	// ── 信息栏：标题左对齐成一列，右列放值，行距放宽
-	const ImVec4 colLabel(0.62f, 0.62f, 0.62f, 1.0f);
+	const ImVec4 colLabel(0.80f, 0.80f, 0.83f, 1.0f);
 	ImGui::SetCursorPosX(fIndent);
 	ImGui::TextColored(colLabel, "%s", TrPlain("Author"));
 	ImGui::SameLine(fIndent + fLabelWidth);
@@ -456,6 +458,90 @@ void cfgMenuRender()
 	const float max_x = 1920.0f * esHook._cur_monitor_dpi;
 	const float max_y = 1080.0f * esHook._cur_monitor_dpi;
 
+	// 面板不透明度：把「面板底色」「子窗口底色」「弹窗底色」的 alpha 一起按比例缩。
+	// 手绘的两块圆角矩形用的就是前两个颜色，子窗口和弹窗也跟着一起变，
+	// 所以一个滑块就够，不必去改每一处绘制。
+	//
+	// 控件不透明度：输入框、复选框、滑块槽、按钮、列表选中行、下拉列表这些
+	// 都是另一批颜色（FrameBg / Button / Header / Tab 的常态+悬停+按下、
+	// PopupBg），跟面板底色是分开的。以前只缩面板时，面板透下去了、里面那些
+	// 小方块还是实心的，看着像贴了一层不透明的补丁，所以单独给一个滑块。
+	//
+	// 下拉列表（语言选择、标志位编辑器……）的底色是 PopupBg，原来算在面板那组
+	// 里，结果面板一透，展开的列表也跟着透，跟下面的文字叠在一起认不出来。
+	// 它本质上是「一张控件卡片」，所以挪到控件这组。
+	//
+	// 但控件滑块本身能拉到 0，下拉列表要是也跟到 0，展开之后就是一串字飘在
+	// 别的字上面，读不了。所以 PopupBg 单独压一个 60% 的下限：照样跟滑块变，
+	// 只是不再往下走。
+	static const ImGuiCol aBgCols[] = {
+		ImGuiCol_WindowBg, ImGuiCol_ChildBg
+	};
+	static const ImGuiCol aCtlCols[] = {
+		ImGuiCol_FrameBg, ImGuiCol_FrameBgHovered, ImGuiCol_FrameBgActive,
+		ImGuiCol_Button, ImGuiCol_ButtonHovered, ImGuiCol_ButtonActive,
+		ImGuiCol_Header, ImGuiCol_HeaderHovered, ImGuiCol_HeaderActive,
+		ImGuiCol_Tab, ImGuiCol_TabHovered, ImGuiCol_TabActive,
+	};
+	// 滑块那根竖条 / 滚动条滑块单独一组：它们不吃"控件不透明度"的时候是纯实心，
+	// 在透光面板上非常跳；现在跟着一起淡，并且基础值压到 70%——
+	// 控件框拉到 100% 时滑块也就 70%，不会出现一整条死灰实心。
+	static const ImGuiCol aGrabCols[] = {
+		ImGuiCol_SliderGrab, ImGuiCol_SliderGrabActive,
+		ImGuiCol_ScrollbarGrab, ImGuiCol_ScrollbarGrabHovered, ImGuiCol_ScrollbarGrabActive,
+	};
+	const float fGrabBase = 0.70f;
+	const float fPopupFloor = 0.6f;
+
+	// 主题配色：0 号等于原版，别的预设会改写按钮/标签/滑条/勾选那一整套强调色。
+	// 每帧套一次，20 次写颜色，代价可以忽略，好处是不用关心样式是什么时候刷的。
+	ui_appear::MenuTheme_CustomColor() = ImVec4(re4t::cfg->fMenuThemeR, re4t::cfg->fMenuThemeG, re4t::cfg->fMenuThemeB, 1.0f);
+	ui_appear::MenuTheme_Apply(re4t::cfg->nMenuTheme);
+
+	int nPushed = 0;
+	auto pushCol = [&](ImGuiCol idx, ImVec4 c) { ImGui::PushStyleColor(idx, c); ++nPushed; };
+
+	{
+		const float fBgA = re4t::cfg->fMenuBgOpacity;
+		for (ImGuiCol idx : aBgCols)
+		{
+			ImVec4 c = ImGui::GetStyleColorVec4(idx);
+			c.w *= fBgA;
+			pushCol(idx, c);
+		}
+
+		// 这个可以调到 0：整套控件框完全不画，只剩字和图标，配文字阴影很好用
+		const float fCtlA = re4t::cfg->fMenuFrameOpacity;
+		for (ImGuiCol idx : aCtlCols)
+		{
+			ImVec4 c = ImGui::GetStyleColorVec4(idx);
+			c.w *= fCtlA;
+			pushCol(idx, c);
+		}
+
+		// 滑块 / 滚动条滑块：跟控件滑块一起淡
+		for (ImGuiCol idx : aGrabCols)
+		{
+			ImVec4 c = ImGui::GetStyleColorVec4(idx);
+			c.w = c.w * fCtlA * fGrabBase;
+			pushCol(idx, c);
+		}
+
+		// 下拉列表：跟控件滑块走，但绝对不低于 60% 的实心度
+		{
+			ImVec4 c = ImGui::GetStyleColorVec4(ImGuiCol_PopupBg);
+			c.w *= fCtlA;
+			if (c.w < fPopupFloor)
+				c.w = fPopupFloor;
+			pushCol(ImGuiCol_PopupBg, c);
+		}
+
+		// 滚动条：ImGui 默认给 ImGuiCol_ScrollbarBg 一层半透明黑底，在透光的面板上
+		// 就是一条黑条，而且它既不吃"背景不透明度"也不吃"控件不透明度"。
+		// 直接全透明，只留滑块本身，滑块颜色跟主题走。
+		pushCol(ImGuiCol_ScrollbarBg, ImVec4(0.0f, 0.0f, 0.0f, 0.0f));
+	}
+
 	ImGui::SetNextWindowSizeConstraints(ImVec2(min_x, min_y), ImVec2(max_x, max_y));
 
 	ImGui::Begin("cfgMenu", nullptr, ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoBackground | ImGuiWindowFlags_NoTitleBar);
@@ -463,21 +549,67 @@ void cfgMenuRender()
 		auto pos = ImGui::GetWindowPos();
 		auto draw = ImGui::GetWindowDrawList();
 
+		// 面板圆角：一个滑块统一控制两块的圆角、毛玻璃裁切和描边弧度。
+		// 默认给一点点圆角（4dp），拉到 0 是干净的直角，拉到 20 像胶囊一样。
+		const float fRound = re4t::cfg->fMenuPanelRounding * esHook._cur_monitor_dpi;
+
+		// 文字阴影要按这个圆角判断「在不在面板里」，不然圆角外的四角会留下被方框切出来的黑印
+		ui_appear::Shadow_RoundRadius() = fRound;
+
 		float leftside_size_x = 200; // Base
 		leftside_size_x *= esHook._cur_monitor_dpi;
+
+		const ImVec2 panelMin = pos;
+		const ImVec2 panelMax = ImVec2(pos.x + ImGui::GetWindowWidth(), pos.y + ImGui::GetWindowHeight());
+
+		// 毛玻璃、两块底色、描边必须在同一个放宽过的裁剪区里画。
+		// 窗口自己的裁剪区是「去掉 WindowPadding 的内框」，比面板小一圈：以前只给
+		// 毛玻璃放宽了裁剪、底色没放，于是右侧和底部露出一条「有模糊、没底色」的缝，
+		// 圆角拉大时更明显。这里统一放宽 2px 一起画完。
+		{
+			const float fMargin = 2.0f;
+			draw->PushClipRect(ImVec2(panelMin.x - fMargin, panelMin.y - fMargin), ImVec2(panelMax.x + fMargin, panelMax.y + fMargin), false);
+
+			// 毛玻璃：在最底下铺一层「抓帧模糊」，圆角交给 AddImageRounded 裁，
+			// UV 每帧按面板在屏幕上的实际位置重算，窗口拖多大、分辨率怎么变都贴边。
+			if (ImTextureID blurTex = ui_appear::Blur_Texture())
+			{
+				ImVec2 disp = ImGui::GetIO().DisplaySize;
+				if (disp.x > 0.0f && disp.y > 0.0f)
+				{
+					auto clamp01 = [](float f) { return f < 0.0f ? 0.0f : (f > 1.0f ? 1.0f : f); };
+					ImVec2 uv0(clamp01(panelMin.x / disp.x), clamp01(panelMin.y / disp.y));
+					ImVec2 uv1(clamp01(panelMax.x / disp.x), clamp01(panelMax.y / disp.y));
+					draw->AddImageRounded(blurTex, panelMin, panelMax, uv0, uv1, IM_COL32_WHITE, fRound);
+				}
+			}
+
+			// Left side BG
+			draw->AddRectFilled(panelMin, ImVec2(panelMin.x + leftside_size_x + 1, panelMax.y), ImGui::GetColorU32(ImGuiCol_WindowBg), fRound, 5);
+
+			// Right side BG
+			draw->AddRectFilled(ImVec2(panelMin.x + leftside_size_x, panelMin.y), panelMax, ImGui::GetColorU32(ImGuiCol_ChildBg), fRound, 10);
+
+			// （描边不在这里画：文字阴影是追加在文字命令前面、画得比描边晚，
+		//   贴着边角的字一多就会把描边的内半边盖住，看着像描边框不住背景。
+		//   所以描边挪到所有内容之后、窗口关掉之前再画，见下面。）
+
+			draw->PopClipRect();
+		}
+
+		// 告诉阴影那一层「左侧栏别加」，另外给它一个不越出面板的裁剪框。
+		// 命令里的裁剪矩形和顶点都在屏幕坐标里，不用减视口原点。
+		{
+			ui_appear::Shadow_ExcludeRect() = ImVec4(panelMin.x, panelMin.y, panelMin.x + leftside_size_x, panelMax.y);
+			ui_appear::Shadow_ClipRect() = ImVec4(panelMin.x, panelMin.y, panelMax.x, panelMax.y);
+		}
 
 		float topright_size_y = 71; // Base
 		topright_size_y *= 1.0f;
 		topright_size_y *= esHook._cur_monitor_dpi;
 
-		// Left side BG
-		draw->AddRectFilled(ImVec2(pos.x + 0, pos.y + 0), ImVec2(pos.x + leftside_size_x + 1, pos.y + ImGui::GetWindowHeight()), ImGui::GetColorU32(ImGuiCol_WindowBg), 10.f, 5);
-
-		// Right side BG
-		draw->AddRectFilled(ImVec2(pos.x + leftside_size_x, pos.y + 0), ImVec2(pos.x + ImGui::GetWindowWidth(), pos.y + ImGui::GetWindowHeight()), ImGui::GetColorU32(ImGuiCol_ChildBg), 8.f, 10);
-
-		// Top right separator
-		draw->AddLine(ImVec2(pos.x + leftside_size_x + 10, round(pos.y + topright_size_y)), ImVec2(pos.x + ImGui::GetItemRectSize().x - 15, round(pos.y + topright_size_y)), ImColor(150, 10, 40));
+		// Top right separator（跟着主题走，不然换了预设这条线还是老玫瑰）
+		draw->AddLine(ImVec2(pos.x + leftside_size_x + 10, round(pos.y + topright_size_y)), ImVec2(pos.x + ImGui::GetItemRectSize().x - 15, round(pos.y + topright_size_y)), ImGui::GetColorU32(ui_appear::MenuTheme_Line(re4t::cfg->nMenuTheme)));
 
 		// Setup tab buttons
 		{
@@ -485,9 +617,11 @@ void cfgMenuRender()
 			ImGui::BeginChild("left side", ImVec2(leftside_size_x, 0));
 			ImGui::PopStyleColor();
 
-			ImColor icn_color = ImColor(230, 15, 95);
+			// 左侧栏图标与选中底色也吃主题色：只换按钮、图标还是老颜色会显得很割裂
+			ImColor icn_color = ui_appear::MenuTheme_Icon(re4t::cfg->nMenuTheme);
 
-			ImColor active = ImColor(150, 10, 40, 255);
+			ImColor active = ui_appear::MenuTheme_Line(re4t::cfg->nMenuTheme);
+			active.Value.w = 1.0f;
 			ImColor inactive = ImColor(31, 30, 31, 0);
 
 			ImVec2 btn_size = ImVec2(leftside_size_x - 28, 31 * 1.0f * esHook._cur_monitor_dpi);
@@ -545,6 +679,11 @@ void cfgMenuRender()
 			// Display
 			ImGui::Dummy(ImVec2(0, 13 * esHook._cur_monitor_dpi)); ImGui::SameLine();
 			ImGui_TabButton("##display", TrPlain("Display"), active, inactive, MenuTab::Display, ICON_FA_DESKTOP, icn_color, IM_COL32_WHITE, btn_size);
+			ImGui::Spacing();
+
+			// Interface（界面）：只管菜单自己的外观，和游戏画面无关
+			ImGui::Dummy(ImVec2(0, 13 * esHook._cur_monitor_dpi)); ImGui::SameLine();
+			ImGui_TabButton("##interface", TrPlain("Interface"), active, inactive, MenuTab::Interface, ICON_FA_PALETTE, icn_color, IM_COL32_WHITE, btn_size);
 			ImGui::Spacing();
 
 			// Audio
@@ -648,7 +787,7 @@ void cfgMenuRender()
 			ImGui::Dummy(ImVec2(ImGui::GetContentRegionAvail().x - 10 - sl_btn_size_x, ImGui::GetContentRegionAvail().y - 10 - sl_btn_size_y));
 
 			// Separator
-			draw->AddLine(ImVec2(ImGui::GetCursorScreenPos().x + 10, ImGui::GetCursorScreenPos().y - 10), ImVec2(ImGui::GetCursorScreenPos().x + leftside_size_x - 20, ImGui::GetCursorScreenPos().y - 10), ImColor(150, 10, 40));
+			draw->AddLine(ImVec2(ImGui::GetCursorScreenPos().x + 10, ImGui::GetCursorScreenPos().y - 10), ImVec2(ImGui::GetCursorScreenPos().x + leftside_size_x - 20, ImGui::GetCursorScreenPos().y - 10), ImGui::GetColorU32(ui_appear::MenuTheme_Line(re4t::cfg->nMenuTheme)));
 
 			ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.51f, 0.00f, 0.14f, 0.00f));
 			// 这两颗按钮宽度固定、标签又长（德语「Änderungen verwerfen」），
@@ -730,25 +869,33 @@ void cfgMenuRender()
 			if (ImGui_SearchClearButton(fClearW, fRowH))
 				OptionsFilter.Clear();
 
-			// ── 第三行：未保存 / 需要重启的提示
+			// ── 提示：未保存 / 需要重启
+			// 原来这两句是另起一行、从左边距开始排的，结果吊在左侧标签列和搜索框
+			// 中间那块空地上，看着像走丢了。现在统一右对齐贴住面板右边缘：
+			// 「未保存」并进搜索框这一行的最右侧，垂直居中；
+			// 「需要重启」太长，单独占一行，同样右对齐。
 			if (re4t::cfg->HasUnsavedChanges || NeedsToRestart)
 			{
-				ImGui::SetCursorPos(ImVec2(styleTop.WindowPadding.x, fRow2Y + fRowH + 5.0f * fDpiTop));
-
-				bool bHasPrevTip = false;
+				const float fRightX = ImGui::GetWindowContentRegionMax().x;
+				const float fLineH = ImGui::GetTextLineHeight();
 
 				if (re4t::cfg->HasUnsavedChanges)
 				{
-					ImGui::BulletText("%s", TrPlain("You have unsaved changes!"));
-					bHasPrevTip = true;
+					const char* szUnsaved = TrPlain("You have unsaved changes!");
+					const float fW = ImGui::CalcTextSize(szUnsaved).x;
+					ImGui::SetCursorPos(ImVec2(fRightX - fW, fRow2Y + (fRowH - fLineH) * 0.5f));
+					ImGui::TextUnformatted(szUnsaved);
 				}
 
 				if (NeedsToRestart)
 				{
-					if (bHasPrevTip)
-						ImGui::SameLine(0, 32.0f * fDpiTop);
-
-					ImGui::BulletText("%s", TrPlain("Changes that have been made require the game to be restarted!"));
+					const char* szRestart = TrPlain("Changes that have been made require the game to be restarted!");
+					const float fW2 = ImGui::CalcTextSize(szRestart).x;
+					const float fY = re4t::cfg->HasUnsavedChanges
+						? fRow2Y + fRowH + 5.0f * fDpiTop
+						: fRow2Y + (fRowH - fLineH) * 0.5f;
+					ImGui::SetCursorPos(ImVec2(fRightX - fW2, fY));
+					ImGui::TextUnformatted(szRestart);
 				}
 			}
 
@@ -759,8 +906,12 @@ void cfgMenuRender()
 		{
 			ImGui::SetCursorPos(ImVec2(leftside_size_x + 16, topright_size_y + 10));
 
+			// 原生滚动条不用了（NoScrollbar）：它那一套「黑底衬 + 按内容比例拉长到几乎
+			// 整条的滑块」在圆角面板里很丑，而且滑块长度是内容比例算的，改不动。
+			// 滚动本身的宽度占位照旧保留（ImGui_SyncPageContentWidth 也是按 ScrollbarSize
+			// 扣的），所以切页时内容左右边界不会跳；条自己画，见这个块的末尾。
 			ImGui::PushStyleColor(ImGuiCol_ChildBg, ImVec4(0.0f, 0.0f, 0.0f, 0.0f));
-			ImGui::BeginChild("right side", ImVec2(0, 0));
+			ImGui::BeginChild("right side", ImVec2(0, 0), false, ImGuiWindowFlags_NoScrollbar);
 			ImGui::PopStyleColor();
 
 			// 各标签页统一按「永远给滚动条留一条位置」来排版：
@@ -779,6 +930,7 @@ void cfgMenuRender()
 				switch (Tab)
 				{
 				case MenuTab::Display:    szHeading = "Display";    break;
+				case MenuTab::Interface:  szHeading = "Interface";  break;
 				case MenuTab::Audio:      szHeading = "Audio";      break;
 				case MenuTab::Mouse:      szHeading = "Mouse";      break;
 				case MenuTab::Keyboard:   szHeading = "Keyboard";   break;
@@ -808,10 +960,378 @@ void cfgMenuRender()
 
 					ImVec2 posLine = ImGui::GetCursorScreenPos();
 					drawHeading->AddLine(posLine, ImVec2(posLine.x + ImGui_PageWidth() - 8 * esHook._cur_monitor_dpi, posLine.y),
-						ImColor(150, 10, 40), 1.0f);
+						ImGui::GetColorU32(ui_appear::MenuTheme_Line(re4t::cfg->nMenuTheme)), 1.0f);
 					ImGui::Dummy(ImVec2(0, 10 * esHook._cur_monitor_dpi));
 				}
 			}
+
+			// ── Interface（界面）：只调菜单自己的样子，游戏画面一个像素都不动 ──
+			if (Tab == MenuTab::Interface)
+			{
+				if (ImGui::BeginTable(Tr("Interface"), columnCount, ImGuiTableFlags_PadOuterX, ImVec2(ImGui_PageWidth(), 0)))
+				{
+					ImGui_ColumnInit();
+
+					// 主题配色：一排预设色块 + 最后一块自定义色（点开是色轮）
+					if ((ImGuiI18n_FilterMatch(OptionsFilter, "Theme color") && OptionsFilter.IsActive()) || !OptionsFilter.IsActive())
+					{
+						ImGui_ColumnSwitch();
+
+						// 这个 fork 的 ImGui::Text 不处理 ##，会把「##Theme color」原样画出来。
+						// 纯文本一律走 TrPlain + TextUnformatted。
+						ImGui::TextUnformatted(TrPlain("Theme color"));
+
+						int nPresetCount = 0;
+						const ui_appear::MenuThemePreset* presets = ui_appear::MenuThemes(&nPresetCount);
+
+						ImGui::Dummy(ImVec2(0, 2 * esHook._cur_monitor_dpi));
+						const float fDpi = esHook._cur_monitor_dpi;
+						const float fGapSw = 6.0f * fDpi;
+						const float fSwH = 22.0f * fDpi;
+
+						// 预设色块 + 最后一个「自定义」，整排居中：以前贴着左边，右边一大片空。
+						// 高 DPI 下 8 块可能塞不进一列，宽度按可用宽度让一下，别溢出。
+						const int nSwatches = nPresetCount + 1;
+						const float fAvailW = ImGui_PageWidthAvail();
+						float fSwW = 40.0f * fDpi;
+						const float fFitW = (fAvailW - fGapSw * (nSwatches - 1)) / (float)nSwatches;
+						if (fFitW > 8.0f && fFitW < fSwW)
+							fSwW = fFitW;
+						const float fRowW = fSwW * nSwatches + fGapSw * (nSwatches - 1);
+						const float fLeft = ImGui::GetCursorPosX();
+						const float fCentered = fLeft + (ImGui_PageWidthAvail() - fRowW) * 0.5f;
+						if (fCentered > fLeft)
+							ImGui::SetCursorPosX(fCentered);
+
+						for (int i = 0; i < nPresetCount; ++i)
+						{
+							if (i > 0)
+								ImGui::SameLine(0.0f, fGapSw);
+
+							ImGui::PushID(i);
+							ImVec4 sw = presets[i].base;
+							ImGui::PushStyleColor(ImGuiCol_Button, sw);
+							ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ui_appear::MenuTheme_Lighten(sw, 0.18f));
+							ImGui::PushStyleColor(ImGuiCol_ButtonActive, ui_appear::MenuTheme_Darken(sw, 0.18f));
+
+							if (ImGui::Button("##theme", ImVec2(fSwW, fSwH)))
+							{
+								re4t::cfg->nMenuTheme = i;
+								re4t::cfg->HasUnsavedChanges = true;
+							}
+
+							// 当前选中的那块画一圈白边，不然几个色块看不出点了哪个
+							if (re4t::cfg->nMenuTheme == i)
+							{
+								ImVec2 a = ImGui::GetItemRectMin();
+								ImVec2 b = ImGui::GetItemRectMax();
+								ImGui::GetWindowDrawList()->AddRect(ImVec2(a.x - 1.0f, a.y - 1.0f), ImVec2(b.x + 1.0f, b.y + 1.0f),
+									IM_COL32(235, 235, 235, 210), 6.0f, 0, 1.5f * fDpi);
+							}
+							if (ImGui::IsItemHovered())
+								ImGui::SetTooltip("%s", TrPlain(presets[i].name));
+
+							ImGui::PopStyleColor(3);
+							ImGui::PopID();
+						}
+
+						// ── 自定义颜色：最后一块，画成一条彩虹
+						// 以前这里就是一块「当前颜色」的方块，和前面七个预设色块撞在一起分不出来；
+						// 彩虹条一眼就能看出这块是「自己挑色」。点开之后是完整取色器
+						// （跟显示页「自定义激光颜色」同一个控件、同一套布局）。
+						{
+							ImGui::SameLine(0.0f, fGapSw);
+							ImGui::PushID(nPresetCount);
+
+							const ImVec4 custom(re4t::cfg->fMenuThemeR, re4t::cfg->fMenuThemeG, re4t::cfg->fMenuThemeB, 1.0f);
+
+							ImGui::InvisibleButton("##themecustom", ImVec2(fSwW, fSwH));
+							const ImVec2 a = ImGui::GetItemRectMin();
+							const ImVec2 b = ImGui::GetItemRectMax();
+							ImDrawList* dl = ImGui::GetWindowDrawList();
+
+							// 彩虹 + 圆角：跟旁边七个预设色块走完全同一条轮廓
+							// （PathRect + FrameRounding），只是里面填的是色相渐变。
+							// 每个顶点按自己的 x 位置取一个色相，三角化之后就是横向彩虹，
+							// 轮廓、圆角、大小都和预设色块一模一样。
+							const float fSwRound = ImGui::GetStyle().FrameRounding;
+							dl->PathRect(a, b, fSwRound, fSwRound);
+
+							const int nPath = dl->_Path.Size;
+							if (nPath >= 3)
+							{
+								const ImVec2 uvWhite = ImGui::GetIO().Fonts->TexUvWhitePixel;
+								const ImDrawIdx nBase = (ImDrawIdx)dl->_VtxCurrentIdx;
+								const ImVec2 center((a.x + b.x) * 0.5f, (a.y + b.y) * 0.5f);
+
+								auto hueAt = [&](float x)
+								{
+									float t = (b.x > a.x) ? (x - a.x) / (b.x - a.x) : 0.0f;
+									t = (t < 0.0f) ? 0.0f : (t > 1.0f ? 1.0f : t);
+									return ImGui::GetColorU32(ImColor::HSV(t, 0.72f, 0.96f).Value);
+								};
+
+								dl->PrimReserve(nPath * 3, nPath + 1);
+								dl->PrimWriteVtx(center, uvWhite, hueAt(center.x));
+								for (int i = 0; i < nPath; ++i)
+									dl->PrimWriteVtx(dl->_Path[i], uvWhite, hueAt(dl->_Path[i].x));
+
+								for (int i = 0; i < nPath; ++i)
+								{
+									dl->PrimWriteIdx(nBase);
+									dl->PrimWriteIdx((ImDrawIdx)(nBase + 1 + i));
+									dl->PrimWriteIdx((ImDrawIdx)(nBase + 1 + ((i + 1) % nPath)));
+								}
+							}
+							dl->PathClear();
+
+							if (re4t::cfg->nMenuTheme == ui_appear::kMenuThemeCustom)
+								dl->AddRect(ImVec2(a.x - 1.0f, a.y - 1.0f), ImVec2(b.x + 1.0f, b.y + 1.0f),
+									IM_COL32(235, 235, 235, 210), 6.0f, 0, 1.5f * fDpi);
+
+							// 悬停提示直接调 ImGui 内部那套 ColorTooltip，
+							// 和「自定义激光颜色」悬停时看到的一模一样（色块 + RGB/HSV/Hex）。
+							if (ImGui::IsItemHovered())
+							{
+								float col3[3] = { custom.x, custom.y, custom.z };
+								ImGui::ColorTooltip(TrPlain("Custom colour"), col3,
+									ImGuiColorEditFlags_PickerHueWheel | ImGuiColorEditFlags_NoAlpha | ImGuiColorEditFlags_NoInputs);
+							}
+
+							if (ImGui::IsItemClicked())
+							{
+								re4t::cfg->nMenuTheme = ui_appear::kMenuThemeCustom;
+								re4t::cfg->HasUnsavedChanges = true;
+								ImGui::OpenPopup("##themecustompick");
+							}
+
+							// 弹窗底色：跟「控件框不透明度」联动（原来固定 60% 的黑底，压在透光面板上很硬），
+							// 下限 25%，免得完全看不见控件。
+							{
+								ImVec4 pb = ImGui::GetStyleColorVec4(ImGuiCol_PopupBg);
+								pb.w = 0.92f * re4t::cfg->fMenuFrameOpacity;
+								if (pb.w < 0.25f)
+									pb.w = 0.25f;
+								ImGui::PushStyleColor(ImGuiCol_PopupBg, pb);
+
+								if (ImGui::BeginPopup("##themecustompick"))
+								{
+									float col[3] = { re4t::cfg->fMenuThemeR, re4t::cfg->fMenuThemeG, re4t::cfg->fMenuThemeB };
+
+									// 标题 → 色轮 → 右侧预览 + 底部 RGB，和激光颜色那个取色器一模一样
+									ImGui::TextUnformatted(TrPlain("Custom colour"));
+									if (ImGui::ColorPicker4("##themecustomwheel", col,
+										ImGuiColorEditFlags_PickerHueWheel | ImGuiColorEditFlags_NoAlpha))
+									{
+										re4t::cfg->fMenuThemeR = col[0];
+										re4t::cfg->fMenuThemeG = col[1];
+										re4t::cfg->fMenuThemeB = col[2];
+										re4t::cfg->nMenuTheme = ui_appear::kMenuThemeCustom;
+										re4t::cfg->HasUnsavedChanges = true;
+									}
+									ImGui::EndPopup();
+								}
+
+								ImGui::PopStyleColor();
+							}
+
+							ImGui::PopID();
+						}
+
+						ImGui_ItemSeparator();
+
+						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
+						ImGui_DescWrapped("Colours for buttons, tabs, sliders, check marks and the outline. Click a swatch, or use the last one to pick any colour you like.");
+					}
+
+					// 面板描边：开关和宽度在同一张卡片里，宽度只在开关打开时出现。
+					// 以前是两张卡：点了开关，下面凭空多出一整块只有一根滑条的卡片，很散。
+					if (((ImGuiI18n_FilterMatch(OptionsFilter, "Panel outline") || ImGuiI18n_FilterMatch(OptionsFilter, "Outline width")) && OptionsFilter.IsActive()) || !OptionsFilter.IsActive())
+					{
+						ImGui_ColumnSwitch();
+
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox(Tr("Panel outline"), &re4t::cfg->bMenuPanelBorder);
+
+						if (re4t::cfg->bMenuPanelBorder)
+						{
+							ImGui::Dummy(ImVec2(0, 8 * esHook._cur_monitor_dpi));
+
+							float fW = re4t::cfg->fMenuPanelBorderWidth;
+							ImGui::PushItemWidth(ImGui_PageWidthAvail() - ImGui::CalcTextSize(TrPlain("Outline width")).x - 8);
+							if (ImGui::SliderFloat(Tr("Outline width"), &fW, 0.5f, 4.0f, "%.1f px", ImGuiSliderFlags_AlwaysClamp))
+							{
+								re4t::cfg->fMenuPanelBorderWidth = fW;
+								re4t::cfg->HasUnsavedChanges = true;
+							}
+							ImGui::PopItemWidth();
+						}
+
+						ImGui_ItemSeparator();
+
+						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
+						ImGui_DescWrapped("Draws a thin frame around the whole panel in the theme colour, so the menu still has an edge when the background is fully transparent.");
+					}
+
+					// 面板圆角：0 = 直角，越大越圆
+					if ((ImGuiI18n_FilterMatch(OptionsFilter, "Panel corners") && OptionsFilter.IsActive()) || !OptionsFilter.IsActive())
+					{
+						ImGui_ColumnSwitch();
+
+						float fR = re4t::cfg->fMenuPanelRounding;
+						ImGui::PushItemWidth(ImGui_PageWidthAvail() - ImGui::CalcTextSize(TrPlain("Panel corners")).x - 8);
+						if (ImGui::SliderFloat(Tr("Panel corners"), &fR, 0.0f, 20.0f, "%.1f px", ImGuiSliderFlags_AlwaysClamp))
+						{
+							re4t::cfg->fMenuPanelRounding = fR;
+							re4t::cfg->HasUnsavedChanges = true;
+						}
+						ImGui::PopItemWidth();
+
+						ImGui_ItemSeparator();
+
+						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
+						ImGui_DescWrapped("Rounding of the whole panel. At 0 the corners are square; the blur layer and the outline use the same value, so the three never drift apart.");
+					}
+
+					// 面板背景不透明度
+					if ((ImGuiI18n_FilterMatch(OptionsFilter, "Background opacity") && OptionsFilter.IsActive()) || !OptionsFilter.IsActive())
+					{
+						ImGui_ColumnSwitch();
+
+						float fBgPct = re4t::cfg->fMenuBgOpacity * 100.0f;
+						ImGui::PushItemWidth(ImGui_PageWidthAvail() - ImGui::CalcTextSize(TrPlain("Background opacity")).x - 8);
+						if (ImGui::SliderFloat(Tr("Background opacity"), &fBgPct, 0.0f, 100.0f, "%.0f%%", ImGuiSliderFlags_AlwaysClamp))
+						{
+							re4t::cfg->fMenuBgOpacity = fBgPct / 100.0f;
+							re4t::cfg->HasUnsavedChanges = true;
+						}
+						ImGui::PopItemWidth();
+
+						ImGui_ItemSeparator();
+
+						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
+						ImGui_DescWrapped("How solid the panel itself is. Turn it down to let the game show through. The cards inside keep their own opacity, so the panel and the controls can be faded independently.");
+					}
+
+					// 控件框不透明度（输入框、复选框槽、滑块槽、按钮、选中行）
+					if ((ImGuiI18n_FilterMatch(OptionsFilter, "Control opacity") && OptionsFilter.IsActive()) || !OptionsFilter.IsActive())
+					{
+						ImGui_ColumnSwitch();
+
+						float fCtlPct = re4t::cfg->fMenuFrameOpacity * 100.0f;
+						ImGui::PushItemWidth(ImGui_PageWidthAvail() - ImGui::CalcTextSize(TrPlain("Control opacity")).x - 8);
+						if (ImGui::SliderFloat(Tr("Control opacity"), &fCtlPct, 0.0f, 100.0f, "%.0f%%", ImGuiSliderFlags_AlwaysClamp))
+						{
+							re4t::cfg->fMenuFrameOpacity = fCtlPct / 100.0f;
+							re4t::cfg->HasUnsavedChanges = true;
+						}
+						ImGui::PopItemWidth();
+
+						ImGui_ItemSeparator();
+
+						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
+						ImGui_DescWrapped("The card behind every option, plus the little boxes on it: text fields, checkboxes, sliders, buttons. It is separate from the panel, so you can fade the panel and keep the controls solid, or the other way round. Drop-down lists stay a little darker than this, so their contents cannot end up on top of other text.");
+					}
+
+					// 文字不透明度
+					if ((ImGuiI18n_FilterMatch(OptionsFilter, "Text opacity") && OptionsFilter.IsActive()) || !OptionsFilter.IsActive())
+					{
+						ImGui_ColumnSwitch();
+
+						float fTxtPct = re4t::cfg->fMenuTextOpacity * 100.0f;
+						ImGui::PushItemWidth(ImGui_PageWidthAvail() - ImGui::CalcTextSize(TrPlain("Text opacity")).x - 8);
+						if (ImGui::SliderFloat(Tr("Text opacity"), &fTxtPct, 40.0f, 100.0f, "%.0f%%", ImGuiSliderFlags_AlwaysClamp))
+						{
+							re4t::cfg->fMenuTextOpacity = fTxtPct / 100.0f;
+							re4t::cfg->HasUnsavedChanges = true;
+						}
+						ImGui::PopItemWidth();
+
+						ImGui_ItemSeparator();
+
+						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
+						ImGui_DescWrapped("Fades the text without touching the panel or the cards behind it.");
+					}
+
+					// 文字阴影：开关和浓度滑块在同一张卡片里（滑块只在开关打开时出现）
+					if (((ImGuiI18n_FilterMatch(OptionsFilter, "Text shadow") || ImGuiI18n_FilterMatch(OptionsFilter, "Text shadow strength")) && OptionsFilter.IsActive()) || !OptionsFilter.IsActive())
+					{
+						ImGui_ColumnSwitch();
+
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox(Tr("Text shadow"), &re4t::cfg->bMenuTextShadow);
+
+						if (re4t::cfg->bMenuTextShadow)
+						{
+							ImGui::Dummy(ImVec2(0, 8 * esHook._cur_monitor_dpi));
+
+							// 浓度直接对应阴影三层的总不透明度：100% 是很实的黑影，
+							// 20% 只是一层淡淡的垫底，40-60% 一般最顺眼。
+							float fDepPct = re4t::cfg->fMenuTextShadowStrength * 100.0f;
+							ImGui::PushItemWidth(ImGui_PageWidthAvail() - ImGui::CalcTextSize(TrPlain("Text shadow strength")).x - 8);
+							if (ImGui::SliderFloat(Tr("Text shadow strength"), &fDepPct, 20.0f, 100.0f, "%.0f%%", ImGuiSliderFlags_AlwaysClamp))
+							{
+								re4t::cfg->fMenuTextShadowStrength = fDepPct / 100.0f;
+								re4t::cfg->HasUnsavedChanges = true;
+							}
+							ImGui::PopItemWidth();
+						}
+
+						ImGui_ItemSeparator();
+
+						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
+						ImGui_DescWrapped("Puts a dark outline behind every glyph. The cheapest way to keep a very transparent panel readable. The slider sets how dark it gets.");
+					}
+
+					// 毛玻璃
+					if ((ImGuiI18n_FilterMatch(OptionsFilter, "Blur background") && OptionsFilter.IsActive()) || !OptionsFilter.IsActive())
+					{
+						ImGui_ColumnSwitch();
+
+						re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox(Tr("Blur background"), &re4t::cfg->bMenuBlur);
+
+						ImGui_ItemSeparator();
+
+						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
+						ImGui_DescWrapped("Blurs the game behind the panel. It works at a quarter of the resolution and blurs it eight times over, so the cost stays negligible even on integrated graphics.");
+					}
+
+					ImGui_ColumnFinish();
+					ImGui::EndTable();
+				}
+
+				// 右下角的「恢复默认值」：把上面这六张卡片的数值一次性拉回出厂设置。
+				// 靠右对齐而不是跟着表格列走，位置固定，翻页也不跑。
+				if (Tab == MenuTab::Interface)
+				{
+					ImGui::Dummy(ImVec2(0.0f, 6.0f * esHook._cur_monitor_dpi));
+
+					const char* szReset = TrPlain("Restore defaults");
+					const float fBtnW = ImGui::CalcTextSize(szReset).x + 28.0f * esHook._cur_monitor_dpi;
+					const float fBtnH = ImGui::GetFrameHeight();
+
+					// 让按钮贴着内容右边缘（表格是 PadOuterX，再往里收一点；
+					// 宽度用页面宽度算，这样不会压到右侧那条自绘滚动条）。
+					const float fAvailW = ImGui_PageWidthAvail() - 4.0f * esHook._cur_monitor_dpi;
+					if (fAvailW > fBtnW + 4.0f * esHook._cur_monitor_dpi)
+						ImGui::SetCursorPosX(ImGui::GetCursorPosX() + fAvailW - fBtnW);
+
+					if (ImGui::Button(szReset, ImVec2(fBtnW, fBtnH)))
+					{
+						namespace D = menu_appearance_default;
+						re4t::cfg->fMenuBgOpacity = D::fBgOpacity;
+						re4t::cfg->fMenuFrameOpacity = D::fFrameOpacity;
+						re4t::cfg->fMenuTextOpacity = D::fTextOpacity;
+						re4t::cfg->bMenuTextShadow = D::bTextShadow;
+						re4t::cfg->fMenuTextShadowStrength = D::fTextShadowStrength;
+						re4t::cfg->bMenuBlur = D::bBlur;
+						re4t::cfg->nMenuTheme = D::nTheme;
+						re4t::cfg->bMenuPanelBorder = D::bPanelBorder;
+						re4t::cfg->fMenuPanelBorderWidth = D::fPanelBorderWidth;
+						re4t::cfg->fMenuPanelRounding = D::fPanelRounding;
+						re4t::cfg->HasUnsavedChanges = true;
+					}
+				}
+			}
+
 
 			if (Tab == MenuTab::Display)
 			{
@@ -2618,6 +3138,62 @@ void cfgMenuRender()
 
 			ImGui::PopStyleVar();
 
+			// ── 自绘细滚动条
+			// 固定长度的小滑块：内容超得不多时，原生滑块会长得几乎等于整条轨道，
+			// 看着「几乎不动」；这里把长度夹在 26~52dp，位移空间立刻变大，
+			// 上下也留出空白，圆角拉满也不会顶到弧线上。
+			{
+				const float fScrollMax = ImGui::GetScrollMaxY();
+				if (fScrollMax > 0.5f)
+				{
+					const float fDpi = esHook._cur_monitor_dpi;
+					const float fBarW = 4.0f * fDpi;
+					const float fPadR = 7.0f * fDpi;
+					const float fPadT = 8.0f * fDpi;
+					const float fPadB = 16.0f * fDpi;
+
+					const ImVec2 wpos = ImGui::GetWindowPos();
+					const ImVec2 wsize = ImGui::GetWindowSize();
+					const float fTop = wpos.y + fPadT;
+					const float fBot = wpos.y + wsize.y - fPadB;
+					const float fTrack = fBot - fTop;
+
+					if (fTrack > 24.0f * fDpi)
+					{
+						float fGrab = fTrack * (wsize.y / (wsize.y + fScrollMax));
+						const float fMinGrab = 26.0f * fDpi;
+						const float fMaxGrab = 52.0f * fDpi;
+						fGrab = fGrab < fMinGrab ? fMinGrab : fGrab;
+						fGrab = fGrab > fMaxGrab ? fMaxGrab : fGrab;
+						if (fGrab > fTrack) fGrab = fTrack;
+
+						const float fTravel = fTrack - fGrab;
+						const float fT = fScrollMax > 0.0f ? ImClamp(ImGui::GetScrollY() / fScrollMax, 0.0f, 1.0f) : 0.0f;
+
+						const float fBarX = wpos.x + wsize.x - fPadR - fBarW;
+
+						// 交互区比可见细条宽一点，好抓。放在内容之后提交，
+						// 不会和页面里的控件抢点击。
+						ImGui::SetCursorScreenPos(ImVec2(fBarX - 6.0f * fDpi, fTop));
+						ImGui::InvisibleButton("##menu_scrollbar", ImVec2(fBarW + 12.0f * fDpi, fTrack));
+						const bool bHot = ImGui::IsItemHovered();
+						const bool bDrag = ImGui::IsItemActive();
+						if (bDrag && fTravel > 0.5f)
+						{
+							const float fMouseT = (ImGui::GetIO().MousePos.y - fTop - fGrab * 0.5f) / fTravel;
+							ImGui::SetScrollY(ImClamp(fMouseT, 0.0f, 1.0f) * fScrollMax);
+						}
+
+						const float fBarY = fTop + fTravel * fT;
+						ImVec4 bar = ui_appear::MenuTheme_Icon(re4t::cfg->nMenuTheme);
+						bar.w = (bHot || bDrag) ? 0.9f : 0.45f;
+						ImGui::GetWindowDrawList()->AddRectFilled(
+							ImVec2(fBarX, fBarY), ImVec2(fBarX + fBarW, fBarY + fGrab),
+							ImGui::GetColorU32(bar), fBarW * 0.5f);
+					}
+				}
+			}
+
 			ImGui::EndChild();
 		}
 
@@ -2640,18 +3216,61 @@ void cfgMenuRender()
 			const float fLen = 12.0f * fDpiGrip;     // 每条臂的长度
 			const float fThick = 1.2f * fDpiGrip;
 
-			const ImVec2 corner(rightBottom.x - fInset, rightBottom.y - fInset);
-			const ImU32 col = ImColor(165, 60, 92, 110);
+			// 面板圆角改变时，把手要连续地跟着走，不能「8px 之前直角、之后才变圆弧」。
+			// 做法：几何参数只由圆角半径决定，圆弧半径允许退化到接近 0。
+			//  · 圆角很小（<= fInset）→ 圆心固定在 (右-fInset, 下-fInset)，弧半径 ~0，
+			//    两条臂正好在这一点交汇，看起来就是原来的 L 包角；
+			//  · 圆角变大 → 圆心跟着面板圆角圆心走，弧半径 = 圆角 - fInset，越来越大。
+			// 中间没有任何跳变，拖滑块时能一路顺下来。
+			const float fEffRound = (fRound > fInset) ? fRound : fInset;
+			const float fArcR = (fEffRound - fInset) > 0.6f * fDpiGrip ? (fEffRound - fInset) : 0.6f * fDpiGrip;
+			const ImVec2 arcCenter(rightBottom.x - fEffRound, rightBottom.y - fEffRound);
+
+			// 弧的两个端点：一个落在「贴右边」的方向上，一个落在「贴下边」的方向上
+			const ImVec2 pRight(arcCenter.x + fArcR, arcCenter.y);
+			const ImVec2 pBottom(arcCenter.x, arcCenter.y + fArcR);
+
+			ImVec4 gripCol = ui_appear::MenuTheme_Icon(re4t::cfg->nMenuTheme);
+			gripCol.w = 110.0f / 255.0f;
+			const ImU32 col = ImGui::GetColorU32(gripCol);
 
 			ImDrawList* dl = ImGui::GetForegroundDrawList();
 
-			// 竖臂（贴右边）
-			dl->AddLine(ImVec2(corner.x, corner.y - fLen), ImVec2(corner.x, corner.y), col, fThick);
-			// 横臂（贴下边）
-			dl->AddLine(ImVec2(corner.x - fLen, corner.y), ImVec2(corner.x, corner.y), col, fThick);
+			// 一整条路径一次描完：竖臂 → 圆弧 → 横臂。
+			// 以前是「两条 AddLine + 一段 PathStroke」分开画，半透明的笔画在弧端重叠，
+			// 那两处就比别处深一截，看着像断开的接缝。合成一条折线后，
+			// 端点是共用的，不再有叠加。
+			dl->PathLineTo(ImVec2(pRight.x, pRight.y - fLen));       // 竖臂上端
+			dl->PathArcTo(arcCenter, fArcR, 0.0f, IM_PI * 0.5f, 24); // 弧（起点默认接在 pRight）
+			dl->PathLineTo(ImVec2(pBottom.x - fLen, pBottom.y));      // 横臂左端
+			dl->PathStroke(col, 0, fThick);
+		}
+
+		// ── 面板描边：放在所有内容之后画，而且画在「前景」层
+		// 描边以前跟着底色画在最前面，而文字阴影是「追加命令」，画得比描边晚，
+		// 贴着边角的字一多就把描边内侧盖掉，看上去像描边框不住背景、边角溢出。
+		// 挪到最后仍然不够——文字阴影是追加到同一条命令队列里的，顺序上还是可能压住线；
+		// 改画到 ForegroundDrawList 之后，任何窗口内的东西都盖不住它，
+		// 0.5/1.5/2.5 这些细线宽配文字阴影时也不会再被染出一条脏边。
+		if (re4t::cfg->bMenuPanelBorder)
+		{
+			const ImVec2 bMin = ImGui::GetWindowPos();
+			const ImVec2 bMax = ImVec2(bMin.x + ImGui::GetWindowWidth(), bMin.y + ImGui::GetWindowHeight());
+			const float fThick = re4t::cfg->fMenuPanelBorderWidth * esHook._cur_monitor_dpi;
+
+			ImVec4 acc = ui_appear::MenuTheme_Accent(re4t::cfg->nMenuTheme);
+			acc.w = 0.85f;
+
+			const float fMargin = fThick + 2.0f;
+			ImDrawList* dl = ImGui::GetForegroundDrawList();
+			dl->PushClipRect(ImVec2(bMin.x - fMargin, bMin.y - fMargin), ImVec2(bMax.x + fMargin, bMax.y + fMargin), false);
+			dl->AddRect(bMin, bMax, ImGui::GetColorU32(acc), fRound, ImDrawFlags_RoundCornersAll, fThick);
+			dl->PopClipRect();
 		}
 
 		ImGui::End();
+
+	ImGui::PopStyleColor(nPushed);
 	}
 }
 

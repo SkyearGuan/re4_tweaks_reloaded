@@ -1,4 +1,4 @@
-﻿#include <algorithm>
+#include <algorithm>
 #include <filesystem>
 #include <iostream>
 #include <mutex>
@@ -122,7 +122,44 @@ void ReadSettingsIni(std::wstring ini_path, setType type)
 		re4t::dxvk::cfg->DXVK_FILTER_DEVICE_NAME = ini.getString("RENDERER", "DXVK_FILTER_DEVICE_NAME", re4t::dxvk::cfg->DXVK_FILTER_DEVICE_NAME);
 
 		// DISPLAY
-		re4t::cfg->fFOVAdditional = ini.getFloat("DISPLAY", "FOVAdditional", re4t::cfg->fFOVAdditional);
+		// 界面外观（Interface 页）
+	re4t::cfg->fMenuBgOpacity = ini.getFloat("DISPLAY", "MenuBgOpacity", re4t::cfg->fMenuBgOpacity);
+	re4t::cfg->fMenuFrameOpacity = ini.getFloat("DISPLAY", "MenuFrameOpacity", re4t::cfg->fMenuFrameOpacity);
+	re4t::cfg->fMenuTextOpacity = ini.getFloat("DISPLAY", "MenuTextOpacity", re4t::cfg->fMenuTextOpacity);
+	re4t::cfg->bMenuTextShadow = ini.getBool("DISPLAY", "MenuTextShadow", re4t::cfg->bMenuTextShadow);
+	re4t::cfg->fMenuTextShadowStrength = ini.getFloat("DISPLAY", "MenuTextShadowStrength", re4t::cfg->fMenuTextShadowStrength);
+	re4t::cfg->bMenuBlur = ini.getBool("DISPLAY", "MenuBlur", re4t::cfg->bMenuBlur);
+	re4t::cfg->nMenuTheme = ini.getInt("DISPLAY", "MenuTheme", re4t::cfg->nMenuTheme);
+	re4t::cfg->fMenuThemeR = ini.getFloat("DISPLAY", "MenuThemeR", re4t::cfg->fMenuThemeR);
+	re4t::cfg->fMenuThemeG = ini.getFloat("DISPLAY", "MenuThemeG", re4t::cfg->fMenuThemeG);
+	re4t::cfg->fMenuThemeB = ini.getFloat("DISPLAY", "MenuThemeB", re4t::cfg->fMenuThemeB);
+	re4t::cfg->bMenuPanelBorder = ini.getBool("DISPLAY", "MenuPanelBorder", re4t::cfg->bMenuPanelBorder);
+	re4t::cfg->fMenuPanelBorderWidth = ini.getFloat("DISPLAY", "MenuPanelBorderWidth", re4t::cfg->fMenuPanelBorderWidth);
+	re4t::cfg->fMenuPanelRounding = ini.getFloat("DISPLAY", "MenuPanelRounding", re4t::cfg->fMenuPanelRounding);
+
+	// 手改 ini 也会被夹回合法区间，免得面板变成"看不见"或"看不清"
+	if (re4t::cfg->fMenuBgOpacity < 0.0f) re4t::cfg->fMenuBgOpacity = 0.0f;
+	if (re4t::cfg->fMenuBgOpacity > 1.0f) re4t::cfg->fMenuBgOpacity = 1.0f;
+	if (re4t::cfg->fMenuFrameOpacity < 0.0f) re4t::cfg->fMenuFrameOpacity = 0.0f;
+	if (re4t::cfg->fMenuFrameOpacity > 1.0f) re4t::cfg->fMenuFrameOpacity = 1.0f;
+	if (re4t::cfg->fMenuTextOpacity < 0.4f) re4t::cfg->fMenuTextOpacity = 0.4f;
+	if (re4t::cfg->fMenuTextOpacity > 1.0f) re4t::cfg->fMenuTextOpacity = 1.0f;
+	if (re4t::cfg->fMenuTextShadowStrength < 0.2f) re4t::cfg->fMenuTextShadowStrength = 0.2f;
+	if (re4t::cfg->fMenuTextShadowStrength > 1.0f) re4t::cfg->fMenuTextShadowStrength = 1.0f;
+	if (re4t::cfg->nMenuTheme < 0) re4t::cfg->nMenuTheme = 0;
+	if (re4t::cfg->nMenuTheme > 7) re4t::cfg->nMenuTheme = 7;
+	if (re4t::cfg->fMenuThemeR < 0.0f) re4t::cfg->fMenuThemeR = 0.0f;
+	if (re4t::cfg->fMenuThemeR > 1.0f) re4t::cfg->fMenuThemeR = 1.0f;
+	if (re4t::cfg->fMenuThemeG < 0.0f) re4t::cfg->fMenuThemeG = 0.0f;
+	if (re4t::cfg->fMenuThemeG > 1.0f) re4t::cfg->fMenuThemeG = 1.0f;
+	if (re4t::cfg->fMenuThemeB < 0.0f) re4t::cfg->fMenuThemeB = 0.0f;
+	if (re4t::cfg->fMenuThemeB > 1.0f) re4t::cfg->fMenuThemeB = 1.0f;
+	if (re4t::cfg->fMenuPanelBorderWidth < 0.5f) re4t::cfg->fMenuPanelBorderWidth = 0.5f;
+	if (re4t::cfg->fMenuPanelBorderWidth > 4.0f) re4t::cfg->fMenuPanelBorderWidth = 4.0f;
+	if (re4t::cfg->fMenuPanelRounding < 0.0f) re4t::cfg->fMenuPanelRounding = 0.0f;
+	if (re4t::cfg->fMenuPanelRounding > 20.0f) re4t::cfg->fMenuPanelRounding = 20.0f;
+
+	re4t::cfg->fFOVAdditional = ini.getFloat("DISPLAY", "FOVAdditional", re4t::cfg->fFOVAdditional);
 		if (re4t::cfg->fFOVAdditional > 0.0f)
 			re4t::cfg->bEnableFOV = true;
 		else
@@ -660,7 +697,20 @@ void re4t_cfg::WriteSettings(bool trainerOnly)
 		ini.setBool("RENDERER", "ShowDeviceInfo", re4t::dxvk::cfg->bShowDeviceInfo);
 
 		// DISPLAY
-		ini.setFloat("DISPLAY", "FOVAdditional", re4t::cfg->fFOVAdditional);
+		ini.setFloat("DISPLAY", "MenuBgOpacity", re4t::cfg->fMenuBgOpacity);
+	ini.setFloat("DISPLAY", "MenuFrameOpacity", re4t::cfg->fMenuFrameOpacity);
+	ini.setFloat("DISPLAY", "MenuTextOpacity", re4t::cfg->fMenuTextOpacity);
+	ini.setBool("DISPLAY", "MenuTextShadow", re4t::cfg->bMenuTextShadow);
+	ini.setFloat("DISPLAY", "MenuTextShadowStrength", re4t::cfg->fMenuTextShadowStrength);
+	ini.setBool("DISPLAY", "MenuBlur", re4t::cfg->bMenuBlur);
+	ini.setInt("DISPLAY", "MenuTheme", re4t::cfg->nMenuTheme);
+		ini.setFloat("DISPLAY", "MenuThemeR", re4t::cfg->fMenuThemeR);
+		ini.setFloat("DISPLAY", "MenuThemeG", re4t::cfg->fMenuThemeG);
+		ini.setFloat("DISPLAY", "MenuThemeB", re4t::cfg->fMenuThemeB);
+	ini.setBool("DISPLAY", "MenuPanelBorder", re4t::cfg->bMenuPanelBorder);
+	ini.setFloat("DISPLAY", "MenuPanelBorderWidth", re4t::cfg->fMenuPanelBorderWidth);
+	ini.setFloat("DISPLAY", "MenuPanelRounding", re4t::cfg->fMenuPanelRounding);
+	ini.setFloat("DISPLAY", "FOVAdditional", re4t::cfg->fFOVAdditional);
 		ini.setBool("DISPLAY", "DisableVsync", re4t::cfg->bDisableVsync);
 
 		ini.setBool("DISPLAY", "UltraWideAspectSupport", re4t::cfg->bUltraWideAspectSupport);

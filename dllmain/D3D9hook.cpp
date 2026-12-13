@@ -2,6 +2,7 @@
 #include "D3D9Hook.h"
 #include <iostream>
 #include <imgui_impl_dx9.h>
+#include "UI_Appearance.h"
 #include "Patches.h"
 #include "Settings.h"
 #include "../dxvk/src/dxvk-cache.hpp"
@@ -310,6 +311,9 @@ HRESULT hook_Direct3DDevice9::Reset(D3DPRESENT_PARAMETERS* pPresentationParamete
 		pPresentationParameters->PresentationInterval = D3DPRESENT_INTERVAL_IMMEDIATE;
 	else
 		pPresentationParameters->PresentationInterval = D3DPRESENT_INTERVAL_ONE;
+
+	// 毛玻璃的纹理在 D3DPOOL_DEFAULT，Reset 之前必须先放掉，否则 Reset 会失败
+	ui_appear::Blur_OnDeviceLost();
 
 	ImGui_ImplDX9_InvalidateDeviceObjects(); // Reset ImGui objects to prevent freezing
 

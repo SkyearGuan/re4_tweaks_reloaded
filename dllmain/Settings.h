@@ -10,6 +10,22 @@ enum MouseTurnTypes
 	TypeB
 };
 
+// 界面外观的出厂默认值。放在这里是为了只有一份：
+// 成员初值、「恢复默认值」按钮、以及两份 ini 都对着同一组数，改一处就全改。
+namespace menu_appearance_default
+{
+	constexpr float fBgOpacity = 0.65f;       // 面板底色不透明度
+	constexpr float fFrameOpacity = 0.70f;    // 控件框不透明度
+	constexpr float fTextOpacity = 1.00f;     // 文字不透明度
+	constexpr bool  bTextShadow = true;       // 文字阴影
+	constexpr float fTextShadowStrength = 0.35f;
+	constexpr bool  bBlur = true;             // 背景毛玻璃
+	constexpr int   nTheme = 1;               // 主题配色：1 = 湛蓝
+	constexpr bool  bPanelBorder = true;      // 面板描边
+	constexpr float fPanelBorderWidth = 1.4f;
+	constexpr float fPanelRounding = 8.5f;
+}
+
 class re4t_cfg
 {
 public:
@@ -30,6 +46,22 @@ public:
 	// Vars
 	//=//=//
 	// DISPLAY
+	// 界面外观（Interface 页）：只影响菜单本身，不碰游戏画面
+	// 默认值统一来自上面那个 menu_appearance_default 命名空间。
+	float fMenuBgOpacity = menu_appearance_default::fBgOpacity;    // 面板底色不透明度 0.0-1.0
+	float fMenuFrameOpacity = menu_appearance_default::fFrameOpacity; // 控件框（输入框/复选框槽/按钮/选中行）不透明度 0.0-1.0
+	float fMenuTextOpacity = menu_appearance_default::fTextOpacity;  // 文字不透明度 0.4-1.0，低于 0.4 会认不清字
+	bool bMenuTextShadow = menu_appearance_default::bTextShadow;   // 文字阴影：面板很透时靠它保住可读性
+	float fMenuTextShadowStrength = menu_appearance_default::fTextShadowStrength; // 阴影浓度 0.2-1.0，越大越黑
+	bool bMenuBlur = menu_appearance_default::bBlur;          // 面板背后的毛玻璃
+	int  nMenuTheme = menu_appearance_default::nTheme;            // 主题配色：0 = 原版深玫瑰，1..6 = 其它预设，7 = 自定义（默认湛蓝）
+	float fMenuThemeR = 0.51f;      // 自定义主题色（0-1），只在 nMenuTheme == 7 时生效
+	float fMenuThemeG = 0.00f;
+	float fMenuThemeB = 0.14f;
+	bool bMenuPanelBorder = menu_appearance_default::bPanelBorder;  // 面板描边开关
+	float fMenuPanelBorderWidth = menu_appearance_default::fPanelBorderWidth; // 描边宽度（dp）0.5-4.0
+	float fMenuPanelRounding = menu_appearance_default::fPanelRounding;    // 面板圆角（dp）0.0-20.0，0 = 直角
+
 	float fFOVAdditional = 0.0f;
 	bool bEnableFOV = false;
 	bool bDisableVsync = false;
