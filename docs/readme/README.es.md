@@ -20,7 +20,7 @@
 
 RE4 Tweaks Reloaded es una continuación independiente de [re4_tweaks](https://github.com/nipkownix/re4_tweaks) de **nipkownix**, partiendo del código de la versión 1.9.1.
 
-Las correcciones y ajustes son los que ya tenía el plugin original; esa lista está más abajo y no se ha reescrito. Lo que añade esta versión es la localización: una interfaz traducida, dibujo de glifos por idioma y entrada de texto que acepta IME.
+Las correcciones y ajustes son los que ya tenía el plugin original; esa lista está más abajo y no se ha reescrito. Lo que añade esta versión es la localización —interfaz traducida, dibujo de glifos por idioma y entrada de texto que acepta IME—, además de una página Acerca de con comprobación de versión y un menú reorganizado para que se lea mejor.
 
 El proyecto no está afiliado a Capcom. No incluye recursos del juego: es un solo `dinput8.dll` que se engancha al juego en tiempo de ejecución.
 
@@ -89,6 +89,8 @@ Requiere la versión de Steam de 2014, compilación `1.0.6` o `1.1.0`, con Windo
 4. Inicia el juego y pulsa **F1** para abrir el menú de configuración.
 
 Todas las opciones también se pueden editar a mano en `dinput8.ini`; el archivo se explica solo.
+
+**Actualizar una instalación existente** — copia solo `dinput8.dll`. Los archivos `dinput8.ini` y `re4_tweaks/language.ini` del zip son los valores por defecto: si los extraes encima, pierdes tus ajustes y el idioma elegido.
 
 **Linux / Proton** — añade esto a las opciones de lanzamiento del juego:
 

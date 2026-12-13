@@ -1,16 +1,17 @@
 # Localization
 
-Everything the player sees in the plugin comes from one of five headers in `dllmain/`:
+Everything the player sees in the plugin comes from one of these headers in `dllmain/`:
 
 | Header | Contents | Edited how |
 | --- | --- | --- |
 | `ImGuiI18n.h` | 654 UI strings: menu labels, option titles, tooltips, console, trainer, flag editor, debug windows | `tools/i18n/data/strings.tsv` + `tools/i18n/generate.ps1` |
 | `ImGuiI18nItems.h` | 275 item and weapon names, 15 category names | edit the arrays in place |
 | `ImGuiI18nGameData.h` | 359 room names, 81 flag descriptions, 12 flag categories | edit the table rows in place |
-| `ImGuiI18nFilter.h` | search aliases: for each filtered option, its title in every language | edit the candidate arrays in place |
+| `ImGuiI18nFilter.h` | hand-written search aliases: extra spellings for each filtered option, used as a fallback | edit the candidate arrays in place |
+| `ImGuiI18nFilterExtra.h` | generated search aliases: the text each filtered row actually draws, in all seven translations | `tools/i18n/data/strings.tsv` + the menu source, via `tools/i18n/gen_filter_extra.ps1` |
 | `ImGuiI18nFonts.h` | font chains and rasterisation scaling per language | edit by hand |
 
-Only the first one has a generator, because it is the only table where a mistake is silent and costly (sorted ids, escaped Unicode, `printf` placeholders). The other four are plain arrays that can be read and edited directly.
+Two of them are generated, and both generators are worth running after any translation change. `ImGuiI18n.h` has one because a mistake there is silent and costly (sorted ids, escaped Unicode, `printf` placeholders). `ImGuiI18nFilterExtra.h` has one because it is derived from the source and would be wrong within a day if anybody maintained it by hand. The other three are plain arrays that can be read and edited directly.
 
 ## How a lookup works
 
@@ -30,6 +31,16 @@ column 2 = 日本語       column 5 = Français
 If the key is missing, or the current language is English, the original string is returned unchanged. That is why a partially translated table degrades into English instead of showing blank labels. It also means a typo in the key silently does nothing, so always copy the exact string out of the source.
 
 Strings are stored as UTF-8 **octal escapes** (`"\346\227\245"` for 日). The generated header stays pure ASCII, so no code page or editor setting can corrupt it, and the project keeps compiling on machines with a non-UTF-8 locale. `generate.ps1` does the escaping; never type escapes by hand.
+
+## How a search box matches
+
+Every filtered option calls `ImGuiI18n_FilterMatch(szKey, filter)` once per frame, and the key it passes is the name used in the code, not necessarily the text on screen. The check runs in this order:
+
+1. **What the row is drawing right now.** `TrPlain(szKey)`, and every `Tr` / `TrPlain` / `ImGui_Desc*` string inside that option's block. This exists because a row's label often comes from a different key than the filter key — `FixWaterScaling` draws `ImproveWater`, so a hand-written list of candidates for `FixWaterScaling` used to miss the words the user could actually see.
+2. **The hand-written candidates** in `ImGuiI18nFilter.h`, kept as a fallback for spellings nobody would think of.
+3. **The generated candidates** in `ImGuiI18nFilterExtra.h`, which carry the whole `strings.tsv` row for the option in all seven translations.
+
+Matching is substring based, so `Water`, `水面` and `물` all reach the same row. If you add, rename or retranslate an option, re-run both generators: an alias that matches nothing fails silently, it does not warn.
 
 ## Editing a UI string
 
@@ -97,7 +108,7 @@ The enumerator order in `I18N_LANG_*` is both the dropdown order and the column 
 3. Add a font chain and a raster scale in `ImGuiI18nFonts.h`, and map the new slot to `I18N_FONT_SLOT_*`.
 4. Add the language name to `kI18nLanguageNames` (it is generated from the template, so edit it there).
 5. Translate the columns in `ImGuiI18nItems.h`, `ImGuiI18nGameData.h` and `ImGuiI18nFilter.h`, or leave them empty to fall back to English.
-6. Run the generator, build, and check the dropdown. A language whose font chain cannot be resolved on the test machine is hidden from the list at runtime.
+6. Run both generators (`generate.ps1`, then `gen_filter_extra.ps1`), build, and check the dropdown. A language whose font chain cannot be resolved on the test machine is hidden from the list at runtime.
 
 Untranslated cells fall back to English rather than to another language, so a half-finished language is usable.
 

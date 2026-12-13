@@ -13,11 +13,11 @@
 A summary — the full list is in [CHANGELOG.md](CHANGELOG.md):
 
 1. Added a localization layer (`dllmain/ImGuiI18n*.h`) covering the entire interface in eight languages, with per-language font atlases built from system fonts.
-2. Translated item names, categories, costumes, difficulties, room names, flag categories and flag descriptions for Simplified Chinese, Traditional Chinese and Japanese.
+2. Translated item names, categories, costumes, difficulties, room names, flag categories and flag descriptions for Simplified Chinese, Traditional Chinese, Japanese and Korean.
 3. Extended the search boxes so they match translated strings as well as the English originals.
 4. Rewrote the text input path to accept IME input on an ANSI window.
-5. Removed the online update checker and every network request it performed.
-6. Changed the version number to 2.0.0 and reorganized the build tree (vendored third-party libraries, `tools/i18n/` translation pipeline).
+5. Replaced the background update checker with one that runs only when it is asked to, from the About page. Nothing contacts the network at startup.
+6. Added an About page (version, credits, update check, issue tracker), and rebuilt the menu layout: page headings, bold labels, dimmed descriptions, a fixed content width that never shifts when a scrollbar appears.\n7. Changed the version number to 2.1.0 and reorganized the build tree (vendored third-party libraries, `tools/i18n/` translation pipeline).
 
 ## Translations
 

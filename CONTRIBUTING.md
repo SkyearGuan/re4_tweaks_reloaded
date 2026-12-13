@@ -6,7 +6,7 @@ Thanks for taking the time to help. Bug reports, translations and patches are al
 
 Open an issue and include:
 
-- The version shown in the menu title (`re4_tweaks vX.Y.Z`).
+- The version, which is under the menu title and again on the About page (`RE4 Tweaks Reloaded`, version on the line below).
 - Your interface language, Windows version and whether the game is the Steam release.
 - What you expected and what happened instead.
 - A screenshot if the problem is visual.
@@ -18,14 +18,17 @@ Before reporting a crash, check the [RE4HD known issues page](https://www.re4hd.
 
 All UI strings live in one file: [`tools/i18n/data/strings.tsv`](tools/i18n/data/strings.tsv).
 
-1. Edit the column for your language. Columns are `id`, `en`, `zh-CN`, `zh-TW`, `ja`, `es`, `fr`, `de`, separated by tab characters.
+1. Edit the column for your language. Columns are `id`, `en`, `zh-CN`, `zh-TW`, `ja`, `ko`, `es`, `fr`, `de`, separated by tab characters.
 2. Keep every `%s`, `%d` and `%%` exactly as it is in the English column; the generator refuses to build otherwise.
 3. Do not append anything to a translation — widget identifiers are added automatically.
-4. Regenerate the header and commit both files:
+4. Regenerate the headers and commit them along with the TSV:
 
 ```powershell
 pwsh -File tools/i18n/generate.ps1
+pwsh -File tools/i18n/gen_filter_extra.ps1
 ```
+
+The second one rebuilds the search aliases from the strings each option actually draws, so a retranslated line stays findable by typing what you now see on screen. Run it even when you only touched one cell; it is fast and it fails loudly rather than shipping a dead alias.
 
 5. Build and check the menu in the game, then open a pull request.
 
