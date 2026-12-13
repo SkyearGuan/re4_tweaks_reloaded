@@ -36,6 +36,7 @@ Adds Korean, an About page and a working update check, and rebuilds the menu's v
 ### Fixed
 
 - Option descriptions fell back to English as soon as the language was switched: the helper introduced for the dimmed style skipped the translation lookup.
+- The flag editor's category note stayed bright white while every other description had gone grey; it now uses the same helper.
 - The trainer page sat a few pixels to the right of every other tab and its content ended short of the scrollbar. Its nested window added a second layer of padding and subtracted a second scrollbar; it now carries no horizontal padding and inherits the page width, so all pages line up.
 - Switching trainer sub-tabs still nudged the content sideways. A sub-tab that fits on one screen stopped drawing the vertical scrollbar, which widened the content region by one scrollbar width, and everything measured from that width jumped. The trainer's inner window now keeps the scrollbar column reserved, and every table inside the trainer is sized from the page width rather than from the available width.
 - The clear button beside the search box looked glued to the field and was clipped at the panel edge: it was laid out after the input, so a full-width input pushed it outside, and the zero gap made the two corner radii overlap. It is now positioned from the right edge first, with a normal gap between the two.

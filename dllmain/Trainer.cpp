@@ -2569,8 +2569,9 @@ void Trainer_RenderUI(int columnCount)
 		else if (flagCategoryIdx == CategoryInfoIdx::ROOM)
 			helpText = "ROOM: temporary flags set by the current room to keep track of the current state, will be reset on room load.";
 
+		// 分类说明也走统一的说明文字样式（0.62 灰），别在修改器里单独留一片纯白
 		if (helpText)
-			ImGui::TextWrapped(helpText);
+			ImGui_DescWrapped(helpText);
 
 		ImGui::PushStyleVar(ImGuiStyleVar_CellPadding, ImVec2(5.0f, 5.0f));
 		if (ImGui::BeginTable("##flags", columns, ImGuiTableFlags_ScrollY, ImVec2(ImGui_PageWidth(), 0)))
