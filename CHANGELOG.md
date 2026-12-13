@@ -24,7 +24,8 @@ Adds Korean, an About page and a working update check, and rebuilds the menu's v
 - The language dropdown is inset from the left edge of the panel.
 - Every settings page — and every nested window inside a page, such as the trainer and its sub-tabs — now lays itself out against one content width derived from the panel size, never from the scrollbar state. A page that fits without a scrollbar reserves exactly the space the scrollbar would take, so switching tabs no longer moves the content sideways, not even for a single frame.
 - Search boxes and the language dropdown carry 8 dp of inner padding, so the text no longer touches the frame.
-- The search box at the top of the menu is 240 dp wide and its clear button is attached to it flush, with matching corner radius, so the two read as one control. Placement is measured against the content region, which keeps the button clear of the scrollbar instead of being clipped by it. The unsaved-changes and restart notices moved to their own line instead of sharing the row.
+- Option descriptions are dimmed a further step (a `0.62` grey) so heading, option name and description read as three levels rather than a flat white block. The trainer page now draws its descriptions with the same helper as every other page.
+- The search box at the top of the menu is 200 dp wide and its clear button is a separate square to its right, both measured against the content region so neither can be pushed past the panel edge. The unsaved-changes and restart notices moved to their own line instead of sharing the row.
 
 ### Removed
 
@@ -33,6 +34,8 @@ Adds Korean, an About page and a working update check, and rebuilds the menu's v
 ### Fixed
 
 - Option descriptions fell back to English as soon as the language was switched: the helper introduced for the dimmed style skipped the translation lookup.
+- The trainer page sat a few pixels to the right of every other tab and its content ended short of the scrollbar. Its nested window added a second layer of padding and subtracted a second scrollbar; it now carries no horizontal padding and inherits the page width, so all pages line up.
+- The clear button beside the search box looked glued to the field and was clipped at the panel edge: it was laid out after the input, so a full-width input pushed it outside, and the zero gap made the two corner radii overlap. It is now positioned from the right edge first, with a normal gap between the two.
 - The update check always reported a connection failure. `releases/latest` answers with a `302` and WinHTTP followed it silently, so the tag was never parsed.
 - The Japanese `About` label was long enough to overflow its button (`このプラグインについて`, now `概要`).
 - Long translated tab labels were clipped mid-word; they now shrink to fit the button instead.

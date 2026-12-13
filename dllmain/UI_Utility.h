@@ -44,8 +44,13 @@ struct ImGuiTextFilterCustom : public ImGuiTextFilter {
 
 extern ImGuiTextFilterCustom OptionsFilter; // UI_Utility.cpp
 
+// 说明文字统一颜色：比正文暗一档的灰。所有页面（含修改器）共用这一个值，
+// 否则某一页忘了设就会突然冒出一片纯白，层级就断了。
+ImVec4 ImGui_DescColor();
 // 说明文字：比选项名淡一档的浅灰，保持可读的同时拉开层次
 void ImGui_DescWrapped(const char* text);
+// 说明性项目符号：符号和文字都用说明色，避免白色圆点配灰字
+void ImGui_DescBulletText(const char* text);
 
 // 页面统一内容宽度。
 // 按窗口宽度算（而不是「可用宽度 + 有没有滚动条」）时，宽度只跟面板尺寸有关，

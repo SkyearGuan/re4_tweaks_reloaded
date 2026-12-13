@@ -107,13 +107,11 @@ void ImGui_SyncPageContentWidth()
 
 void ImGui_SyncPageContentWidthForChild()
 {
-	const ImGuiStyle& style = ImGui::GetStyle();
-
-	// 嵌套子窗口不能看自己的滚动条状态：外层滚动条出现/消失的瞬间，
-	// 子窗口的宽度会先变一帧，照它算出来的页面宽度就会跟着跳。
-	// 这里从父级页面宽度往下推，只扣掉子窗口自己的左右内边距和一条滚动条。
+	// 调用方（修改器页）在 BeginChild 时把左右内边距压成了 0，所以子窗口的
+	// 可用宽度本身就已经等于父级页面宽度。这里直接沿用，不再二次扣内边距：
+	// 多扣一层会让这一页比别的页窄一截、左边缘还会多缩进一段。
 	const float fAvail = ImGui::GetContentRegionAvail().x;
-	float fW = ImGui_PageWidth() - style.WindowPadding.x * 2.0f - style.ScrollbarSize;
+	float fW = ImGui_PageWidth();
 
 	if (fW < 1.0f || fW > fAvail)
 		fW = fAvail;
@@ -122,14 +120,36 @@ void ImGui_SyncPageContentWidthForChild()
 }
 
 std::vector<float> columnLastY;
+
+ImVec4 ImGui_DescColor()
+{
+	// 正文是接近纯白（1.0），说明文字压到 0.62 左右，
+	// 层级才看得出来；再暗就会和分隔线、禁用状态混在一起。
+	return ImVec4(0.62f, 0.62f, 0.66f, 1.0f);
+}
+
 void ImGui_DescWrapped(const char* text)
 {
 	if (text == nullptr)
 		return;
 
-	ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(0.80f, 0.80f, 0.82f, 1.0f));
+	ImGui::PushStyleColor(ImGuiCol_Text, ImGui_DescColor());
 	ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + ImGui_PageWidthAvail());
 	ImGui::TextUnformatted(TrPlain(text));   // 传进来的是英文原文，这里统一查表翻译
+	ImGui::PopTextWrapPos();
+	ImGui::PopStyleColor();
+}
+
+void ImGui_DescBulletText(const char* text)
+{
+	if (text == nullptr)
+		return;
+
+	ImGui::PushStyleColor(ImGuiCol_Text, ImGui_DescColor());
+	ImGui::Bullet();
+	ImGui::SameLine();
+	ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + ImGui_PageWidthAvail());
+	ImGui::TextUnformatted(TrPlain(text));
 	ImGui::PopTextWrapPos();
 	ImGui::PopStyleColor();
 }

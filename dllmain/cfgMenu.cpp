@@ -353,7 +353,7 @@ static void About_RenderUI()
 	ImGui::Dummy(ImVec2(0, fSmallGap));
 	ImGui::SetCursorPosX(fIndent);
 	ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + ImGui_PageWidth() - 12 * dpi);
-	ImGui::TextWrapped(TrPlain("An independent continuation of re4_tweaks 1.9.1, with a localized interface for the UHD port of Resident Evil 4."));
+	ImGui_DescWrapped("An independent continuation of re4_tweaks 1.9.1, with a localized interface for the UHD port of Resident Evil 4.");
 	ImGui::PopTextWrapPos();
 
 	ImGui::Dummy(ImVec2(0, fGap));
@@ -382,7 +382,7 @@ static void About_RenderUI()
 	ImGui::Dummy(ImVec2(0, fGap));
 	ImGui::SetCursorPosX(fIndent);
 	ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + ImGui_PageWidth() - 12 * dpi);
-	ImGui::TextWrapped(TrPlain("Released under the zlib license. Original work by nipkow (nipkownix); most of the fixes were researched by emoose and others."));
+	ImGui_DescWrapped("Released under the zlib license. Original work by nipkow (nipkownix); most of the fixes were researched by emoose and others.");
 	ImGui::PopTextWrapPos();
 
 	ImGui::Dummy(ImVec2(0, fSmallGap));
@@ -703,46 +703,53 @@ void cfgMenuRender()
 			// 复选框右边界（转成窗口内坐标），搜索框不会压到它上面
 			const float fLeftLimit = ImGui::GetItemRectMax().x - ImGui::GetWindowPos().x + 20.0f * fDpiTop;
 
-			// ── 搜索框 + 清空按钮做成一个连在一起的控件，贴在顶栏右端
+			// ── 搜索框 + 清空按钮：贴在顶栏右端，中间留一个正常间距。
+			// 之前两者零间隙贴着，两个 5dp 圆角互相压住，右边那颗按钮看着像被切掉一块；
+			// 而且清空按钮是顺着输入框往后排的，输入框一旦吃满宽度就被挤到窗口外面。
+			// 现在改成先按右边界反推按钮位置、再画输入框，两边都不会越界。
 			{
-				// 右边界用「内容区」来算，已经扣掉了内边距和滚动条，
-				// 直接拿窗口宽度减内边距会把按钮算到滚动条上面去，看起来像被切掉一截。
-				const float fRight = ImGui::GetWindowContentRegionMax().x - 10.0f * fDpiTop;
+				// 右边界取「内容区」再减一条滚动条，和下面各页表格的右边缘对齐
+				const float fRight = ImGui::GetWindowContentRegionMax().x - styleTop.ScrollbarSize;
+				const float fGap = styleTop.ItemSpacing.x;
 				const float fClearW = fRowH;
 
-				float fSearchW = 240.0f * fDpiTop;
-				float fBlockW = fSearchW + fClearW;
+				float fSearchW = 200.0f * fDpiTop;
+				float fBlockW = fSearchW + fGap + fClearW;
 
 				// 窗口太窄时整体压缩，保证复选框不被压住
 				if (fRight - fBlockW < fLeftLimit)
 				{
 					fBlockW = fRight - fLeftLimit;
-					fSearchW = fBlockW - fClearW;
+					fSearchW = fBlockW - fGap - fClearW;
 					if (fSearchW < 110.0f * fDpiTop)
 						fSearchW = 110.0f * fDpiTop;
-					fBlockW = fSearchW + fClearW;
+					fBlockW = fSearchW + fGap + fClearW;
 				}
 
+				const float fBlockX = fRight - fBlockW;
+
+				// 清空按钮：和输入框同高同圆角，但独立成一颗，用输入框那套底色，
+				// 不抢眼，也不会和输入框糊成一片
 				ImGui::SameLine();
-				ImGui::SetCursorPos(ImVec2(fRight - fBlockW, fRowTopY));
+				ImGui::SetCursorPos(ImVec2(fBlockX + fSearchW + fGap, fRowTopY));
+
+				ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.20f, 0.22f, 0.27f, 1.00f));
+				ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(0.44f, 0.13f, 0.23f, 1.00f));
+				ImGui::PushStyleColor(ImGuiCol_ButtonActive, ImVec4(0.74f, 0.05f, 0.13f, 1.00f));
+				ImGui::PushStyleColor(ImGuiCol_Text, ImGui_DescColor());   // 图标用说明文字的灰，别亮过输入内容
+				if (ImGui::Button(ICON_FA_BACKSPACE, ImVec2(fClearW, fRowH)))
+					OptionsFilter.Clear();
+				ImGui::PopStyleColor(4);
+
+				if (ImGui::IsItemHovered())
+					ImGui::SetTooltip(TrPlain("Clear"));
+
+				ImGui::SetCursorPos(ImVec2(fBlockX, fRowTopY));
 
 				ImGui::PushID("#optionsfilter");
 				const std::string searchLabel = TrPlain("Search");
 				OptionsFilter.Draw2(searchLabel.c_str(), fSearchW);
 				ImGui::PopID();
-
-				// 清空按钮：与输入框同高、紧贴，中间不留缝，
-				// 两者圆角一致，看起来是同一个控件右边的清除区。
-				ImGui::SameLine(0.0f, 0.0f);
-				ImGui::SetCursorPosY(fRowTopY);
-				ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.51f, 0.00f, 0.14f, 0.35f));
-				ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(0.51f, 0.00f, 0.14f, 0.70f));
-				ImGui::PushStyleColor(ImGuiCol_ButtonActive, ImVec4(0.51f, 0.00f, 0.14f, 0.90f));
-				if (ImGui::Button(ICON_FA_BACKSPACE, ImVec2(fClearW, fRowH)))
-					OptionsFilter.Clear();
-				ImGui::PopStyleColor(3);
-				if (ImGui::IsItemHovered())
-					ImGui::SetTooltip(TrPlain("Clear"));
 			}
 
 			// ── 顶栏第二行：未保存 / 需要重启的提示，单独一行，不再和搜索框抢位置
@@ -1416,10 +1423,10 @@ void cfgMenuRender()
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 						ImGui_DescWrapped("Provides a small set of camera tweaks:");
 
-						ImGui::Bullet(); ImGui::SameLine(); ImGui_DescWrapped("Aim weapons in the direction the camera is pointing to");
-						ImGui::Bullet(); ImGui::SameLine(); ImGui_DescWrapped("Stop camera from being randomly reset");
-						ImGui::Bullet(); ImGui::SameLine(); ImGui_DescWrapped("Allow full 360 degree movement");
-						ImGui::Bullet(); ImGui::SameLine(); ImGui_DescWrapped("Smoother and more responsive movement");
+						ImGui_DescBulletText("Aim weapons in the direction the camera is pointing to");
+						ImGui_DescBulletText("Stop camera from being randomly reset");
+						ImGui_DescBulletText("Allow full 360 degree movement");
+						ImGui_DescBulletText("Smoother and more responsive movement");
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
@@ -1998,10 +2005,10 @@ void cfgMenuRender()
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 						ImGui_DescWrapped("Changes how Leon's Chicago Typewriter works:");
-						ImGui::Bullet(); ImGui::SameLine(); ImGui_DescWrapped("Chicago Typewriter ammo can now drop from dead enemies if the weapon is in the player's inventory.");
-						ImGui::Bullet(); ImGui::SameLine(); ImGui_DescWrapped("No longer has unlimited ammo by default. Now, unlimited ammo is part of it's exclusive upgrade.");
-						ImGui::Bullet(); ImGui::SameLine(); ImGui_DescWrapped("Fire power greatly reduced. When fully upgraded, it reaches it's vanilla fire power (10).");
-						ImGui::Bullet(); ImGui::SameLine(); ImGui_DescWrapped("Upgrades for it are now available in the Merchant, and all levels should be already unlocked by default.");
+						ImGui_DescBulletText("Chicago Typewriter ammo can now drop from dead enemies if the weapon is in the player's inventory.");
+						ImGui_DescBulletText("No longer has unlimited ammo by default. Now, unlimited ammo is part of it's exclusive upgrade.");
+						ImGui_DescBulletText("Fire power greatly reduced. When fully upgraded, it reaches it's vanilla fire power (10).");
+						ImGui_DescBulletText("Upgrades for it are now available in the Merchant, and all levels should be already unlocked by default.");
 					}
 
 					// FixDitmanGlitch
@@ -2134,7 +2141,7 @@ void cfgMenuRender()
 						ImGui_DescWrapped("Supported demo videos:");
 						ImGui::BulletText(TrPlain("demo0_gc.sfd"));
 						ImGui::BulletText(TrPlain("demo1_gc.sfd"));
-						ImGui::Bullet(); ImGui::SameLine(); ImGui_DescWrapped("demo0.sfd/demo0eng.sfd (included in the vanilla game, and also present in the Wii version as \"demo2.sfd\")");
+						ImGui_DescBulletText("demo0.sfd/demo0eng.sfd (included in the vanilla game, and also present in the Wii version as \"demo2.sfd\")");
 					}
 
 					// RestoreAnalogTitleScroll

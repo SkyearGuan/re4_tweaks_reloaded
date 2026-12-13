@@ -1652,10 +1652,18 @@ void Trainer_RenderUI(int columnCount)
 
 	ImGui::Dummy(ImVec2(0.0f, 12.0f));
 
+	// 修改器页的内容装在配置菜单里再嵌一层的子窗口里。这一层如果把自己那份
+	// WindowPadding 也算进去，内容就会比别的标签页整体右移一段、右边又短一截，
+	// 切到这一页时看着整页像被挪了一下。所以这里把左右内边距压成 0，
+	// 页面宽度直接沿用父级的，四边就和其它页对齐了。
+	ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(0.0f, ImGui::GetStyle().WindowPadding.y));
 	ImGui::BeginChild("right side", ImVec2(0, 0));
+	ImGui::PopStyleVar();
 
-	// 修改器页是配置菜单里再嵌一层的子窗口，宽度从父级页面宽度往下推
-	// （不能看这一层自己的滚动条状态，否则切页瞬间会跳一帧）。
+	// 改完宽度要还回去，否则同一帧后面再用父级宽度的东西会跟着变窄
+	const float fParentPageWidth = ImGui_PageWidth();
+
+	// 宽度沿用父级页面宽度（这一层自己的滚动条状态不看，否则切页瞬间会跳一帧）。
 	ImGui_SyncPageContentWidthForChild();
 
 	if (CurTrainerTab == TrainerTab::Patches)
@@ -1767,7 +1775,7 @@ void Trainer_RenderUI(int columnCount)
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-				ImGui::TextWrapped(TrPlain("Prevents taking damage/hits & automatically skips grabs."));
+				ImGui_DescWrapped("Prevents taking damage/hits & automatically skips grabs.");
 			}
 
 			// Weak Enemies
@@ -1783,7 +1791,7 @@ void Trainer_RenderUI(int columnCount)
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-				ImGui::TextWrapped(TrPlain("Makes most enemies die in 1 hit."));
+				ImGui_DescWrapped("Makes most enemies die in 1 hit.");
 			}
 
 			// Notarget
@@ -1799,7 +1807,7 @@ void Trainer_RenderUI(int columnCount)
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-				ImGui::TextWrapped(TrPlain("Prevents enemies from targeting player character, unless player attacks them. (only for enemies using Em10 right now)"));
+				ImGui_DescWrapped("Prevents enemies from targeting player character, unless player attacks them. (only for enemies using Em10 right now)");
 			}
 
 			// Inf Ammo
@@ -1815,7 +1823,7 @@ void Trainer_RenderUI(int columnCount)
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-				ImGui::TextWrapped(TrPlain("Prevents game from removing bullets after firing."));
+				ImGui_DescWrapped("Prevents game from removing bullets after firing.");
 			}
 
 			// Numpad Movement
@@ -1831,20 +1839,20 @@ void Trainer_RenderUI(int columnCount)
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-				ImGui::TextWrapped(TrPlain("Disables collision (no-clip)."));
+				ImGui_DescWrapped("Disables collision (no-clip).");
 
 				ImGui::Spacing();
 
 				ImGui::BeginDisabled(!DisablePlayerCollision);
 				if (ImGui::Checkbox(Tr("Numpad Movement"), &re4t::cfg->bTrainerUseNumpadMovement))
 					re4t::cfg->HasUnsavedChanges = true;
-				ImGui::TextWrapped(TrPlain("Allows noclip movement via numpad."));
+				ImGui_DescWrapped("Allows noclip movement via numpad.");
 
 				ImGui::Spacing();
 
 				if (ImGui::Checkbox(Tr("Use Mouse Wheel"), &re4t::cfg->bTrainerUseMouseWheelUpDown))
 					re4t::cfg->HasUnsavedChanges = true;
-				ImGui::TextWrapped(TrPlain("Allows using the mouse wheel to go up and down."));
+				ImGui_DescWrapped("Allows using the mouse wheel to go up and down.");
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
@@ -1874,24 +1882,24 @@ void Trainer_RenderUI(int columnCount)
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-				ImGui::TextWrapped(TrPlain("Allows flying around with the camera. Controller and Keybard/Mouse are supported."));
+				ImGui_DescWrapped("Allows flying around with the camera. Controller and Keybard/Mouse are supported.");
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-				ImGui::TextWrapped(TrPlain("Controls:"));
+				ImGui_DescWrapped("Controls:");
 
 				ImGui::Spacing();
-				ImGui::TextWrapped(TrPlain("Keyboard/Mouse:"));
-				ImGui::Bullet(); ImGui::SameLine(); ImGui::TextWrapped(TrPlain("Movement keys (WASD): Move forwards/backwards/sideways"));
-				ImGui::Bullet(); ImGui::SameLine(); ImGui::TextWrapped(TrPlain("Mouse movement: Rotate camera"));
-				ImGui::Bullet(); ImGui::SameLine(); ImGui::TextWrapped(TrPlain("Mouse wheel: Move up/down"));
-				ImGui::Bullet(); ImGui::SameLine(); ImGui::TextWrapped(TrPlain("Run key: Speedup movement"));
+				ImGui_DescWrapped("Keyboard/Mouse:");
+				ImGui_DescBulletText("Movement keys (WASD): Move forwards/backwards/sideways");
+				ImGui_DescBulletText("Mouse movement: Rotate camera");
+				ImGui_DescBulletText("Mouse wheel: Move up/down");
+				ImGui_DescBulletText("Run key: Speedup movement");
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-				ImGui::TextWrapped(TrPlain("Controller:"));
-				ImGui::Bullet(); ImGui::SameLine(); ImGui::TextWrapped(TrPlain("Left analog stick: Move forwards/backwards/sideways"));
-				ImGui::Bullet(); ImGui::SameLine(); ImGui::TextWrapped(TrPlain("Right analog stick: Rotate camera"));
-				ImGui::Bullet(); ImGui::SameLine(); ImGui::TextWrapped(TrPlain("\"Aim Weapon\" and \"Aim Knife\" keys: Move up/down"));
-				ImGui::Bullet(); ImGui::SameLine(); ImGui::TextWrapped(TrPlain("Run key: Speedup movement"));
+				ImGui_DescWrapped("Controller:");
+				ImGui_DescBulletText("Left analog stick: Move forwards/backwards/sideways");
+				ImGui_DescBulletText("Right analog stick: Rotate camera");
+				ImGui_DescBulletText("\"Aim Weapon\" and \"Aim Knife\" keys: Move up/down");
+				ImGui_DescBulletText("Run key: Speedup movement");
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
@@ -1930,8 +1938,8 @@ void Trainer_RenderUI(int columnCount)
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-				ImGui::TextWrapped(TrPlain("Make it so enemies don't spawn."));
-				ImGui::TextWrapped(TrPlain("May cause crashes during events/cutscenes that expect enemies to be present! Use with caution!"));
+				ImGui_DescWrapped("Make it so enemies don't spawn.");
+				ImGui_DescWrapped("May cause crashes during events/cutscenes that expect enemies to be present! Use with caution!");
 			}
 
 			// Dead bodies never disappear
@@ -1946,7 +1954,7 @@ void Trainer_RenderUI(int columnCount)
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-				ImGui::TextWrapped(TrPlain("Make it so enemies never disappear/despawn when killed."));
+				ImGui_DescWrapped("Make it so enemies never disappear/despawn when killed.");
 			}
 
 			// AllowEnterDoorsWithoutAsh
@@ -1961,7 +1969,7 @@ void Trainer_RenderUI(int columnCount)
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-				ImGui::TextWrapped(TrPlain("Allows the player to go through doors even if Ashley is far away."));
+				ImGui_DescWrapped("Allows the player to go through doors even if Ashley is far away.");
 			}
 
 			// EnableDebugTrg
@@ -1976,13 +1984,13 @@ void Trainer_RenderUI(int columnCount)
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-				ImGui::TextWrapped(TrPlain("Reimplements the games DebugTrg function, usually allowing certain sections of rooms/events to be skipped."));
-				ImGui::TextWrapped(TrPlain("Can be triggered by pressing LB + X + B together on controller, a hotkey can also be bound in the hotkeys page."));
+				ImGui_DescWrapped("Reimplements the games DebugTrg function, usually allowing certain sections of rooms/events to be skipped.");
+				ImGui_DescWrapped("Can be triggered by pressing LB + X + B together on controller, a hotkey can also be bound in the hotkeys page.");
 
 				ImGui::BeginDisabled(!re4t::cfg->bTrainerEnableDebugTrg);
 				if (ImGui::Checkbox(Tr("Show DebugTrg hint on screen"), &re4t::cfg->bTrainerShowDebugTrgHintText))
 					re4t::cfg->HasUnsavedChanges = true;
-				ImGui::TextWrapped(TrPlain("Will display \"DebugTrg available!\" text on top-left whenever DebugTrg is being actively checked by the game."));
+				ImGui_DescWrapped("Will display \"DebugTrg available!\" text on top-left whenever DebugTrg is being actively checked by the game.");
 				ImGui::EndDisabled();
 			}
 
@@ -2007,8 +2015,8 @@ void Trainer_RenderUI(int columnCount)
 				ImGui_ItemSeparator();
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-				ImGui::TextWrapped(TrPlain("Allows overriding the costumes, making it possible to combine Normal/Special 1/Special 2 costumes."));
-				ImGui::TextWrapped(TrPlain("May cause weird visuals in cutscenes."));
+				ImGui_DescWrapped("Allows overriding the costumes, making it possible to combine Normal/Special 1/Special 2 costumes.");
+				ImGui_DescWrapped("May cause weird visuals in cutscenes.");
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
@@ -2064,7 +2072,7 @@ void Trainer_RenderUI(int columnCount)
 				ImGui_ItemSeparator();
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
-				ImGui::TextWrapped(TrPlain("Overrides the game's difficulty when starting a new game (Main game & Separate Ways), starting an Assignment Ada playthrough, or starting a The Mercenaries run."));
+				ImGui_DescWrapped("Overrides the game's difficulty when starting a new game (Main game & Separate Ways), starting an Assignment Ada playthrough, or starting a The Mercenaries run.");
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
@@ -2099,8 +2107,8 @@ void Trainer_RenderUI(int columnCount)
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-				ImGui::TextWrapped(TrPlain("Allows overriding player speed value."));
-				ImGui::TextWrapped(TrPlain("Ctrl+Click to input a custom value."));
+				ImGui_DescWrapped("Allows overriding player speed value.");
+				ImGui_DescWrapped("Ctrl+Click to input a custom value.");
 
 				ImGui::Spacing();
 
@@ -2127,8 +2135,8 @@ void Trainer_RenderUI(int columnCount)
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-				ImGui::TextWrapped(TrPlain("Allows overriding the game's \"dynamic\" difficulty level."));
-				ImGui::TextWrapped(TrPlain("(Affects enemy health, damage, speed, and aggression)"));
+				ImGui_DescWrapped("Allows overriding the game's \"dynamic\" difficulty level.");
+				ImGui_DescWrapped("(Affects enemy health, damage, speed, and aggression)");
 
 				ImGui::Spacing();
 				re4t::cfg->iTrainerDynamicDifficultyLevel = GlobalPtr()->dynamicDifficultyLevel_4F98;
@@ -2172,12 +2180,12 @@ void Trainer_RenderUI(int columnCount)
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-				ImGui::TextWrapped(TrPlain("Allows overriding the HP of enemies."));
+				ImGui_DescWrapped("Allows overriding the HP of enemies.");
 
 				ImGui::BeginDisabled(!re4t::cfg->bTrainerEnemyHPMultiplier || re4t::cfg->bTrainerRandomHPMultiplier);
 
-				ImGui::TextWrapped(TrPlain("The new HP will be whatever their original HP was, multiplied by the value set here."));
-				ImGui::TextWrapped(TrPlain("Ctrl+Click to input a custom value."));
+				ImGui_DescWrapped("The new HP will be whatever their original HP was, multiplied by the value set here.");
+				ImGui_DescWrapped("Ctrl+Click to input a custom value.");
 
 				ImGui::Spacing();
 
@@ -2197,9 +2205,9 @@ void Trainer_RenderUI(int columnCount)
 				re4t::cfg->HasUnsavedChanges |= ImGui::Checkbox(Tr("Use random HP multiplier"), &re4t::cfg->bTrainerRandomHPMultiplier);
 				ImGui::EndDisabled();
 				ImGui::BeginDisabled(!re4t::cfg->bTrainerEnemyHPMultiplier || !re4t::cfg->bTrainerRandomHPMultiplier);
-				ImGui::TextWrapped(TrPlain("Randomly pick the HP multiplier of each enemy."));
-				ImGui::TextWrapped(TrPlain("You can also set the minimum and maximum values that can be generated."));
-				ImGui::TextWrapped(TrPlain("Ctrl+Click to input a custom value."));
+				ImGui_DescWrapped("Randomly pick the HP multiplier of each enemy.");
+				ImGui_DescWrapped("You can also set the minimum and maximum values that can be generated.");
+				ImGui_DescWrapped("Ctrl+Click to input a custom value.");
 
 				ImGui::Spacing();
 
@@ -2237,9 +2245,9 @@ void Trainer_RenderUI(int columnCount)
 
 			//ImGui_BeginBackground();
 			ImGui::BeginGroup();
-			ImGui::TextWrapped(TrPlain("Key combinations for trainer-related toggles."));
-			ImGui::TextWrapped(TrPlain("Most keys can be combined (requiring multiple to be pressed at the same time). To combine, hold one key and press another at the same time."));
-			ImGui::TextWrapped(TrPlain("(Press \"Save\" for changes to take effect.)"));
+			ImGui_DescWrapped("Key combinations for trainer-related toggles.");
+			ImGui_DescWrapped("Most keys can be combined (requiring multiple to be pressed at the same time). To combine, hold one key and press another at the same time.");
+			ImGui_DescWrapped("(Press \"Save\" for changes to take effect.)");
 			ImGui::EndGroup();
 			//ImGui_EndBackground();
 
@@ -2257,7 +2265,7 @@ void Trainer_RenderUI(int columnCount)
 			{
 				ImGui_ColumnSwitch();
 
-				ImGui::TextWrapped(TrPlain("Key combination to set mouse focus on trainer related UIs (EmManager/Globals)"));
+				ImGui_DescWrapped("Key combination to set mouse focus on trainer related UIs (EmManager/Globals)");
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
 				ImGui::PushID(1);
@@ -2270,7 +2278,7 @@ void Trainer_RenderUI(int columnCount)
 
 				ImGui::SameLine();
 
-				ImGui::TextWrapped(TrPlain("Focus/unfocus trainer UIs"));
+				ImGui_DescWrapped("Focus/unfocus trainer UIs");
 			}
 
 			// No-clip
@@ -2278,7 +2286,7 @@ void Trainer_RenderUI(int columnCount)
 			{
 				ImGui_ColumnSwitch();
 
-				ImGui::TextWrapped(TrPlain("Key combination to toggle the \"Disable Player Collision\" / no-clip patch."));
+				ImGui_DescWrapped("Key combination to toggle the \"Disable Player Collision\" / no-clip patch.");
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
 				ImGui::PushID(2);
@@ -2291,7 +2299,7 @@ void Trainer_RenderUI(int columnCount)
 
 				ImGui::SameLine();
 
-				ImGui::TextWrapped(TrPlain("Toggle no-clip"));
+				ImGui_DescWrapped("Toggle no-clip");
 			}
 
 			// Free cam
@@ -2299,7 +2307,7 @@ void Trainer_RenderUI(int columnCount)
 			{
 				ImGui_ColumnSwitch();
 
-				ImGui::TextWrapped(TrPlain("Key combination to toggle the \"Free Camera\"patch."));
+				ImGui_DescWrapped("Key combination to toggle the \"Free Camera\"patch.");
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
 				ImGui::PushID(3);
@@ -2312,7 +2320,7 @@ void Trainer_RenderUI(int columnCount)
 
 				ImGui::SameLine();
 
-				ImGui::TextWrapped(TrPlain("Toggle free cam"));
+				ImGui_DescWrapped("Toggle free cam");
 			}
 
 			// Speed override
@@ -2320,8 +2328,8 @@ void Trainer_RenderUI(int columnCount)
 			{
 				ImGui_ColumnSwitch();
 
-				ImGui::TextWrapped(TrPlain("Key combination to toggle the \"Player Speed Override\" patch."));
-				ImGui::TextWrapped(TrPlain("(set your player speed override value in the Patches section first)"));
+				ImGui_DescWrapped("Key combination to toggle the \"Player Speed Override\" patch.");
+				ImGui_DescWrapped("(set your player speed override value in the Patches section first)");
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
 				ImGui::PushID(4);
@@ -2334,7 +2342,7 @@ void Trainer_RenderUI(int columnCount)
 
 				ImGui::SameLine();
 
-				ImGui::TextWrapped(TrPlain("Toggle speed override"));
+				ImGui_DescWrapped("Toggle speed override");
 			}
 
 			// Weapon Hotkeys
@@ -2349,8 +2357,8 @@ void Trainer_RenderUI(int columnCount)
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-				ImGui::TextWrapped(TrPlain("Allows switching weapons via hotkeys rather than needing to use inventory."));
-				ImGui::TextWrapped(TrPlain("By default hotkeys will cycle between weapons of different types, they can also be assigned to a weapon directly by highlighting the weapon in inventory and pressing the hotkey on it."));
+				ImGui_DescWrapped("Allows switching weapons via hotkeys rather than needing to use inventory.");
+				ImGui_DescWrapped("By default hotkeys will cycle between weapons of different types, they can also be assigned to a weapon directly by highlighting the weapon in inventory and pressing the hotkey on it.");
 				ImGui::Spacing();
 
 				ImGui::BeginDisabled(!re4t::cfg->bWeaponHotkeysEnable);
@@ -2379,7 +2387,7 @@ void Trainer_RenderUI(int columnCount)
 				ImGui::PopID();
 
 				ImGui::SameLine();
-				ImGui::TextWrapped(TrPlain("Last used weapon"));
+				ImGui_DescWrapped("Last used weapon");
 
 				ImGui::Text(TrPlain("Assigned hotkey weapon IDs: %d %d %d %d %d"),
 					re4t::cfg->iWeaponHotkeyWepIds[0], re4t::cfg->iWeaponHotkeyWepIds[1], re4t::cfg->iWeaponHotkeyWepIds[2], re4t::cfg->iWeaponHotkeyWepIds[3], re4t::cfg->iWeaponHotkeyWepIds[4]);
@@ -2398,7 +2406,7 @@ void Trainer_RenderUI(int columnCount)
 			{
 				ImGui_ColumnSwitch();
 
-				ImGui::TextWrapped(TrPlain("Key combination to move Ashley to the player's position."));
+				ImGui_DescWrapped("Key combination to move Ashley to the player's position.");
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
 				ImGui::PushID(5);
@@ -2411,7 +2419,7 @@ void Trainer_RenderUI(int columnCount)
 
 				ImGui::SameLine();
 
-				ImGui::TextWrapped(TrPlain("Move Ashley to player"));
+				ImGui_DescWrapped("Move Ashley to player");
 			}
 
 			// DebugTrg trigger
@@ -2419,7 +2427,7 @@ void Trainer_RenderUI(int columnCount)
 			{
 				ImGui_ColumnSwitch();
 
-				ImGui::TextWrapped(TrPlain("DebugTrg combination, requires EnableDebugTrg to be enabled."));
+				ImGui_DescWrapped("DebugTrg combination, requires EnableDebugTrg to be enabled.");
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
 				ImGui::PushID(5);
@@ -2432,7 +2440,7 @@ void Trainer_RenderUI(int columnCount)
 
 				ImGui::SameLine();
 
-				ImGui::TextWrapped(TrPlain("DebugTrg"));
+				ImGui_DescWrapped("DebugTrg");
 			}
 
 			ImGui_ColumnFinish();
@@ -2662,7 +2670,7 @@ void Trainer_RenderUI(int columnCount)
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-				ImGui::TextWrapped(TrPlain("Displays information on Ems"));
+				ImGui_DescWrapped("Displays information on Ems");
 				ImGui::Spacing();
 
 				ImGui::Checkbox(Tr("Show info on top of Ems"), &re4t::cfg->bEspShowInfoOnTop);
@@ -2714,14 +2722,14 @@ void Trainer_RenderUI(int columnCount)
 
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-				ImGui::TextWrapped(TrPlain("Displays information on the left side of the screen."));
+				ImGui_DescWrapped("Displays information on the left side of the screen.");
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
 				ImGui::Checkbox(Tr("Show Em count"), &re4t::cfg->bSideShowEmCount);
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
 				ImGui::Checkbox(Tr("Show Em list"), &re4t::cfg->bSideShowEmList);
-				ImGui::TextWrapped(TrPlain("Ems are listed from bottom to top, with the top one being the closes to the player, and the bottom one being the farthest."));
+				ImGui_DescWrapped("Ems are listed from bottom to top, with the top one being the closes to the player, and the bottom one being the farthest.");
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 				
 				ImGui::BeginDisabled(!re4t::cfg->bSideShowEmList);
@@ -2831,4 +2839,6 @@ void Trainer_RenderUI(int columnCount)
 		ItemMgr_Render();
 	}
 	ImGui::EndChild();
+
+	ImGui_SetPageContentWidth(fParentPageWidth);
 }
