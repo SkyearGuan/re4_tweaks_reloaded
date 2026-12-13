@@ -1654,9 +1654,9 @@ void Trainer_RenderUI(int columnCount)
 
 	ImGui::BeginChild("right side", ImVec2(0, 0));
 
-	// 修改器页是配置菜单里再嵌一层的子窗口，宽度按这一层重新算，
-	// 保证切页时有/无滚动条不会让表格左右跳。
-	ImGui_SyncPageContentWidth();
+	// 修改器页是配置菜单里再嵌一层的子窗口，宽度从父级页面宽度往下推
+	// （不能看这一层自己的滚动条状态，否则切页瞬间会跳一帧）。
+	ImGui_SyncPageContentWidthForChild();
 
 	if (CurTrainerTab == TrainerTab::Patches)
 	{
@@ -2488,7 +2488,7 @@ void Trainer_RenderUI(int columnCount)
 		bool curFlagCategoryIsExtra = false;
 
 		ImGui::PushStyleVar(ImGuiStyleVar_CellPadding, ImVec2(5.0f, 5.0f));
-		if (ImGui::BeginTable("##flagtoolheader", 2, ImGuiTableFlags_ScrollY, ImVec2(ImGui::GetContentRegionAvail().x, 70 * esHook._cur_monitor_dpi)))
+		if (ImGui::BeginTable("##flagtoolheader", 2, ImGuiTableFlags_ScrollY, ImVec2(ImGui_PageWidthAvail(), 70 * esHook._cur_monitor_dpi)))
 		{
 			ImGui::TableNextColumn();
 
@@ -2686,7 +2686,7 @@ void Trainer_RenderUI(int columnCount)
 				ImGui::RadioButton(Tr("Text##esp"), &re4t::cfg->iEspEmHPMode, 2);
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-				ImGui::SetNextItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize(TrPlain("Max distance of Ems")).x - 10);
+				ImGui::SetNextItemWidth(ImGui_PageWidthAvail() - ImGui::CalcTextSize(TrPlain("Max distance of Ems")).x - 10);
 				ImGui::SliderFloat(Tr("Max distance of Ems##esp"), &re4t::cfg->fEspMaxEmDistance, 0.0f, 200000.0f, "%.0f", ImGuiSliderFlags_AlwaysClamp);
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
@@ -2694,7 +2694,7 @@ void Trainer_RenderUI(int columnCount)
 				ImGui::Spacing();
 
 				ImGui::BeginDisabled(!re4t::cfg->bEspOnlyShowClosestEms);
-				ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize(TrPlain("Max amount of Ems")).x - 10);
+				ImGui::PushItemWidth(ImGui_PageWidthAvail() - ImGui::CalcTextSize(TrPlain("Max amount of Ems")).x - 10);
 				ImGui::InputInt(Tr("Max amount of Ems##esp"), &re4t::cfg->iEspClosestEmsAmount);
 				ImGui::EndDisabled();
 
@@ -2735,7 +2735,7 @@ void Trainer_RenderUI(int columnCount)
 				ImGui::RadioButton(Tr("Text##side"), &re4t::cfg->iSideEmHPMode, 2);
 				ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-				ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize(TrPlain("Max amount of enemies")).x - 10);
+				ImGui::PushItemWidth(ImGui_PageWidthAvail() - ImGui::CalcTextSize(TrPlain("Max amount of enemies")).x - 10);
 				ImGui::Spacing();
 				ImGui::InputInt(Tr("Max amount of enemies##side"), &re4t::cfg->iSideClosestEmsAmount);
 
@@ -2766,7 +2766,7 @@ void Trainer_RenderUI(int columnCount)
 				ImGui::TextWrapped(TrPlain("%s  Area Jump"), ICON_FA_SIGN);
 
 				ImGui::SameLine();
-				ImGui::Dummy(ImVec2(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize(TrPlain("Open new Area Jump window")).x - 15.0f, 0.0f));
+				ImGui::Dummy(ImVec2(ImGui_PageWidthAvail() - ImGui::CalcTextSize(TrPlain("Open new Area Jump window")).x - 15.0f, 0.0f));
 				ImGui::SameLine();
 				if (ImGui::Button(Tr("Open new Area Jump window")))
 					UI_NewAreaJump();
@@ -2787,7 +2787,7 @@ void Trainer_RenderUI(int columnCount)
 				ImGui::TextWrapped(TrPlain("%s  Filter Tool"), ICON_FA_CAMERA);
 
 				ImGui::SameLine();
-				ImGui::Dummy(ImVec2(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize(TrPlain("Open new Filter Tool window")).x - 15.0f, 0.0f));
+				ImGui::Dummy(ImVec2(ImGui_PageWidthAvail() - ImGui::CalcTextSize(TrPlain("Open new Filter Tool window")).x - 15.0f, 0.0f));
 				ImGui::SameLine();
 				if (ImGui::Button(Tr("Open new Filter Tool window")))
 					UI_NewFilterTool();
@@ -2807,7 +2807,7 @@ void Trainer_RenderUI(int columnCount)
 				ImGui::TextWrapped(TrPlain("%s  ID Inspector"), ICON_FA_BINOCULARS);
 
 				ImGui::SameLine();
-				ImGui::Dummy(ImVec2(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize(TrPlain("Open new ID Inspector window")).x - 15.0f, 0.0f));
+				ImGui::Dummy(ImVec2(ImGui_PageWidthAvail() - ImGui::CalcTextSize(TrPlain("Open new ID Inspector window")).x - 15.0f, 0.0f));
 				ImGui::SameLine();
 				if (ImGui::Button(Tr("Open new ID Inspector window")))
 					UI_NewIDInspector();

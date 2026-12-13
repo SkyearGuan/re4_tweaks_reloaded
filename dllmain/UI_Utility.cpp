@@ -89,11 +89,36 @@ float ImGui_PageWidthAvail()
 
 void ImGui_SyncPageContentWidth()
 {
-	const float fScrollbarW = ImGui::GetStyle().ScrollbarSize;
-	const float fAvailW = ImGui::GetContentRegionAvail().x;
-	const bool bHasScrollbarY = ImGui::GetScrollMaxY() > 0.5f;
+	const ImGuiStyle& style = ImGui::GetStyle();
 
-	ImGui_SetPageContentWidth(bHasScrollbarY ? fAvailW : fAvailW - fScrollbarW);
+	// 用窗口宽度而不是「可用宽度 + 滚动条状态」来算：可用宽度要等一帧才知道
+	// 滚动条到底占没占位，切到一个高矮不同的标签页时，第一帧会沿用上一页的
+	// 状态画出来，第二帧再纠正回去，看起来就是内容忽然横移一下。
+	// 窗口宽度只跟面板尺寸有关，同一个窗口每帧算出来都一样。
+	const float fAvail = ImGui::GetContentRegionAvail().x;
+	float fW = ImGui::GetWindowWidth() - style.WindowPadding.x * 2.0f - style.ScrollbarSize;
+
+	// 永远给滚动条留一条位置：有滚动条时正好等于可用宽度，没有时略微收窄
+	if (fW < 1.0f || fW > fAvail)
+		fW = fAvail;
+
+	ImGui_SetPageContentWidth(fW);
+}
+
+void ImGui_SyncPageContentWidthForChild()
+{
+	const ImGuiStyle& style = ImGui::GetStyle();
+
+	// 嵌套子窗口不能看自己的滚动条状态：外层滚动条出现/消失的瞬间，
+	// 子窗口的宽度会先变一帧，照它算出来的页面宽度就会跟着跳。
+	// 这里从父级页面宽度往下推，只扣掉子窗口自己的左右内边距和一条滚动条。
+	const float fAvail = ImGui::GetContentRegionAvail().x;
+	float fW = ImGui_PageWidth() - style.WindowPadding.x * 2.0f - style.ScrollbarSize;
+
+	if (fW < 1.0f || fW > fAvail)
+		fW = fAvail;
+
+	ImGui_SetPageContentWidth(fW);
 }
 
 std::vector<float> columnLastY;

@@ -519,6 +519,7 @@ void cfgMenuRender()
 			ImGui::SetCursorPosX(12 * esHook._cur_monitor_dpi);
 			ImGui::Text(TrPlain("Language"));
 			ImGui::SameLine(0, 10 * esHook._cur_monitor_dpi);
+			// 这里在左侧栏里，要按左侧栏自己的可用宽度算，不能用页面的统一宽度
 			float fLangComboWidth = ImGui::GetContentRegionAvail().x - 12 * esHook._cur_monitor_dpi;
 			if (fLangComboWidth < 96 * esHook._cur_monitor_dpi)
 				fLangComboWidth = 96 * esHook._cur_monitor_dpi;
@@ -646,6 +647,7 @@ void cfgMenuRender()
 			float sl_btn_size_y = 38.0f;
 			sl_btn_size_y *= esHook._cur_monitor_dpi;
 
+			// 左侧栏里把保存 / 放弃按钮推到面板底部，按左侧栏自己的可用宽高算
 			ImGui::Dummy(ImVec2(ImGui::GetContentRegionAvail().x - 10 - sl_btn_size_x, ImGui::GetContentRegionAvail().y - 10 - sl_btn_size_y));
 
 			// Separator
@@ -682,7 +684,7 @@ void cfgMenuRender()
 		// Setup top right
 		{
 			ImGui::PushStyleColor(ImGuiCol_ChildBg, ImVec4(0.0f, 0.0f, 0.0f, 0.0f));
-			ImGui::BeginChild("top right", ImVec2(0, topright_size_y));
+			ImGui::BeginChild("top right", ImVec2(0, topright_size_y), false, ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse);
 			ImGui::PopStyleColor();
 
 			// ── 顶栏第一行：左边「暂停游戏」，右边搜索框（加宽、贴着面板右边缘）
@@ -699,37 +701,43 @@ void cfgMenuRender()
 				ImGui::SetTooltip(TrPlain("Keep the game frozen while the config menu is open"));
 
 			// 复选框右边界（转成窗口内坐标），搜索框不会压到它上面
-			const float fLeftLimit = ImGui::GetItemRectMax().x - ImGui::GetWindowPos().x + 24.0f * fDpiTop;
+			const float fLeftLimit = ImGui::GetItemRectMax().x - ImGui::GetWindowPos().x + 20.0f * fDpiTop;
 
+			// ── 搜索框 + 清空按钮做成一个连在一起的控件，贴在顶栏右端
 			{
+				// 右边界用「内容区」来算，已经扣掉了内边距和滚动条，
+				// 直接拿窗口宽度减内边距会把按钮算到滚动条上面去，看起来像被切掉一截。
+				const float fRight = ImGui::GetWindowContentRegionMax().x - 10.0f * fDpiTop;
 				const float fClearW = fRowH;
-				const float fPanelRight = ImGui::GetWindowWidth() - styleTop.WindowPadding.x;
-				const float fAvailW = (fPanelRight - fClearW - 8.0f * fDpiTop) - fLeftLimit;
 
-				float fSearchW = 320.0f * fDpiTop;
-				if (fSearchW > fAvailW)
-					fSearchW = fAvailW;
-				if (fSearchW < 150.0f * fDpiTop)
-					fSearchW = 150.0f * fDpiTop;
+				float fSearchW = 240.0f * fDpiTop;
+				float fBlockW = fSearchW + fClearW;
 
-				float fSearchX = fPanelRight - fClearW - 8.0f * fDpiTop - fSearchW;
-				if (fSearchX < fLeftLimit)
-					fSearchX = fLeftLimit;
+				// 窗口太窄时整体压缩，保证复选框不被压住
+				if (fRight - fBlockW < fLeftLimit)
+				{
+					fBlockW = fRight - fLeftLimit;
+					fSearchW = fBlockW - fClearW;
+					if (fSearchW < 110.0f * fDpiTop)
+						fSearchW = 110.0f * fDpiTop;
+					fBlockW = fSearchW + fClearW;
+				}
 
 				ImGui::SameLine();
-				ImGui::SetCursorPos(ImVec2(fSearchX, fRowTopY));
+				ImGui::SetCursorPos(ImVec2(fRight - fBlockW, fRowTopY));
 
 				ImGui::PushID("#optionsfilter");
 				const std::string searchLabel = TrPlain("Search");
 				OptionsFilter.Draw2(searchLabel.c_str(), fSearchW);
 				ImGui::PopID();
 
-				// 清空按钮：和输入框同高的图标按钮（原来那个 SmallButton 又小又贴边）
-				ImGui::SameLine(0, 8.0f * fDpiTop);
+				// 清空按钮：与输入框同高、紧贴，中间不留缝，
+				// 两者圆角一致，看起来是同一个控件右边的清除区。
+				ImGui::SameLine(0.0f, 0.0f);
 				ImGui::SetCursorPosY(fRowTopY);
-				ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.51f, 0.00f, 0.14f, 0.25f));
-				ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(0.51f, 0.00f, 0.14f, 0.55f));
-				ImGui::PushStyleColor(ImGuiCol_ButtonActive, ImVec4(0.51f, 0.00f, 0.14f, 0.80f));
+				ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.51f, 0.00f, 0.14f, 0.35f));
+				ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(0.51f, 0.00f, 0.14f, 0.70f));
+				ImGui::PushStyleColor(ImGuiCol_ButtonActive, ImVec4(0.51f, 0.00f, 0.14f, 0.90f));
 				if (ImGui::Button(ICON_FA_BACKSPACE, ImVec2(fClearW, fRowH)))
 					OptionsFilter.Clear();
 				ImGui::PopStyleColor(3);
@@ -896,7 +904,7 @@ void cfgMenuRender()
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-						ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize(TrPlain("FOV Slider")).x);
+						ImGui::PushItemWidth(ImGui_PageWidthAvail() - ImGui::CalcTextSize(TrPlain("FOV Slider")).x);
 						ImGui::BeginDisabled(!re4t::cfg->bEnableFOV);
 						ImGui::SliderFloat(Tr("FOV Slider"), &re4t::cfg->fFOVAdditional, 0.0f, 50.0f, "%.0f", ImGuiSliderFlags_AlwaysClamp);
 						ImGui::EndDisabled();
@@ -1343,7 +1351,7 @@ void cfgMenuRender()
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-						ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize(TrPlain("Cutscene Volume")).x);
+						ImGui::PushItemWidth(ImGui_PageWidthAvail() - ImGui::CalcTextSize(TrPlain("Cutscene Volume")).x);
 						bool changed = ImGui::SliderInt(Tr("Master Volume"), &re4t::cfg->iVolumeMaster, 0, 100, "%d", ImGuiSliderFlags_AlwaysClamp);
 						changed |= ImGui::SliderInt(Tr("Music Volume"), &re4t::cfg->iVolumeBGM, 0, 100, "%d", ImGuiSliderFlags_AlwaysClamp);
 						changed |= ImGui::SliderInt(Tr("Effect Volume"), &re4t::cfg->iVolumeSE, 0, 100, "%d", ImGuiSliderFlags_AlwaysClamp);
@@ -1432,7 +1440,7 @@ void cfgMenuRender()
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-						ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize(TrPlain("Camera sensitivity")).x);
+						ImGui::PushItemWidth(ImGui_PageWidthAvail() - ImGui::CalcTextSize(TrPlain("Camera sensitivity")).x);
 						ImGui::SliderFloat(Tr("Camera sensitivity"), &re4t::cfg->fCameraSensitivity, 0.50f, 2.0f, "%.2f", ImGuiSliderFlags_AlwaysClamp);
 						ImGui::EndDisabled();
 						ImGui::PopItemWidth();
@@ -1468,7 +1476,7 @@ void cfgMenuRender()
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-						ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize(TrPlain("Type B sensitivity")).x - 60);
+						ImGui::PushItemWidth(ImGui_PageWidthAvail() - ImGui::CalcTextSize(TrPlain("Type B sensitivity")).x - 60);
 						ImGui::BeginDisabled(!(re4t::cfg->bUseMouseTurning && (re4t::cfg->iMouseTurnType == MouseTurnTypes::TypeB)));
 						ImGui::Indent(29.0);
 						ImGui::SliderFloat(Tr("Type B sensitivity"), &re4t::cfg->fTurnTypeBSensitivity, 0.50f, 2.0f, "%.2f", ImGuiSliderFlags_AlwaysClamp);
@@ -1634,7 +1642,7 @@ void cfgMenuRender()
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-						ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize(TrPlain("Sensitivity Slider")).x);
+						ImGui::PushItemWidth(ImGui_PageWidthAvail() - ImGui::CalcTextSize(TrPlain("Sensitivity Slider")).x);
 						ImGui::BeginDisabled(!re4t::cfg->bOverrideControllerSensitivity);
 						ImGui::SliderFloat(Tr("Sensitivity Slider"), &re4t::cfg->fControllerSensitivity, 0.50f, 4.0f, "%.2f", ImGuiSliderFlags_AlwaysClamp);
 						ImGui::EndDisabled();
@@ -1673,7 +1681,7 @@ void cfgMenuRender()
 
 						ImGui::Dummy(ImVec2(10, 10 * esHook._cur_monitor_dpi));
 
-						ImGui::PushItemWidth(ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize(TrPlain("Deadzone Slider")).x);
+						ImGui::PushItemWidth(ImGui_PageWidthAvail() - ImGui::CalcTextSize(TrPlain("Deadzone Slider")).x);
 						ImGui::BeginDisabled(!re4t::cfg->bOverrideXinputDeadzone);
 						ImGui::SliderFloat(Tr("Deadzone Slider"), &re4t::cfg->fXinputDeadzone, 0.0f, 3.5f, "%.2f", ImGuiSliderFlags_AlwaysClamp);
 						ImGui::EndDisabled();

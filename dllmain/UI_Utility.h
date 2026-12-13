@@ -48,13 +48,16 @@ extern ImGuiTextFilterCustom OptionsFilter; // UI_Utility.cpp
 void ImGui_DescWrapped(const char* text);
 
 // 页面统一内容宽度。
-// ImGui 的可用宽度在有滚动条时会少掉一条滚动条的宽度，
-// 导致「一页放得下」的标签和「要滚动」的标签左右排版不一样，切页时内容会左右跳。
-// 这里统一按「永远预留一条滚动条」来算宽度，各页共用同一个值。
+// 按窗口宽度算（而不是「可用宽度 + 有没有滚动条」）时，宽度只跟面板尺寸有关，
+// 同一页面每帧算出来完全一致，切页不会先画一帧错位置再纠正。
 void ImGui_SetPageContentWidth(float width);
 float ImGui_PageWidth();
-// 按当前窗口（含嵌套的 BeginChild）重新算一次页面宽度，进页面时调一次即可
+// 进页面时调一次：按当前窗口宽度重算页面宽度
 void ImGui_SyncPageContentWidth();
+// 嵌套子窗口（如修改器页里再套一层的 BeginChild）用：
+// 从父级页面宽度往下推，而不是看子窗口自己的滚动条状态，
+// 否则外层滚动条消失/出现的那个瞬间，子窗口宽度会先变一帧再变回来。
+void ImGui_SyncPageContentWidthForChild();
 // 单元格内用：取「当前可用宽度」和「页面宽度」中较小的那个，
 // 表格里仍然按单元格宽度换行，页面级则固定成同一宽度。
 float ImGui_PageWidthAvail();

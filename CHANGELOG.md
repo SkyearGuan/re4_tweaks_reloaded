@@ -22,9 +22,9 @@ Adds Korean, an About page and a working update check, and rebuilds the menu's v
 - Sidebar labels are drawn bold; option descriptions use a dimmed grey. Heading, option name and description are now three distinct levels instead of one flat block.
 - Save and Discard are 38 dp tall and the icon is separated from its label.
 - The language dropdown is inset from the left edge of the panel.
-- Every settings page now shares one content width. A page that fits without a scrollbar reserves the same space the scrollbar would take, so switching between a page that scrolls and one that does not no longer shifts the whole layout sideways.
+- Every settings page — and every nested window inside a page, such as the trainer and its sub-tabs — now lays itself out against one content width derived from the panel size, never from the scrollbar state. A page that fits without a scrollbar reserves exactly the space the scrollbar would take, so switching tabs no longer moves the content sideways, not even for a single frame.
 - Search boxes and the language dropdown carry 8 dp of inner padding, so the text no longer touches the frame.
-- The search box at the top of the menu is 320 dp wide (150 dp floor on narrow windows) and sits against the right edge of the panel, with a full-height clear button beside it. The unsaved-changes and restart notices moved to their own line instead of sharing the row.
+- The search box at the top of the menu is 240 dp wide and its clear button is attached to it flush, with matching corner radius, so the two read as one control. Placement is measured against the content region, which keeps the button clear of the scrollbar instead of being clipped by it. The unsaved-changes and restart notices moved to their own line instead of sharing the row.
 
 ### Removed
 
